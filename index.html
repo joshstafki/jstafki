@@ -257,6 +257,20 @@
     /* Premiere and Training: painted with the same gradient as the JOSHUA STAFKI name. Must stay after the .footer-link rules above. */
     .footer-accent { color: var(--g2); background-image: var(--name-gradient); background-size: 100% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .footer-accent:hover, .footer-accent:focus-visible { color: var(--g2); }
+    /* Intrepid Flights: a tap opens a floating menu over the page (nothing below moves); a second tap opens the site in a new window. */
+    .footer-dropdown { position: relative; z-index: 41; display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-menu { position: absolute; top: calc(100% + 8px); left: -12px; min-width: 210px; max-width: calc(100vw - 24px); padding: 6px; display: flex; flex-direction: column; gap: 2px; border-radius: 14px; background: rgba(18,18,18,.96); border: 1px solid rgba(244,245,240,.16); box-shadow: 0 16px 40px rgba(0,0,0,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms; }
+    .footer-dropdown.is-open .footer-menu { opacity: 1; visibility: visible; transform: none; transition: opacity 180ms ease, transform 180ms ease, visibility 0s; }
+    .footer-menu .footer-link { display: block; padding: 10px 12px; border-radius: 9px; white-space: nowrap; }
+    .footer-menu .footer-link:hover, .footer-menu .footer-link:focus-visible { background: rgba(255,255,255,.08); text-decoration: none; }
+    /* Invisible full-screen layer behind the menu: tapping anywhere else only closes the menu. */
+    .footer-scrim { display: none; position: fixed; inset: 0; z-index: 40; background: transparent; }
+    .footer-scrim.is-on { display: block; }
+    html:not(.js) .footer-menu { position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    @media (max-width: 620px) and (min-width: 361px) { .footer-menu { left: auto; right: -12px; } }
+    @media (prefers-reduced-motion: reduce) { .footer-menu, .footer-dropdown.is-open .footer-menu { transition: none; } }
+    /* Independent gradient entries under Intrepid Flights. */
+    .footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 0; }
     .footer-socials { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
     .footer-socials a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 28px; color: rgba(244,245,240,.82); font-size: 20px; text-decoration: none; transition: color 180ms ease, transform 180ms ease; }
     .footer-socials a:hover, .footer-socials a:focus-visible { color: #fff; transform: translateY(-2px); }
@@ -371,14 +385,6 @@
 
   <footer class="site-footer" aria-label="Site footer">
     <div class="footer-grid">
-      <nav class="footer-column" aria-label="Intrepid Flights links">
-        <a class="footer-heading footer-link" href="https://www.intrepidflights.com">Intrepid Flights</a>
-        <a class="footer-link" href="mailto:joshstafki@intrepidflights.com">- License Request</a>
-        <a class="footer-link" href="https://calendar.app.google/G2UdDi8vAQLdc6WB8">- Book Drone Shot</a>
-        <a class="footer-link" href="https://www.intrepidflights.com/legal/">- Legal</a>
-        <a class="footer-link" href="https://www.intrepidflights.com/about/">- About</a>
-        <a class="footer-link" href="https://500px.com/user/TVFyt7T7rEp">- 500PX Portfolio</a>
-      </nav>
       <nav class="footer-column" aria-label="Fintech links">
         <a class="footer-heading footer-link" href="https://www.jstafki.com/fintech">Fintech</a>
         <a class="footer-link" href="https://www.jstafki.com/fintech/demo/">- Access Demo</a>
@@ -387,12 +393,31 @@
         <a class="footer-link" href="https://www.jstafki.com/fintech/pricing/">- Pricing</a>
         <a class="footer-link" href="https://www.jstafki.com/fintech/privacy/">- Privacy</a>
       </nav>
-      <nav class="footer-column" aria-label="Premiere and social links">
-        <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/premiere">Premiere</a>
-        <a class="footer-link footer-accent" href="https://www.jstafki.com/training/">Training</a>
+      <nav class="footer-column" aria-label="Intrepid Flights and projects">
+        <div class="footer-dropdown" id="if-dropdown">
+          <a class="footer-heading footer-link" id="if-toggle" href="https://www.intrepidflights.com" aria-expanded="false" aria-controls="if-menu">Intrepid Flights</a>
+          <div class="footer-menu" id="if-menu">
+            <a class="footer-link" href="mailto:joshstafki@intrepidflights.com">License Request</a>
+            <a class="footer-link" href="https://calendar.app.google/G2UdDi8vAQLdc6WB8">Book Drone Shot</a>
+            <a class="footer-link" href="https://www.intrepidflights.com/legal/">Legal</a>
+            <a class="footer-link" href="https://www.intrepidflights.com/about/">About</a>
+            <a class="footer-link" href="https://500px.com/user/TVFyt7T7rEp">500PX Portfolio</a>
+          </div>
+        </div>
+        <div class="footer-group">
+          <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/premiere">Premiere</a>
+          <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/training/">Training</a>
+          <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/sigma/">Aggregate</a>
+          <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/times">Times</a>
+          <a class="footer-heading footer-link footer-accent" href="https://www.jstafki.com/dj-astro/">DJ ASTØ</a>
+        </div>
+      </nav>
+      <nav class="footer-column" aria-label="More links and social">
         <a class="footer-link" href="https://my.flightradar24.com/joshstafki/">MyFlightRadar24</a>
         <a class="footer-link" href="https://substack.com/@joshstafki">Substack</a>
         <a class="footer-link" href="https://flipboard.com/@jstafki">Flipboard</a>
+        <a class="footer-link" href="https://maps.app.goo.gl/mka1RxGxBfqYPmKc8">Local Guide</a>
+        <a class="footer-link" href="https://touchtunes.onelink.me/a1aM/r7129pcn">TouchTunes</a>
         <a class="footer-link" id="contact-open" href="mailto:joshstafki@gmail.com" aria-haspopup="dialog" style="margin-top: 12px">Contact</a>
         <div class="footer-socials" aria-label="Social media">
           <a href="https://www.linkedin.com/in/joshstafki" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
@@ -405,6 +430,7 @@
     </div>
     <div class="footer-bottom">© Josh Stafki. Designed by Josh Stafki. All Rights Reserved</div>
   </footer>
+  <div class="footer-scrim" id="if-scrim" aria-hidden="true"></div>
 
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
     <div class="contact-bar">
@@ -671,5 +697,33 @@
   dlg.addEventListener('close', () => document.documentElement.classList.remove('contact-open'));
 })();
 </script>
+
+  <script>
+    /* Intrepid Flights: the first tap opens the floating menu; once it's open, the same link opens the site in a new window. Tapping anywhere else closes it. */
+    (() => {
+      const box = document.getElementById('if-dropdown');
+      const toggle = document.getElementById('if-toggle');
+      const scrim = document.getElementById('if-scrim');
+      if (!box || !toggle || !scrim) return;
+      const setOpen = (open) => {
+        box.classList.toggle('is-open', open);
+        scrim.classList.toggle('is-on', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) { toggle.target = '_blank'; toggle.rel = 'noopener'; }
+        else { toggle.removeAttribute('target'); toggle.removeAttribute('rel'); }
+      };
+      toggle.addEventListener('click', (e) => {
+        if (box.classList.contains('is-open')) return; /* already open: let the link open in a new window */
+        e.preventDefault();
+        setOpen(true);
+      });
+      scrim.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !box.classList.contains('is-open')) return;
+        if (box.contains(document.activeElement)) toggle.focus();
+        setOpen(false);
+      });
+    })();
+  </script>
 </body>
 </html>
