@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke title card</title>
+<style>
+  html,body{margin:0;background:#000;height:100%}
+  body{display:flex;align-items:center;justify-content:center}
+  /* 2:1 picture inside 16:9 frame with letterbox bars */
+  .w{position:relative;width:min(100vw,177.7vh);aspect-ratio:16/9;background:#000;overflow:hidden}
+  .f{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:2/1;background:#060605;overflow:hidden}
+  #c{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* ---- Title typography ---- */
+  .f{container-type:inline-size;--ink:#CDB273;--ink-hi:#F0DFA8}
+  .t{position:absolute;width:50%;height:50%;display:flex;align-items:center;justify-content:center;
+     pointer-events:none;color:var(--ink);text-transform:uppercase;white-space:nowrap;
+     font-family:"Times New Roman",Times,serif;font-weight:400;font-synthesis:none;
+     -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;text-shadow:none}
+  .tl{left:0;top:0}
+  .br{left:50%;top:50%}
+  /* letter-spacing adds space after the last glyph; the negative margin cancels it so each line sits truly centered */
+  .times{font-size:8.5cqw;letter-spacing:0.25em;margin-right:-0.25em;line-height:1}
+  /* 24pt at a 1920px-wide frame (32px / 1920 = 1.6667cqw); scales with the frame */
+  .sub{font-size:1.6667cqw;letter-spacing:0.25em;margin-right:-0.25em;line-height:1}
+  /* FINTECH: bold sans, same size as the rest of the line */
+  .ft{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:1em;letter-spacing:0.25em;
+      pointer-events:auto;cursor:default;text-decoration:none;
+      /* hover: a light sheen sweeps across the letters; no layout shift, no underline */
+      background-image:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--ink-hi) 50%,var(--ink) 60%,var(--ink) 100%);
+      background-size:300% 100%;background-position:100% 0;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+      transition:background-position 1.1s cubic-bezier(.25,.6,.3,1)}
+  .ft:hover{background-position:0% 0;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){.ft{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="f">
+    <canvas id="c"></canvas>
+    <div class="t tl"><span class="times">Times</span></div>
+    <div class="t br"><span class="sub">a <span class="ft">Fintech</span> derivative</span></div>
+  </div>
+</div>
+<script>
+(function(){
+/* ---- Timing (seconds) ---- */
+var TL={
+  fadeIn:[0.0,0.8],      // up from black
+  freeze:5.0             // animation stops here and holds the last frame
+};
+
+var cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+if(!gl)return;
+var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+var fs=`precision highp float;
+uniform vec2 R;uniform float T;uniform float S2;uniform float FADE;
+uniform vec4 CAM; uniform vec4 CAM2; uniform vec2 CAM3; uniform vec2 FL;
+#define PI 3.14159265
+const float P=6.0;      // helix pitch: metres climbed per full turn
+const float RI=3.0;     // inner edge of the stair (shaft radius)
+const float RO=5.6;     // outer silo wall
+const float RISE=0.2;   // stair riser height
+const float HL_KNEE=0.80;   // highlight roll-off: brightness where compression starts
+const float HL_SLOPE=0.45;  // highlight roll-off: how much of the excess is kept above the knee
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
+float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+
+vec3 grade(float I){
+  vec3 c=vec3(0.022,0.022,0.018);
+  c=mix(c,vec3(0.10,0.095,0.06),smoothstep(0.0,0.22,I));
+  c=mix(c,vec3(0.35,0.31,0.18),smoothstep(0.15,0.5,I));
+  c=mix(c,vec3(0.71,0.63,0.41),smoothstep(0.42,0.8,I));
+  c=mix(c,vec3(0.89,0.82,0.60),smoothstep(0.78,1.1,I));
+  c=mix(c,vec3(0.97,0.93,0.80),smoothstep(1.1,1.5,I));
+  return c;}
+
+/* helix bookkeeping: height above the nearest turn + stepped tread height */
+void helix(vec3 p,out float r,out float th,out float dzc,out float dzs,out float lev){
+  r=length(p.xy); th=atan(p.y,p.x);
+  float u=P*th/(2.0*PI);
+  float zr=p.z-u; lev=floor(zr/P+0.5);
+  dzc=zr-lev*P;
+  dzs=p.z-(lev*P+floor(u/RISE)*RISE+RISE);
+}
+
+/* material id: 1 stair, 2 wall, 4 pipe */
+float map(vec3 p,out float mat){
+  float r,th,dzc,dzs,lev; helix(p,r,th,dzc,dzs,lev);
+  float slab=max(dzs,-0.42-dzc);
+  float ann=max(RI-r,r-RO-0.2);
+  float d=max(slab,ann)*0.6; mat=1.0;
+  // outer wall with irregularly spaced ribs and dents
+  float s=th*RO; float cs=2.3; float ci=floor(s/cs);
+  float fs=s-(ci+0.5+0.25*(h1(ci+lev*31.0)-0.5))*cs;
+  float rib=0.20*(1.0-smoothstep(0.12,0.17,abs(fs)));
+  float dent=0.03*n3(p*1.7)+0.015*n3(p*6.0);
+  float w=(RO-rib-dent)-r;
+  if(w<d){d=w;mat=2.0;}
+  // pipe along the wall, sagging between brackets
+  float bs=s/3.1; float sag=0.06*sin(fract(bs)*PI)*(0.5+h1(floor(bs)+lev*7.0));
+  float pipe=length(vec2(r-(RO-0.32),dzc-2.5+sag))-0.07;
+  if(pipe<d){d=pipe;mat=4.0;}
+  return d;
+}
+float mapd(vec3 p){float m;return map(p,m);}
+vec3 nrm(vec3 p){vec2 e=vec2(0.004,-0.004);
+  return normalize(e.xyy*mapd(p+e.xyy)+e.yyx*mapd(p+e.yyx)+e.yxy*mapd(p+e.yxy)+e.xxx*mapd(p+e.xxx));}
+
+/* dust carried along the stair */
+float smoke(vec3 p,float t){
+  float r,th,dzc,dzs,lev; helix(p,r,th,dzc,dzs,lev);
+  if(dzs<-0.05||dzc>3.2)return 0.0;
+  float s=th*4.3;
+  vec3 q=vec3((s+t*0.55)*0.75,r*1.4,dzc*1.5+t*0.12);
+  float n=n3(q*0.55)*0.5+n3(q*1.3+vec3(0.0,0.0,t*0.15))*0.33+n3(q*3.1)*0.17;
+  float m=smoothstep(RI-0.6,RI+0.4,r)*(1.0-smoothstep(RO-0.7,RO-0.05,r));
+  m*=exp(-max(dzs,0.0)*1.5)*smoothstep(-0.05,0.15,dzs);
+  m*=0.35+0.65*smoothstep(0.25,0.7,n3(vec3(s*0.18+t*0.12,lev*3.1,0.0)));   // uneven clumps
+  m*=(abs(lev)<0.5)?1.0:0.2;
+  return m*smoothstep(0.44,0.66,n);
+}
+
+float circleExit(vec2 o,vec2 d,float Rr){
+  float a=dot(d,d),b=dot(o,d),c=dot(o,o)-Rr*Rr;float k=b*b-a*c;
+  if(k<0.0)return -1.0;return (-b+sqrt(k))/a;}
+
+void main(){
+  vec2 fc=gl_FragCoord.xy;
+  vec2 uv=(fc-0.5*R)/R.y*FL;   // FL=(+-1,+-1) mirrors the picture; clear box and vignette stay put
+  float t=S2;
+  // camera: one turn up, across the shaft, looking down; slow walk = parallax
+  float camTh=CAM.x+0.006*t;
+  vec3 ro=vec3(cos(camTh),sin(camTh),0.0)*CAM.y;
+  ro.z=P*camTh/(2.0*PI)+CAM.z+0.03*sin(t*1.3);
+  vec3 ta=vec3(4.2*cos(CAM.w),4.2*sin(CAM.w),P*CAM.w/(2.0*PI)+CAM2.w);
+  ta+=vec3(0.05*(vn(vec2(t*0.6,1.0))-0.5),0.05*(vn(vec2(t*0.6,7.0))-0.5),0.04*(vn(vec2(t*0.5,4.0))-0.5));
+  vec3 fw=normalize(ta-ro);
+  vec3 rt=normalize(cross(fw,vec3(0,0,1)));
+  vec3 up=cross(rt,fw);
+  float rl=CAM2.x+0.004*sin(t*0.7);
+  vec3 rt2=rt*cos(rl)+up*sin(rl), up2=up*cos(rl)-rt*sin(rl);
+  vec3 rd=normalize(fw*CAM2.y+(uv.x+CAM3.x)*rt2+(uv.y+CAM3.y)*up2);   // lens shift
+
+  // three wall fixtures, unevenly spaced; one failing
+  float lth=CAM2.z;
+  vec3 LP[3]; float LI[3];
+  float la[3]; la[0]=lth-0.95; la[1]=lth-0.2; la[2]=lth+0.55;
+  for(int k=0;k<3;k++){ float a=la[k]; LP[k]=vec3(5.2*cos(a),5.2*sin(a),P*a/(2.0*PI)+2.4); }
+  float flick=0.93+0.07*vn(vec2(t*7.0,2.0));
+  LI[0]=2.4; LI[1]=2.0*(0.55+0.45*smoothstep(0.25,0.6,vn(vec2(t*9.0,5.0)))); LI[2]=2.8*flick;
+  vec3 Lp=LP[2];
+
+  // surfaces
+  float tt=0.05,mat=0.0; bool hit=false;
+  for(int i=0;i<120;i++){
+    vec3 p=ro+rd*tt; float d=map(p,mat);
+    if(d<0.0015*tt){hit=true;break;}
+    tt+=d; if(tt>45.0)break;
+  }
+  float I=0.0;
+  float tEnd=hit?tt:45.0;
+  float focus=length(ta-ro);
+  float blurAmt=clamp(abs(tEnd-focus)/focus,0.0,1.0);
+  if(hit){
+    vec3 p=ro+rd*tt; vec3 n=nrm(p);
+    float r,th,dzc,dzs,lev; helix(p,r,th,dzc,dzs,lev);
+    vec3 L=Lp-p; float ld=length(L); L/=ld;
+    float diff=max(dot(n,L),0.0)/(1.0+0.05*ld*ld);
+    float alb=0.10;
+    float grime=n3(p*2.3)*0.6+n3(p*9.0)*0.4;
+    if(mat<1.5){
+      float u=P*th/(2.0*PI); float tr=fract(u/RISE);
+      float wear=h1(floor(u/RISE)+lev*40.0);
+      alb=0.08+0.05*smoothstep(0.85,1.0,tr)*wear+0.04*(grime-0.5);
+    }else if(mat<2.5){
+      float panel=step(0.97,fract(dzc/1.6+0.1*h1(floor(th*RO/2.3))));
+      alb=0.04+0.03*(grime-0.5)-0.025*panel;
+      alb*=0.75+0.5*smoothstep(0.3,0.8,n3(vec3(th*8.0,p.z*0.4,3.0)));
+    }else { alb=0.11; }
+    alb=mix(alb,0.08,blurAmt*0.7);
+    float spill=smoke(p+n*0.35,t)*0.9;
+    I=alb*(diff*0.8*flick+0.02)+0.3*spill*alb;
+  }
+
+  // volumetric dust through the stair annulus
+  float tA=circleExit(ro.xy,rd.xy,RI-0.6);
+  float tB=circleExit(ro.xy,rd.xy,RO);
+  tA=max(tA,0.0); tB=min(tB<0.0?tEnd:tB,tEnd);
+  float trans=1.0, glow=0.0;
+  if(tB>tA){
+    const int N=40;
+    float dt=(tB-tA)/float(N);
+    float jit=h(fc+fract(T)*17.0);
+    for(int i=0;i<N;i++){
+      float st=tA+(float(i)+jit)*dt;
+      vec3 p=ro+rd*st;
+      float dn=smoke(p,t);
+      if(dn>0.003){
+        float li=0.10, fwd=0.0;
+        for(int k=0;k<3;k++){ vec3 L=LP[k]-p; float ld2=dot(L,L);
+          float e=LI[k]/(1.0+0.05*ld2); li+=e;
+          fwd+=e*(0.6+0.9*pow(max(dot(normalize(L),-rd),0.0),3.0)); }
+        fwd/=max(li-0.10,1e-3);
+        float a=dn*dt*2.0;
+        glow+=trans*a*li*fwd;
+        trans*=exp(-a*0.7);
+        if(trans<0.03)break;
+      }
+    }
+  }
+  I=I*trans+glow*1.7;
+
+  // highlight roll-off: only the brightest part of the mass is compressed
+  float ex=max(I-HL_KNEE,0.0);
+  I=min(I,HL_KNEE)+ex*HL_SLOPE/(1.0+ex*0.8);
+
+  // aerial perspective
+  float fogA=1.0-exp(-tEnd*0.045);
+  vec3 ph=ro+rd*min(tEnd,20.0)-Lp;
+  float hazeLit=0.02+0.05/(1.0+0.02*dot(ph,ph));
+  I=mix(I,hazeLit,fogA*0.45);
+  vec3 pe=ro+rd*tEnd;
+  I*=mix(1.0,0.35,smoothstep(-2.0,-10.0,pe.z-ta.z));
+
+  vec3 col=grade(I);
+  float warm=smoothstep(0.55,0.75,n3(pe*0.9+7.0))*smoothstep(0.25,0.6,I);
+  col=mix(col,col*vec3(1.08,0.92,0.74),0.45*warm);
+
+  // cleared area (top-left), kept dark and empty
+  vec2 sq=vec2(fc.x/R.x,1.0-fc.y/R.y);
+  vec2 bq=abs(sq-vec2(0.315,0.22))-vec2(0.255,0.135);
+  float bd=length(max(bq,0.0))+min(max(bq.x,bq.y),0.0);
+  col*=mix(0.10,1.0,smoothstep(-0.02,0.10,bd));
+
+  vec2 vv=fc/R-0.5; vv.y*=0.8;
+  col*=1.0-0.55*dot(vv,vv);
+  float g=h(fc+fract(T*24.0)*91.7)-0.5;
+  col+=g*0.035*(0.4+col.g);
+  col*=FADE;
+  gl_FragColor=vec4(max(col,0.0),1.0);
+}`;
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
+var pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error('link',gl.getProgramInfoLog(pr));return;}
+gl.useProgram(pr);
+var b=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,b);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var al=gl.getAttribLocation(pr,'a');
+gl.enableVertexAttribArray(al);
+gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+var U={};['R','T','S2','FADE','CAM','CAM2','CAM3','FL'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k);});
+function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
+function size(){
+  var d=0.8*Math.min(window.devicePixelRatio||1,1.25),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+}
+/* camera: [camAngle, camRadius, eyeHeightAboveStair, targetAngle, roll, lens(focal), lightAngle, targetHeight, shiftX, shiftY] */
+var CAM=window.CAMOVR||[3.0,2.6,3.2,0.0,2.64,1.2,-0.4,1.2,0,0.3];
+/* default: flipped both ways (vh). Override via URL: ?flip=v, ?flip=h, or ?flip=none */
+var fp=(new URLSearchParams(location.search).get('flip')||'vh').toLowerCase();
+var FL=[fp.indexOf('h')>-1?-1:1,fp.indexOf('v')>-1?-1:1];
+var el=0,last=null,frozen=false;
+function draw(c){
+  size();
+  var fade=ss(TL.fadeIn[0],TL.fadeIn[1],c);
+  gl.uniform2f(U.R,cv.width,cv.height);
+  gl.uniform1f(U.T,c);
+  gl.uniform1f(U.S2,c);
+  gl.uniform1f(U.FADE,fade);
+  gl.uniform4f(U.CAM,CAM[0],CAM[1],CAM[2],CAM[3]);
+  gl.uniform4f(U.CAM2,CAM[4],CAM[5],CAM[6],CAM[7]);
+  gl.uniform2f(U.CAM3,CAM[8]||0,CAM[9]||0);
+  gl.uniform2f(U.FL,FL[0],FL[1]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+/* a resize clears the canvas, so repaint the held frame */
+window.addEventListener('resize',function(){if(frozen)draw(TL.freeze);});
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+  el=TL.freeze;frozen=true;draw(el);return;
+}
+function frame(now){
+  if(last===null)last=now;
+  if(!document.hidden){
+    el=Math.min(TL.freeze,el+Math.min((now-last)/1000,0.5));
+    draw(el);
+  }
+  last=now;
+  if(el<TL.freeze)requestAnimationFrame(frame);else frozen=true;
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
