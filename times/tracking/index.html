@@ -120,14 +120,13 @@ th.r,td.r{text-align:right}
 th.r .sort{flex-direction:row-reverse}
 tbody tr{transition:background .12s}
 tbody tr:hover{background:var(--panel-2)}
-.nmcell{display:flex;align-items:center;gap:12px;min-width:0}
-.ico{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px}
+.nmcell{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dash{color:var(--faint)}
 .nmcell strong{display:block;font-weight:600;color:var(--link);overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .nmcell small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .cat{display:inline-flex;align-items:center;gap:8px}
 .cat i{width:8px;height:8px;border-radius:50%}
 .amt{font-weight:700}
-.due{display:flex;align-items:center;gap:10px}
 tr.off td{color:var(--muted)}
 tr.off .nmcell strong{color:var(--muted)}
 tr.off .amt{text-decoration:line-through}
@@ -250,11 +249,12 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
     <table>
      <thead>
       <tr>
-       <th style="width:30%"><button class="sort" type="button" data-k="name">Name <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th style="width:26%"><button class="sort" type="button" data-k="name">Name <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th><button class="sort" type="button" data-k="category">Category <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th class="r"><button class="sort" type="button" data-k="amount">Amount <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th><button class="sort" type="button" data-k="cycle">Billed <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th><button class="sort" type="button" data-k="next">Next due <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th><button class="sort" type="button" data-k="days">Days left <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th><button class="sort" type="button" data-k="status">Status <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
        <th class="r" style="width:1%"><span class="sr">Actions</span></th>
       </tr>
@@ -372,7 +372,7 @@ let sort = { k: "next", dir: 1 };
 
 function sorter(a, b) {
   const v = s => ({ name: s.name.toLowerCase(), category: s.category, amount: s.amount, cycle: CYC_ORDER[s.cycle],
-    next: s.next.getTime(), status: s.active === false ? 1 : 0 })[sort.k];
+    next: s.next.getTime(), days: s.active === false ? Infinity : s.next.getTime(), status: s.active === false ? 1 : 0 })[sort.k];
   const x = v(a), y = v(b);
   return (x < y ? -1 : x > y ? 1 : 0) * sort.dir || a.next - b.next;
 }
@@ -406,19 +406,19 @@ function render() {
     const on = b.dataset.k === sort.k;
     if (on) b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort");
     b.title = { name: ["A to Z", "Z to A"], category: ["A to Z", "Z to A"], amount: ["Low to high", "High to low"], cycle: ["Shortest to longest", "Longest to shortest"],
-      next: ["Soonest first", "Latest first"], status: ["Active first", "Paused first"] }[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
+      next: ["Soonest first", "Latest first"], days: ["Fewest first", "Most first"], status: ["Active first", "Paused first"] }[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
   });
 
   $("#list").innerHTML = rows.length ? rows.map(s => {
     const off = s.active === false, n = daysUntil(s.next);
     const color = CAT_COLOR[s.category] || CAT_COLOR.Other;
     return `<tr class="${off ? "off" : ""}" data-id="${esc(s.id)}">
-      <td><div class="nmcell"><span class="ico" style="color:${color};border-color:${color}55" aria-hidden="true">${esc((s.name || "?").trim().charAt(0).toUpperCase())}</span>
-        <div style="min-width:0"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}</div></div></td>
+      <td><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}</div></td>
       <td><span class="cat"><i style="background:${color}"></i>${esc(s.category)}</span></td>
       <td class="r amt">${money(s.amount)}</td>
       <td>${FREQ_LABEL[s.cycle]}</td>
-      <td><div class="due"><span>${fmtDate(s.next)}</span>${off ? "" : pill(n)}</div></td>
+      <td>${fmtDate(s.next)}</td>
+      <td>${off ? `<span class="dash">&ndash;</span>` : pill(n)}</td>
       <td>${off ? `<span class="pill muted">Paused</span>` : `<span class="pill">Active</span>`}</td>
       <td><div class="act">
         <button data-a="edit" type="button" aria-label="Edit ${esc(s.name)}" title="Edit">${ICON.edit}</button>
@@ -426,7 +426,7 @@ function render() {
         <button data-a="del" type="button" aria-label="Delete ${esc(s.name)}" title="Delete">${ICON.del}</button>
       </div></td>
     </tr>`;
-  }).join("") : `<tr class="empty"><td colspan="7"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>`;
+  }).join("") : `<tr class="empty"><td colspan="8"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>`;
 
   $("#count").textContent = all.length ? `${all.length} subscription${all.length === 1 ? "" : "s"}` : "";
   $("#ftotal").innerHTML = all.length ? `Total: <b>${money(monthly)}</b>/month` : "";
