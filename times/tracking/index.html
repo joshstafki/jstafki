@@ -13,6 +13,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Layout switch: adds "ph" (phone, 640px or less) and "tab" (900px or less) to <html>.
+   Done in script so the phone layout does not depend on CSS width media queries. */
+(function () {
+  var r = document.documentElement;
+  function fit() {
+    var w = Math.min(window.innerWidth || 9999, r.clientWidth || 9999);
+    r.classList.toggle("tab", w <= 900);
+    r.classList.toggle("ph", w <= 640);
+    r.classList.toggle("xs", w <= 360);
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+})();
+</script>
 <style>
 :root{
   --bg:#131314;--panel:#1e1f20;--panel-2:#26272a;--ink:#e3e3e3;--muted:#a8abb0;--faint:#6f7378;--line:#3c3d40;
@@ -30,7 +46,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:16px 28px 80px}
 button,input,select{font:inherit;color:inherit}
@@ -39,17 +55,17 @@ button{cursor:pointer}
 
 /* Top bar */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 28px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.logo{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
 .who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .who img{width:32px;height:32px;border-radius:50%;display:block}
-.link{background:none;border:0;padding:6px 10px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600}
+.link{background:none;border:0;padding:6px 10px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
 .link:hover{color:var(--ink);background:var(--panel-2)}
 
 /* Greeting */
 .hello{margin:8px 0 36px}
-.hello h1{display:inline-block;margin:0;font-size:clamp(36px,6vw,52px);font-weight:600;letter-spacing:-.025em;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hello p{margin:2px 0 0;font-size:clamp(20px,3vw,28px);font-weight:500;letter-spacing:-.015em;color:var(--muted)}
+.hello h1{display:inline-block;margin:0;font-size:clamp(34px,6vw,52px);font-weight:600;letter-spacing:-.025em;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello p{margin:2px 0 0;font-size:clamp(18px,3vw,28px);font-weight:500;letter-spacing:-.015em;color:var(--muted)}
 
 .section{margin:0 0 14px;font-size:16px;font-weight:600;color:var(--muted)}
 
@@ -60,9 +76,11 @@ button{cursor:pointer}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn svg{flex:none}
+.btn.danger{color:var(--bad);border-color:var(--bad-soft)}
+.btn.danger:hover{background:var(--bad-soft)}
 .gbtn{padding:12px 22px;font-size:15px;background:var(--panel);border-color:var(--line)}
 
-/* Signed-out */
+/* Signed-out (centered) */
 .intro{min-height:calc(100vh - 140px);min-height:calc(100dvh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 0 48px}
 .intro .hello{margin:0 0 20px}
 .intro .lead{max-width:460px;margin:0 auto 32px;color:var(--muted);font-size:17px}
@@ -101,6 +119,7 @@ button{cursor:pointer}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .bar .section{margin:0}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
+.msort{display:none}
 .panel{overflow-x:auto}
 table{width:100%;min-width:820px;border-collapse:collapse;font-size:14px}
 th,td{border:1px solid var(--line);padding:0 16px;height:var(--row-h);text-align:left;vertical-align:middle;white-space:nowrap}
@@ -122,9 +141,10 @@ th.r .sort{flex-direction:row-reverse}
 tbody tr{transition:background .12s}
 tbody tr:hover{background:var(--panel-2)}
 .nmcell{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.dash{color:var(--faint)}
 .nmcell strong{display:block;font-weight:600;color:var(--link);overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .nmcell small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.msub{display:none}
+.dash{color:var(--faint)}
 .cat{display:inline-flex;align-items:center;gap:8px}
 .cat i{width:8px;height:8px;border-radius:50%}
 .amt{font-weight:700}
@@ -145,13 +165,15 @@ tr.off .amt{text-decoration:line-through}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:28px;width:min(460px,calc(100vw - 32px));box-shadow:0 24px 64px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
 dialog h2{margin:0 0 20px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+dialog.wide{width:min(520px,calc(100vw - 32px))}
 label{display:block;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--muted)}
 label .opt{font-weight:500;color:var(--faint)}
 input,select{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:15px;font-weight:500;color:var(--ink)}
 input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--accent-soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>label{min-width:0}
 .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-dialog.wide{width:min(520px,calc(100vw - 32px))}
+.dlgx{display:flex;gap:8px;margin-right:auto}
 .hint{margin:-8px 0 18px;font-size:14px;color:var(--muted)}
 .hint b{color:var(--ink)}
 .cols{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
@@ -169,69 +191,81 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
 .res ul li{padding:2px 0}
 .check{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:500;font-size:14px;color:var(--ink)}
 .check input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
-
-.msort{display:none}
-.mlabel{display:none}
-
-@media(max-width:900px){
-  .overview{grid-template-columns:1fr 1fr}
-  .overview .rail{grid-column:1/-1}
-}
-@media(max-width:640px){
-  .wrap{padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
-  .top{padding-bottom:20px}
-  .who #uname{display:none}
-  .hello{margin:4px 0 24px}
-  .overview{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
-  .stat{padding:18px 20px}
-  .big{font-size:34px}
-
-  /* Toolbar: title + actions on one line, sort control below */
-  .bar{display:grid;grid-template-columns:1fr auto;gap:10px}
-  .tools{grid-column:2;grid-row:1}
-  .tools .lbl{display:none}
-  .tools .btn{padding:0;width:40px;height:40px}
-  .tools .btn.pri{width:auto;padding:0 16px}
-  .msort{display:flex;gap:8px;grid-column:1/-1}
-  .msort select{flex:1;margin:0;height:40px;padding:0 12px;font-size:16px}
-  .msort .btn{height:40px;white-space:nowrap;font-size:13px}
-
-  /* Table becomes stacked rows */
-  .card:has(table){border-radius:var(--r)}
-  .panel{overflow:visible}
-  table{min-width:0;display:block}
-  thead{display:none}
-  tbody{display:block}
-  tbody tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name amt" "cat cyc" "due days" "st act";gap:6px 12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-  tbody tr:last-child{border-bottom:0}
-  tbody tr:hover{background:none}
-  td{display:block;height:auto;padding:0;border:0!important;white-space:normal;min-width:0}
-  .c-name{grid-area:name}.c-amt{grid-area:amt;font-size:16px}
-  .c-cat{grid-area:cat;font-size:13px;color:var(--muted)}.c-cyc{grid-area:cyc;text-align:right;font-size:13px;color:var(--muted)}
-  .c-due{grid-area:due;font-size:13px}.c-days{grid-area:days;text-align:right}
-  .c-st{grid-area:st}.c-act{grid-area:act}
-  .mlabel{display:inline;color:var(--muted)}
-  .nmcell strong{font-size:16px;max-width:none;white-space:nowrap}
-  .nmcell small{max-width:none}
-  .act{margin-right:-8px}
-  .act button{width:40px;height:40px}
-  .empty{display:block!important}
-  .empty td{padding:32px 16px}
-  .tfoot{padding:12px 16px}
-
-  /* Dialogs: full-width sheet, no iOS zoom on focus */
-  dialog{padding:22px 20px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
-  input,select{font-size:16px}
-  .foot .btn{flex:1;height:44px}
-
-  .intro{min-height:calc(100dvh - 120px)}
-  .intro .lead{font-size:16px}
-  .gbtn{width:100%;max-width:320px}
-}
-@media(max-width:360px){
-  .two{grid-template-columns:1fr;gap:0}
-}
 @media(prefers-reduced-motion:no-preference){.dot{transition:transform .15s}.dot:hover{transform:scale(1.4)}}
+
+/* ===== Tablet (900px or less) ===== */
+html.tab .overview{grid-template-columns:1fr 1fr}
+html.tab .overview .rail{grid-column:1/-1}
+
+/* ===== Phone (640px or less) ===== */
+html.ph .wrap{padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+html.ph .top{padding-bottom:16px}
+html.ph .who #uname{display:none}
+html.ph .who img{width:28px;height:28px}
+html.ph .hello{margin:0 0 20px}
+html.ph .hello h1{font-size:34px}
+html.ph .hello p{font-size:18px}
+html.ph .section{font-size:15px;margin-bottom:10px}
+
+/* Overview: two compact tiles; timeline hidden (days left shows in the list) */
+html.ph .overview{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+html.ph .overview .rail{display:none}
+html.ph .stat{padding:14px 16px}
+html.ph .label{font-size:12px}
+html.ph .big{font-size:26px;margin:4px 0 2px}
+html.ph .nm{font-size:18px;margin:4px 0 0}
+html.ph .meta{font-size:12px}
+html.ph .stat .pill{margin-top:8px}
+
+/* Toolbar: title + icon buttons on one line, sort below */
+html.ph .bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-bottom:10px}
+html.ph .bar .section{white-space:nowrap}
+html.ph .tools{grid-column:2;grid-row:1;gap:6px;flex-wrap:nowrap}
+html.ph .tools .lbl{display:none}
+html.ph .tools .btn{padding:0;width:38px;height:38px}
+html.ph .tools .btn.pri{width:auto;padding:0 14px}
+html.ph .msort{display:flex;gap:8px;grid-column:1/-1}
+html.ph .msort select{flex:1;min-width:0;margin:0;height:38px;min-height:0;padding:0 12px;font-size:16px;border-radius:999px}
+html.ph .msort .btn{height:38px;padding:0 14px;white-space:nowrap;font-size:13px}
+
+/* List: two lines per subscription; tap a row to edit */
+html.ph .panel{overflow:visible}
+html.ph table{min-width:0;width:100%;display:block}
+html.ph thead{display:none}
+html.ph tbody{display:block}
+html.ph tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name amt" "name days";gap:4px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.ph tbody tr:last-child{border-bottom:0}
+html.ph tbody tr:hover{background:none}
+html.ph tbody tr:active{background:var(--panel-2)}
+html.ph td{display:block;height:auto;padding:0;border:0;min-width:0}
+html.ph .c-cat,html.ph .c-cyc,html.ph .c-due,html.ph .c-st,html.ph .c-act{display:none}
+html.ph .c-name{grid-area:name}
+html.ph .c-amt{grid-area:amt;font-size:16px;text-align:right}
+html.ph .c-days{grid-area:days;text-align:right}
+html.ph .c-days .dash{display:none}
+html.ph .nmcell strong{font-size:16px;max-width:none;white-space:nowrap}
+html.ph .nmcell small{display:none}
+html.ph .msub{display:block;white-space:nowrap;font-size:13px;color:var(--muted)}
+html.ph tr.empty{display:block;cursor:default}
+html.ph .empty td{padding:32px 16px;white-space:normal}
+html.ph .tfoot{padding:12px 16px}
+
+/* Dialogs become bottom sheets */
+html.ph dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+html.ph input,html.ph select{font-size:16px;min-height:44px}
+html.ph input[type=date]{-webkit-appearance:none;appearance:none}
+html.ph .foot{flex-wrap:wrap}
+html.ph .foot .btn{flex:1;height:44px}
+html.ph .dlgx{width:100%;margin:0 0 4px}
+
+/* Signed-out on phones */
+html.ph .intro{min-height:calc(100vh - 110px);min-height:calc(100dvh - 110px)}
+html.ph .intro .lead{font-size:16px}
+html.ph .gbtn{width:100%;max-width:320px}
+
+/* Very narrow phones */
+html.xs .two{grid-template-columns:1fr;gap:0}
+html.xs .big{font-size:22px}
 </style>
 </head>
 <body>
@@ -327,6 +361,7 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
  </main>
  <p id="msg" role="status"></p>
 </div>
+
 <dialog id="dlg">
  <form id="form">
   <h2 id="dlgTitle">Add subscription</h2>
@@ -345,6 +380,10 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
   </div>
   <label>Notes <span class="opt">(optional)</span><input id="f-notes" maxlength="120" autocomplete="off"></label>
   <div class="foot">
+   <div class="dlgx" id="dlgX" hidden>
+    <button class="btn" type="button" id="dPause">Pause</button>
+    <button class="btn danger" type="button" id="dDel">Delete</button>
+   </div>
    <button class="btn" type="button" id="cancel">Cancel</button>
    <button class="btn pri" type="submit" id="save">Save</button>
   </div>
@@ -402,6 +441,7 @@ const ICON = {
 let auth, db, user = null, subs = [], stop = null, editing = null;
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
 const say = (t = "", ok = false) => { $("#msg").textContent = t; $("#msg").style.color = ok ? "var(--muted)" : ""; };
+const isPhone = () => document.documentElement.classList.contains("ph");
 
 /* Next charge on or after today, rolled forward from any past billing date */
 function nextRenewal(s) {
@@ -446,7 +486,7 @@ function render() {
 
   $("#sTotal").innerHTML = `<span class="label">Monthly spend</span>
     <span class="big">${money(monthly)}</span>
-    <span class="meta"><b>${money(monthly * 12)}</b> per year &middot; <b>${live.length}</b> active${paused ? ` ${paused} paused` : ""}</span>`;
+    <span class="meta"><b>${money(monthly * 12)}</b> per year &middot; <b>${live.length}</b> active${paused ? `, ${paused} paused` : ""}</span>`;
   $("#sNext").innerHTML = first
     ? `<span class="label">Next renewal</span><span class="nm" title="${esc(first.name)}">${esc(first.name)}</span>
        <span class="meta">${money(first.amount)} on ${fmtDate(first.next)}</span>${pill(daysUntil(first.next))}`
@@ -478,11 +518,11 @@ function render() {
     const off = s.active === false, n = daysUntil(s.next);
     const color = CAT_COLOR[s.category] || CAT_COLOR.Other;
     return `<tr class="${off ? "off" : ""}" data-id="${esc(s.id)}">
-      <td class="c-name"><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}</div></td>
+      <td class="c-name"><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}<span class="msub">${FREQ_LABEL[s.cycle]} &middot; ${off ? "Paused" : fmtDate(s.next)}</span></div></td>
       <td class="c-cat"><span class="cat"><i style="background:${color}"></i>${esc(s.category)}</span></td>
       <td class="r amt c-amt">${money(s.amount)}</td>
       <td class="c-cyc">${FREQ_LABEL[s.cycle]}</td>
-      <td class="c-due"><span class="mlabel">Next due </span>${fmtDate(s.next)}</td>
+      <td class="c-due">${fmtDate(s.next)}</td>
       <td class="c-days">${off ? `<span class="dash">&ndash;</span>` : pill(n)}</td>
       <td class="c-st">${off ? `<span class="pill muted">Paused</span>` : `<span class="pill">Active</span>`}</td>
       <td class="c-act"><div class="act">
@@ -514,6 +554,8 @@ function openForm(s) {
   $("#f-date").value = s?.renewal ?? new Date().toLocaleDateString("en-CA");
   $("#f-cat").value = s?.category ?? "Other";
   $("#f-notes").value = s?.notes ?? "";
+  $("#dlgX").hidden = !s;
+  if (s) $("#dPause").textContent = s.active === false ? "Resume" : "Pause";
   $("#dlg").showModal();
 }
 
@@ -720,8 +762,25 @@ const drop = $("#drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
+
+/* Edit sheet: pause / delete (used on phones, works everywhere) */
+$("#dPause").onclick = async () => {
+  const s = subs.find(x => x.id === editing); if (!s) return;
+  try { await setDoc(doc(subsCol(), s.id), { active: s.active === false, updatedAt: serverTimestamp() }, { merge: true }); $("#dlg").close(); }
+  catch (err) { say("Could not update: " + err.message); }
+};
+$("#dDel").onclick = async () => {
+  const s = subs.find(x => x.id === editing); if (!s || !confirm(`Delete ${s.name}?`)) return;
+  try { await deleteDoc(doc(subsCol(), s.id)); $("#dlg").close(); }
+  catch (err) { say("Could not delete: " + err.message); }
+};
 $("#list").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const b = e.target.closest("button[data-a]");
+  if (!b) {
+    const tr = e.target.closest("tr[data-id]");
+    if (tr && isPhone)) openForm(subs.find(x => x.id === tr.dataset.id));
+    return;
+  }
   const id = b.closest("tr").dataset.id, s = subs.find(x => x.id === id);
   try {
     if (b.dataset.a === "edit") openForm(s);
