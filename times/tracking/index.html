@@ -19,7 +19,7 @@
   --link:#8ab4f8;--accent:#8ab4f8;--on-accent:#0b1a33;--accent-soft:rgba(138,180,248,.14);
   --warn:#ffb26b;--warn-soft:rgba(255,145,60,.14);--bad:#f28b82;--bad-soft:rgba(242,139,130,.14);
   --grad:linear-gradient(90deg,#fbbc04 0%,#ff8a00 45%,#f4511e 100%);
-  --row-gap:25pt;--r:12px;color-scheme:dark
+  --row-h:25pt;--r:12px;color-scheme:dark
 }
 @media(prefers-color-scheme:light){:root{
   --bg:#f8f9fa;--panel:#fff;--panel-2:#f1f3f4;--ink:#1f1f1f;--muted:#5f6368;--faint:#9aa0a6;--line:#dadce0;
@@ -29,6 +29,7 @@
 }}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:16px 28px 80px}
@@ -99,25 +100,28 @@ button{cursor:pointer}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .bar .section{margin:0}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
-.panel{padding:8px 16px 4px;overflow-x:auto}
-table{width:100%;min-width:860px;border-collapse:separate;border-spacing:0 var(--row-gap);margin:calc(var(--row-gap) * -1 + 8px) 0 calc(var(--row-gap) * -1 + 4px)}
-th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:0 14px;vertical-align:bottom;white-space:nowrap}
+.panel{overflow-x:auto}
+table{width:100%;min-width:820px;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:0 16px;height:var(--row-h);text-align:left;vertical-align:middle;white-space:nowrap}
+tr>:first-child{border-left:0}
+tr>:last-child{border-right:0}
+thead tr:first-child th{border-top:0}
+tbody tr:last-child td{border-bottom:0}
+th{background:var(--panel-2);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 th.r,td.r{text-align:right}
-.sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:4px 0;font-weight:700;color:inherit;letter-spacing:.02em;text-transform:uppercase;font-size:12px}
+.sort{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
 .sort:hover{color:var(--ink)}
-.sort .ar{opacity:0;font-size:10px}
-.sort[aria-sort] .ar{opacity:1;color:var(--accent)}
+.ar{display:inline-flex;flex-direction:column;gap:1px;opacity:.35;transition:opacity .15s}
+.ar svg{width:8px;height:5px;display:block}
+.sort:hover .ar{opacity:.7}
+.sort[aria-sort] .ar{opacity:1}
+.sort[aria-sort] .ar svg{color:var(--faint)}
+.sort[aria-sort=ascending] .ar .up,.sort[aria-sort=descending] .ar .dn{color:var(--accent)}
 th.r .sort{flex-direction:row-reverse}
-th.r .f{text-align:right}
-.f{display:block;width:100%;height:34px;min-width:96px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:13px;font-weight:500;color:var(--ink)}
-.f:focus{border-color:var(--accent);outline:0}
-.f.on{border-color:var(--accent);background:var(--accent-soft)}
-td{background:var(--panel-2);padding:14px;font-size:14px;vertical-align:middle;white-space:nowrap;border-block:1px solid transparent;transition:background .12s}
-td:first-child{border-radius:10px 0 0 10px}
-td:last-child{border-radius:0 10px 10px 0}
-tbody tr:hover td{background:color-mix(in srgb,var(--panel-2) 80%,var(--ink) 6%)}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--panel-2)}
 .nmcell{display:flex;align-items:center;gap:12px;min-width:0}
-.ico{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ico{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px}
 .nmcell strong{display:block;font-weight:600;color:var(--link);overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .nmcell small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .cat{display:inline-flex;align-items:center;gap:8px}
@@ -128,13 +132,13 @@ tr.off td{color:var(--muted)}
 tr.off .nmcell strong{color:var(--muted)}
 tr.off .amt{text-decoration:line-through}
 .act{display:flex;justify-content:flex-end;gap:2px}
-.act button{display:grid;place-items:center;width:32px;height:32px;background:none;border:0;border-radius:50%;color:var(--muted)}
+.act button{display:grid;place-items:center;width:30px;height:30px;background:none;border:0;border-radius:50%;color:var(--muted)}
 .act button:hover{color:var(--ink);background:var(--line)}
-.act button[data-a=del\]:hover{color:var(--bad);background:var(--bad-soft)}
+.act button[data-a=del]:hover{color:var(--bad);background:var(--bad-soft)}
 .act svg{width:16px;height:16px}
-.empty td{text-align:center;padding:40px 14px;color:var(--muted);white-space:normal;border-radius:10px}
+.empty td{text-align:center;height:auto;padding:40px 16px;color:var(--muted);white-space:normal}
 .empty strong{display:block;color:var(--ink);margin-bottom:4px}
-.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px 14px;font-size:13px;color:var(--muted)}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .tfoot b{color:var(--ink)}
 
 /* Dialogs */
@@ -241,24 +245,18 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
    </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="overflow:hidden">
    <div class="panel">
     <table>
      <thead>
       <tr>
-       <th style="width:28%"><button class="sort" type="button" data-k="name">Name <span class="ar"></span></button>
-        <input class="f" id="fName" type="search" placeholder="Search" aria-label="Filter by name"></th>
-       <th><button class="sort" type="button" data-k="category">Category <span class="ar"></span></button>
-        <select class="f" id="fCat" aria-label="Filter by category"><option value="">All</option></select></th>
-       <th class="r"><button class="sort" type="button" data-k="amount">Amount <span class="ar"></span></button>
-        <input class="f" id="fAmt" type="number" min="0" step="1" inputmode="decimal" placeholder="Min $" aria-label="Minimum amount"></th>
-       <th><button class="sort" type="button" data-k="cycle">Billed <span class="ar"></span></button>
-        <select class="f" id="fCyc" aria-label="Filter by frequency"><option value="">All</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></th>
-       <th><button class="sort" type="button" data-k="next">Next due <span class="ar"></span></button>
-        <select class="f" id="fDue" aria-label="Filter by due date"><option value="">Any time</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option><option value="90">Next 90 days</option></select></th>
-       <th><button class="sort" type="button" data-k="status">Status <span class="ar"></span></button>
-        <select class="f" id="fSt" aria-label="Filter by status"><option value="">All</option><option value="active">Active</option><option value="paused">Paused</option></select></th>
-       <th class="r"><button class="link" id="clearF" type="button" hidden>Clear filters</button></th>
+       <th style="width:30%"><button class="sort" type="button" data-k="name">Name <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th><button class="sort" type="button" data-k="category">Category <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th class="r"><button class="sort" type="button" data-k="amount">Amount <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th><button class="sort" type="button" data-k="cycle">Billed <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th><button class="sort" type="button" data-k="next">Next due <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th><button class="sort" type="button" data-k="status">Status <span class="ar" aria-hidden="true"><svg class="up" viewBox="0 0 8 5"><path d="M4 0 8 5H0z" fill="currentColor"/></svg><svg class="dn" viewBox="0 0 8 5"><path d="M4 5 0 0h8z" fill="currentColor"/></svg></span></button></th>
+       <th class="r" style="width:1%"><span class="sr">Actions</span></th>
       </tr>
      </thead>
      <tbody id="list"></tbody>
@@ -337,7 +335,7 @@ const CAT_COLOR = { Streaming: "#e11d48", Music: "#7c3aed", Software: "#2563eb",
 const ICON = {
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>',
-  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 5l12 7-12 7Z"/>/svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 5l12 7-12 7Z"/></svg>',
   del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
 };
 
@@ -372,18 +370,6 @@ const FREQ_LABEL = { weekly: "Weekly", monthly: "Monthly", quarterly: "Quarterly
 const CYC_ORDER = { weekly: 0, monthly: 1, quarterly: 2, yearly: 3 };
 let sort = { k: "next", dir: 1 };
 
-function filtered(rows) {
-  const q = $("#fName").value.trim().toLowerCase(), cat = $("#fCat").value, cyc = $("#fCyc").value;
-  const min = parseFloat($("#fAmt").value), due = Number($("#fDue").value), st = $("#fSt").value;
-  return rows.filter(s =>
-    (!q || s.name.toLowerCase().includes(q) || (s.notes || "").toLowerCase().includes(q)) &&
-    (!cat || s.category === cat) &&
-    (!cyc || s.cycle === cyc) &&
-    (!(min > 0) || s.amount >= min) &&
-    (!due || (s.active !== false && daysUntil(s.next) <= due)) &&
-    (!st || (st === "paused") === (s.active === false)));
-}
-
 function sorter(a, b) {
   const v = s => ({ name: s.name.toLowerCase(), category: s.category, amount: s.amount, cycle: CYC_ORDER[s.cycle],
     next: s.next.getTime(), status: s.active === false ? 1 : 0 })[sort.k];
@@ -415,14 +401,12 @@ function render() {
   }).join("");
   $("#ticks").innerHTML = [0, 7, 14, 21, 30].map(n => `<span style="left:${n / 30 * 100}%">${n === 0 ? "Today" : n + "d"}</span>`).join("");
 
-  const rows = filtered(all).sort(sorter);
-  const anyFilter = [...document.querySelectorAll(".f")].some(f => { const on = f.value !== ""; f.classList.toggle("on", on); return on; });
-  $("#clearF").hidden = !anyFilter;
+  const rows = all.sort(sorter);
   document.querySelectorAll(".sort").forEach(b => {
     const on = b.dataset.k === sort.k;
-    b.toggleAttribute("aria-sort", on);
-    if (on) b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending");
-    b.querySelector(".ar").textContent = on ? (sort.dir > 0 ? "▲" : "▼") : "▲";
+    if (on) b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort");
+    b.title = { name: ["A to Z", "Z to A"], category: ["A to Z", "Z to A"], amount: ["Low to high", "High to low"], cycle: ["Shortest to longest", "Longest to shortest"],
+      next: ["Soonest first", "Latest first"], status: ["Active first", "Paused first"] }[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
   });
 
   $("#list").innerHTML = rows.length ? rows.map(s => {
@@ -442,19 +426,13 @@ function render() {
         <button data-a="del" type="button" aria-label="Delete ${esc(s.name)}" title="Delete">${ICON.del}</button>
       </div></td>
     </tr>`;
-  }).join("") : all.length
-    ? `<tr class="empty"><td colspan="7"><strong>No matches</strong>Try clearing a filter.</td></tr>`
-    : `<tr class="empty"><td colspan="7"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>`;
+  }).join("") : `<tr class="empty"><td colspan="7"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>`;
 
-  const shownMonthly = rows.filter(s => s.active !== false).reduce((t, s) => t + s.amount * CYC[s.cycle][1], 0);
-  $("#count").textContent = all.length ? `${rows.length} of ${all.length}` : "";
-  $("#ftotal").innerHTML = rows.length && anyFilter ? `Filtered: <b>${money(shownMonthly)}</b>/month` : "";
+  $("#count").textContent = all.length ? `${all.length} subscription${all.length === 1 ? "" : "s"}` : "";
+  $("#ftotal").innerHTML = all.length ? `Total: <b>${money(monthly)}</b>/month` : "";
 }
 
-/* Table controls */
-$("#fCat").insertAdjacentHTML("beforeend", Object.keys(CAT_COLOR).map(c => `<option>${c}</option>`).join(""));
-document.querySelectorAll(".f").forEach(f => f.addEventListener("input", render));
-$("#clearF").onclick = () => { document.querySelectorAll(".f").forEach(f => f.value = ""); render(); };
+/* Sorting: select a header to sort; select again to reverse */
 document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () => {
   sort = sort.k === b.dataset.k ? { k: sort.k, dir: -sort.dir } : { k: b.dataset.k, dir: b.dataset.k === "amount" ? -1 : 1 };
   render();
@@ -533,10 +511,11 @@ const csvCell = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"
 const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 
 function parseDate(s) {
-  s = s.trim(); let y, m, d, r;
-  if ((r = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [, y, m, d] = r.map(Number);
-  else if ((r = s.match(/^(\d{1,2})\d{1,2}\d{2}|\d{4}$/))) { [, m, d, y] = r.map(Number); if (y < 100) y += 2000; }
-  else return null;
+  const t0 = s.trim(), iso = t0.includes("-") && t0.indexOf("-") === 4;
+  const p = t0.split(iso ? "-" : t0.includes("/") ? "/" : "-").map(x => x.trim());
+  if (p.length !== 3 || p.some(x => !/^\d+$/.test(x))) return null;
+  let [y, m, d] = iso ? p.map(Number) : [Number(p[2]), Number(p[0]), Number(p[1])];
+  if (y < 100) y += 2000;
   const t = new Date(y, m - 1, d);
   return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? isoDate(t) : null;
 }
