@@ -455,7 +455,7 @@ const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r
 function parseDate(s) {
   s = s.trim(); let y, m, d, r;
   if ((r = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [, y, m, d] = r.map(Number);
-  else if ((r = s.match(/^(\d{1,2})\d{1,2}\d{2}|\d{4}$/))) { [, m, d, y] = r.map(Number); if (y < 100) y += 2000; }
+    else if ((r = s.match(/^(\d{1,2})\d{1,2}\d{2}|\d{4}$/))) { [, m, d, y] = r.map(Number); if (y < 100) y += 2000; }
   else return null;
   const t = new Date(y, m - 1, d);
   return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? isoDate(t) : null;
