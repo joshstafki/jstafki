@@ -255,6 +255,23 @@ html.ph .intro .lead{font-size:16px}
 html.ph .gbtn{width:100%;max-width:320px}
 html.xs .two{grid-template-columns:1fr;gap:0}
 html.xs .big{font-size:22px}
+
+/* Date range filter */
+.range{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.range label{margin:0;min-width:150px}
+.range input{margin-top:4px;padding:7px 12px;border-radius:999px;font-size:14px}
+.range .btn{height:38px}
+.range .rnote{flex:1 1 100%;font-size:13px;color:var(--muted)}
+.range .rnote:empty{display:none}
+.range .rnote.err{color:var(--bad)}
+.range.on input{border-color:var(--accent)}
+.xn{font-size:12px;color:var(--muted);font-weight:600}
+html.ph .range{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+html.ph .range label{min-width:0}
+html.ph .range input{min-height:38px;height:38px}
+html.ph .range .rnote{grid-column:1/-1}
+html.xs .range{grid-template-columns:1fr 1fr}
+html.xs .range .btn{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -325,6 +342,13 @@ html.xs .big{font-size:22px}
      Add
     </button>
    </div>
+  </div>
+
+  <div class="range" id="range">
+   <label>From<input type="date" id="rFrom"></label>
+   <label>To<input type="date" id="rTo"></label>
+   <button class="btn" type="button" id="rClear" disabled>Show all</button>
+   <span class="rnote" id="rNote" aria-live="polite"></span>
   </div>
 
   <div class="card" style="overflow:hidden">
@@ -401,7 +425,7 @@ html.xs .big{font-size:22px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, addDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* NOTE: this script uses no backtick (template) strings on purpose, so it survives copy/paste. */
 
@@ -454,9 +478,9 @@ function nextRenewal(s) {
   return t;
 }
 const daysUntil = d => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 864e5); };
-const dayText = n => n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days";
+const dayText = n => n === 0 ? "Today" : n === 1 ? "Tomorrow" : n === -1 ? "Yesterday" : n < 0 ? (-n) + " days ago" : "In " + n + " days";
 const fmtDate = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
-const pill = n => '<span class="pill' + (n <= 3 ? " soon" : "") + '">' + dayText(n) + "</span>";
+const pill = n => '<span class="pill' + (n < 0 ? " muted" : n <= 3 ? " soon" : "") + '">' + dayText(n) + "</span>";
 
 const FREQ_LABEL = { weekly: "Weekly", monthly: "Monthly", quarterly: "Quarterly", yearly: "Yearly" };
 const CYC_ORDER = { weekly: 0, monthly: 1, quarterly: 2, yearly: 3 };
@@ -492,7 +516,7 @@ function rowHtml(s) {
       '<span class="msub">' + FREQ_LABEL[s.cycle] + " &middot; " + (off ? "Paused" : fmtDate(s.next)) + "</span></div></td>" +
     '<td class="c-cat"><span class="cat"><i style="background:' + color + '"></i>' + esc(s.category) + "</span></td>" +
     '<td class="r amt c-amt">' + money(s.amount) + "</td>" +
-    '<td class="c-cyc">' + FREQ_LABEL[s.cycle] + "</td>" +
+    '<td class="c-cyc">' + FREQ_LABEL[s.cycle] + (s.hits > 1 ? ' <span class="xn">&times;' + s.hits + "</span>" : "") + "</td>" +
     '<td class="c-due">' + fmtDate(s.next) + "</td>" +
     '<td class="c-days">' + (off ? '<span class="dash">&ndash;</span>' : pill(n)) + "</td>" +
     '<td class="c-st">' + (off ? '<span class="pill muted">Paused</span>' : '<span class="pill">Active</span>') + "</td>" +
@@ -502,6 +526,76 @@ function rowHtml(s) {
       '<button data-a="del" type="button" aria-label="Delete ' + name + '" title="Delete">' + ICON.del + "</button>" +
     "</div></td></tr>";
 }
+
+/* ---------- Date range filter (saved per user in Firestore + this browser) ---------- */
+let range = { from: "", to: "" };
+const ymd = s => { const p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const rangeOn = () => !!(range.from && range.to && range.from <= range.to);
+const rKey = () => "subs.range." + (user ? user.uid : "");
+
+/* All charge dates of a subscription between a and b (inclusive), stepping along its cycle from the billing date */
+function chargesIn(s, a, b) {
+  const p = s.renewal.split("-").map(Number), y = p[0], m = p[1], d = p[2], out = [];
+  if (s.cycle === "weekly") {
+    const anchor = new Date(y, m - 1, d);
+    let k = Math.floor(Math.round((a - anchor) / 864e5) / 7) - 1;
+    for (let i = 0; i < 6000; i++, k++) {
+      const t = new Date(y, m - 1, d + k * 7);
+      if (t > b) break;
+      if (t >= a) out.push(t);
+    }
+    return out;
+  }
+  const step = STEP[s.cycle];
+  let k = Math.floor(((a.getFullYear() - y) * 12 + a.getMonth() - (m - 1)) / step) - 1;
+  for (let i = 0; i < 2000; i++, k++) {
+    const base = new Date(y, m - 1 + k * step, 1);
+    const last = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    const t = new Date(base.getFullYear(), base.getMonth(), Math.min(d, last));
+    if (t > b) break;
+    if (t >= a) out.push(t);
+  }
+  return out;
+}
+
+function syncRangeUi() {
+  $("#rFrom").value = range.from; $("#rTo").value = range.to;
+  $("#rTo").min = range.from || ""; $("#rFrom").max = range.to || "";
+  $("#range").classList.toggle("on", rangeOn());
+  $("#rClear").disabled = !range.from && !range.to;
+  const note = $("#rNote");
+  note.classList.remove("err");
+  if (range.from && range.to && range.from > range.to) { note.textContent = "The start date is after the end date."; note.classList.add("err"); }
+  else if ((range.from || range.to) && !rangeOn()) note.textContent = "Pick both dates to filter.";
+  else note.textContent = "";
+}
+
+function setRange(r, persist) {
+  range = { from: r && r.from || "", to: r && r.to || "" };
+  syncRangeUi();
+  if (persist && user) {
+    try { localStorage.setItem(rKey(), JSON.stringify(range)); } catch (e) {}
+    setDoc(doc(db, "users", user.uid), { billRange: range }, { merge: true }).catch(() => {});
+  }
+  render();
+}
+
+function loadRange(u) {
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem("subs.range." + u.uid) || "null"); } catch (e) {}
+  setRange(local, false);
+  getDoc(doc(db, "users", u.uid)).then(snap => {
+    const r = snap.exists() && snap.data().billRange;
+    if (r && user && user.uid === u.uid && (r.from !== range.from || r.to !== range.to)) {
+      try { localStorage.setItem(rKey(), JSON.stringify(r)); } catch (e) {}
+      setRange(r, false);
+    }
+  }).catch(() => {});
+}
+
+$("#rFrom").addEventListener("change", e => setRange({ from: e.target.value, to: range.to }, true));
+$("#rTo").addEventListener("change", e => setRange({ from: range.from, to: e.target.value }, true));
+$("#rClear").onclick = () => setRange(null, true);
 
 function render() {
   const all = subs.map(s => Object.assign({}, s, { next: nextRenewal(s) }));
@@ -527,7 +621,16 @@ function render() {
   }).join("");
   $("#ticks").innerHTML = [0, 7, 14, 21, 30].map(n => '<span style="left:' + (n / 30 * 100) + '%">' + (n === 0 ? "Today" : n + "d") + "</span>").join("");
 
-  const rows = all.sort(sorter);
+  const on = rangeOn();
+  let rows = all, bills = 0, inRange = 0;
+  if (on) {
+    const a = ymd(range.from), b = ymd(range.to);
+    rows = live.map(s => { const c = chargesIn(s, a, b); return c.length ? Object.assign({}, s, { next: c[0], hits: c.length }) : null; }).filter(Boolean);
+    bills = rows.reduce((t, s) => t + s.hits, 0);
+    inRange = rows.reduce((t, s) => t + s.amount * s.hits, 0);
+    $("#rNote").textContent = "Showing bills from " + fmtDate(a) + " to " + fmtDate(b) + ". Paused subscriptions are hidden.";
+  }
+  rows = rows.slice().sort(sorter);
   document.querySelectorAll(".sort").forEach(b => {
     const on = b.dataset.k === sort.k;
     if (on) b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort");
@@ -537,10 +640,16 @@ function render() {
   $("#mDir").textContent = (sort.dir > 0 ? "▲ " : "▼ ") + SHORT[sort.k][sort.dir > 0 ? 0 : 1];
 
   $("#list").innerHTML = rows.length ? rows.map(rowHtml).join("")
+    : on ? '<tr class="empty"><td colspan="8"><strong>No bills in this date range</strong>Change the dates or select Show all.</td></tr>'
     : '<tr class="empty"><td colspan="8"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>';
 
-  $("#count").textContent = all.length ? plural(all.length, "subscription") : "";
-  $("#ftotal").innerHTML = all.length ? "Total: <b>" + money(monthly) + "</b>/month" : "";
+  if (on) {
+    $("#count").textContent = rows.length ? plural(rows.length, "subscription") + " · " + plural(bills, "bill") : "";
+    $("#ftotal").innerHTML = rows.length ? "Due in range: <b>" + money(inRange) + "</b>" : "";
+  } else {
+    $("#count").textContent = all.length ? plural(all.length, "subscription") : "";
+    $("#ftotal").innerHTML = all.length ? "Total: <b>" + money(monthly) + "</b>/month" : "";
+  }
 }
 
 /* Sorting: select a header to sort; select again to reverse */
@@ -828,7 +937,8 @@ if (!configured) {
     $("#out").hidden = !!u; $("#app").hidden = !u; $("#who").hidden = !u;
     if (stop) { stop(); stop = null; }
     subs = [];
-    if (!u) return;
+    if (!u) { range = { from: "", to: "" }; return; }
+    loadRange(u);
     $("#avatar").src = u.photoURL || ""; $("#avatar").hidden = !u.photoURL;
     $("#uname").textContent = u.displayName || u.email;
     const first = (u.displayName || "").trim().split(/\s+/)[0];
