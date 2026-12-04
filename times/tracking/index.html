@@ -14,8 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-/* Layout switch: adds "ph" (phone, 640px or less) and "tab" (900px or less) to <html>.
-   Done in script so the phone layout does not depend on CSS width media queries. */
+/* Layout switch: adds "ph" (phone, 640px or less) and "tab" (900px or less) to <html>. */
 (function () {
   var r = document.documentElement;
   function fit() {
@@ -154,7 +153,7 @@ tr.off .amt{text-decoration:line-through}
 .act{display:flex;justify-content:flex-end;gap:2px}
 .act button{display:grid;place-items:center;width:30px;height:30px;background:none;border:0;border-radius:50%;color:var(--muted)}
 .act button:hover{color:var(--ink);background:var(--line)}
-.act button[data-a=del\]:hover{color:var(--bad);background:var(--bad-soft)}
+.act button[data-a=del]:hover{color:var(--bad);background:var(--bad-soft)}
 .act svg{width:16px;height:16px}
 .empty td{text-align:center;height:auto;padding:40px 16px;color:var(--muted);white-space:normal}
 .empty strong{display:block;color:var(--ink);margin-bottom:4px}
@@ -206,8 +205,6 @@ html.ph .hello{margin:0 0 20px}
 html.ph .hello h1{font-size:34px}
 html.ph .hello p{font-size:18px}
 html.ph .section{font-size:15px;margin-bottom:10px}
-
-/* Overview: two compact tiles; timeline hidden (days left shows in the list) */
 html.ph .overview{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
 html.ph .overview .rail{display:none}
 html.ph .stat{padding:14px 16px}
@@ -216,8 +213,6 @@ html.ph .big{font-size:26px;margin:4px 0 2px}
 html.ph .nm{font-size:18px;margin:4px 0 0}
 html.ph .meta{font-size:12px}
 html.ph .stat .pill{margin-top:8px}
-
-/* Toolbar: title + icon buttons on one line, sort below */
 html.ph .bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-bottom:10px}
 html.ph .bar .section{white-space:nowrap}
 html.ph .tools{grid-column:2;grid-row:1;gap:6px;flex-wrap:nowrap}
@@ -227,8 +222,6 @@ html.ph .tools .btn.pri{width:auto;padding:0 14px}
 html.ph .msort{display:flex;gap:8px;grid-column:1/-1}
 html.ph .msort select{flex:1;min-width:0;margin:0;height:38px;min-height:0;padding:0 12px;font-size:16px;border-radius:999px}
 html.ph .msort .btn{height:38px;padding:0 14px;white-space:nowrap;font-size:13px}
-
-/* List: two lines per subscription; tap a row to edit */
 html.ph .panel{overflow:visible}
 html.ph table{min-width:0;width:100%;display:block}
 html.ph thead{display:none}
@@ -249,21 +242,15 @@ html.ph .msub{display:block;white-space:nowrap;font-size:13px;color:var(--muted)
 html.ph tr.empty{display:block;cursor:default}
 html.ph .empty td{padding:32px 16px;white-space:normal}
 html.ph .tfoot{padding:12px 16px}
-
-/* Dialogs become bottom sheets */
 html.ph dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
 html.ph input,html.ph select{font-size:16px;min-height:44px}
 html.ph input[type=date]{-webkit-appearance:none;appearance:none}
 html.ph .foot{flex-wrap:wrap}
 html.ph .foot .btn{flex:1;height:44px}
 html.ph .dlgx{width:100%;margin:0 0 4px}
-
-/* Signed-out on phones */
 html.ph .intro{min-height:calc(100vh - 110px);min-height:calc(100dvh - 110px)}
 html.ph .intro .lead{font-size:16px}
 html.ph .gbtn{width:100%;max-width:320px}
-
-/* Very narrow phones */
 html.xs .two{grid-template-columns:1fr;gap:0}
 html.xs .big{font-size:22px}
 </style>
@@ -414,6 +401,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+/* NOTE: this script uses no backtick (template) strings on purpose, so it survives copy/paste. */
+
 /* Firebase console > Project settings > Your apps > Web app > SDK setup and configuration */
 const firebaseConfig = {
     apiKey: "AIzaSyB_9BiqzH1KQEa6lNIxX2htTWDUhAVasB8",
@@ -426,8 +415,9 @@ const firebaseConfig = {
   };
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 const CYC = { weekly: ["week", 52 / 12], monthly: ["month", 1], quarterly: ["quarter", 1 / 3], yearly: ["year", 1 / 12] };
 const STEP = { monthly: 1, quarterly: 3, yearly: 12 };
 const CAT_COLOR = { Streaming: "#e11d48", Music: "#7c3aed", Software: "#2563eb", "Cloud storage": "#0891b2", Gaming: "#16a34a", News: "#475569", Fitness: "#ea580c", Utilities: "#ca8a04", Other: "#64748b" };
@@ -440,12 +430,12 @@ const ICON = {
 
 let auth, db, user = null, subs = [], stop = null, editing = null;
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
-const say = (t = "", ok = false) => { $("#msg").textContent = t; $("#msg").style.color = ok ? "var(--muted)" : ""; };
+const say = (t, ok) => { $("#msg").textContent = t || ""; $("#msg").style.color = ok ? "var(--muted)" : ""; };
 const isPhone = () => document.documentElement.classList.contains("ph");
 
 /* Next charge on or after today, rolled forward from any past billing date */
 function nextRenewal(s) {
-  const [y, m, d] = s.renewal.split("-").map(Number);
+  const p = s.renewal.split("-").map(Number), y = p[0], m = p[1], d = p[2];
   const today = new Date(); today.setHours(0, 0, 0, 0);
   if (s.cycle === "weekly") {
     const t = new Date(y, m - 1, d);
@@ -462,83 +452,97 @@ function nextRenewal(s) {
   return t;
 }
 const daysUntil = d => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 864e5); };
-const dayText = n => n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
+const dayText = n => n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days";
 const fmtDate = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
-const pill = n => `<span class="pill${n <= 3 ? " soon" : ""}">${dayText(n)}</span>`;
+const pill = n => '<span class="pill' + (n <= 3 ? " soon" : "") + '">' + dayText(n) + "</span>";
 
 const FREQ_LABEL = { weekly: "Weekly", monthly: "Monthly", quarterly: "Quarterly", yearly: "Yearly" };
 const CYC_ORDER = { weekly: 0, monthly: 1, quarterly: 2, yearly: 3 };
+const TIPS = { name: ["A to Z", "Z to A"], category: ["A to Z", "Z to A"], amount: ["Low to high", "High to low"], cycle: ["Shortest to longest", "Longest to shortest"],
+  next: ["Soonest first", "Latest first"], days: ["Fewest first", "Most first"], status: ["Active first", "Paused first"] };
+const SHORT = { name: ["A–Z", "Z–A"], category: ["A–Z", "Z–A"], amount: ["Low–high", "High–low"], cycle: ["Short–long", "Long–short"],
+  next: ["Soonest", "Latest"], days: ["Fewest", "Most"], status: ["Active", "Paused"] };
 let sort = { k: "next", dir: 1 };
 
+function sortValue(s) {
+  switch (sort.k) {
+    case "name": return s.name.toLowerCase();
+    case "category": return s.category;
+    case "amount": return s.amount;
+    case "cycle": return CYC_ORDER[s.cycle];
+    case "days": return s.active === false ? Infinity : s.next.getTime();
+    case "status": return s.active === false ? 1 : 0;
+    default: return s.next.getTime();
+  }
+}
 function sorter(a, b) {
-  const v = s => ({ name: s.name.toLowerCase(), category: s.category, amount: s.amount, cycle: CYC_ORDER[s.cycle],
-    next: s.next.getTime(), days: s.active === false ? Infinity : s.next.getTime(), status: s.active === false ? 1 : 0 })[sort.k];
-  const x = v(a), y = v(b);
+  const x = sortValue(a), y = sortValue(b);
   return (x < y ? -1 : x > y ? 1 : 0) * sort.dir || a.next - b.next;
 }
 
+function rowHtml(s) {
+  const off = s.active === false, n = daysUntil(s.next);
+  const color = CAT_COLOR[s.category] || CAT_COLOR.Other;
+  const name = esc(s.name);
+  return '<tr class="' + (off ? "off" : "") + '" data-id="' + esc(s.id) + '">' +
+    '<td class="c-name"><div class="nmcell"><strong>' + name + "</strong>" +
+      (s.notes ? "<small>" + esc(s.notes) + "</small>" : "") +
+      '<span class="msub">' + FREQ_LABEL[s.cycle] + " &middot; " + (off ? "Paused" : fmtDate(s.next)) + "</span></div></td>" +
+    '<td class="c-cat"><span class="cat"><i style="background:' + color + '"></i>' + esc(s.category) + "</span></td>" +
+    '<td class="r amt c-amt">' + money(s.amount) + "</td>" +
+    '<td class="c-cyc">' + FREQ_LABEL[s.cycle] + "</td>" +
+    '<td class="c-due">' + fmtDate(s.next) + "</td>" +
+    '<td class="c-days">' + (off ? '<span class="dash">&ndash;</span>' : pill(n)) + "</td>" +
+    '<td class="c-st">' + (off ? '<span class="pill muted">Paused</span>' : '<span class="pill">Active</span>') + "</td>" +
+    '<td class="c-act"><div class="act">' +
+      '<button data-a="edit" type="button" aria-label="Edit ' + name + '" title="Edit">' + ICON.edit + "</button>" +
+      '<button data-a="toggle" type="button" aria-label="' + (off ? "Resume " : "Pause ") + name + '" title="' + (off ? "Resume" : "Pause") + '">' + (off ? ICON.play : ICON.pause) + "</button>" +
+      '<button data-a="del" type="button" aria-label="Delete ' + name + '" title="Delete">' + ICON.del + "</button>" +
+    "</div></td></tr>";
+}
+
 function render() {
-  const all = subs.map(s => ({ ...s, next: nextRenewal(s) }));
+  const all = subs.map(s => Object.assign({}, s, { next: nextRenewal(s) }));
   const live = all.filter(s => s.active !== false).sort((a, b) => a.next - b.next);
   const paused = all.length - live.length;
   const monthly = live.reduce((t, s) => t + s.amount * CYC[s.cycle][1], 0);
   const first = live[0];
 
-  $("#sTotal").innerHTML = `<span class="label">Monthly spend</span>
-    <span class="big">${money(monthly)}</span>
-    <span class="meta"><b>${money(monthly * 12)}</b> per year &middot; <b>${live.length}</b> active${paused ? `, ${paused} paused` : ""}</span>`;
+  $("#sTotal").innerHTML = '<span class="label">Monthly spend</span>' +
+    '<span class="big">' + money(monthly) + "</span>" +
+    '<span class="meta"><b>' + money(monthly * 12) + "</b> per year &middot; <b>" + live.length + "</b> active" + (paused ? ", " + paused + " paused" : "") + "</span>";
   $("#sNext").innerHTML = first
-    ? `<span class="label">Next renewal</span><span class="nm" title="${esc(first.name)}">${esc(first.name)}</span>
-       <span class="meta">${money(first.amount)} on ${fmtDate(first.next)}</span>${pill(daysUntil(first.next))}`
-    : `<span class="label">Next renewal</span><span class="nm" style="color:var(--faint)">None</span><span class="meta">Add a subscription to see it here.</span>`;
+    ? '<span class="label">Next renewal</span><span class="nm" title="' + esc(first.name) + '">' + esc(first.name) + "</span>" +
+      '<span class="meta">' + money(first.amount) + " on " + fmtDate(first.next) + "</span>" + pill(daysUntil(first.next))
+    : '<span class="label">Next renewal</span><span class="nm" style="color:var(--faint)">None</span><span class="meta">Add a subscription to see it here.</span>';
 
   const soon = live.filter(s => daysUntil(s.next) <= 30);
   const due = soon.reduce((t, s) => t + s.amount, 0);
-  $("#railNote").textContent = soon.length ? `${soon.length} renewal${soon.length > 1 ? "s" : ""}, ${money(due)}` : "Nothing due";
+  $("#railNote").textContent = soon.length ? plural(soon.length, "renewal") + ", " + money(due) : "Nothing due";
   $("#track").innerHTML = soon.map(s => {
     const n = daysUntil(s.next);
-    return `<span class="dot${n <= 3 ? " soon" : ""}" style="left:${n / 30 * 100}%" title="${esc(s.name)}: ${money(s.amount)}, ${dayText(n).toLowerCase()}"></span>`;
+    return '<span class="dot' + (n <= 3 ? " soon" : "") + '" style="left:' + (n / 30 * 100) + '%" title="' + esc(s.name) + ": " + money(s.amount) + ", " + dayText(n).toLowerCase() + '"></span>';
   }).join("");
-  $("#ticks").innerHTML = [0, 7, 14, 21, 30].map(n => `<span style="left:${n / 30 * 100}%">${n === 0 ? "Today" : n + "d"}</span>`).join("");
+  $("#ticks").innerHTML = [0, 7, 14, 21, 30].map(n => '<span style="left:' + (n / 30 * 100) + '%">' + (n === 0 ? "Today" : n + "d") + "</span>").join("");
 
   const rows = all.sort(sorter);
   document.querySelectorAll(".sort").forEach(b => {
     const on = b.dataset.k === sort.k;
     if (on) b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort");
-    b.title = { name: ["A to Z", "Z to A"], category: ["A to Z", "Z to A"], amount: ["Low to high", "High to low"], cycle: ["Shortest to longest", "Longest to shortest"],
-      next: ["Soonest first", "Latest first"], days: ["Fewest first", "Most first"], status: ["Active first", "Paused first"] }[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
+    b.title = TIPS[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
   });
-
   $("#mSort").value = sort.k;
-  const lbl = { name: ["A–Z", "Z–A"], category: ["A–Z", "Z–A"], amount: ["Low–high", "High–low"], cycle: ["Short–long", "Long–short"],
-    next: ["Soonest", "Latest"], days: ["Fewest", "Most"], status: ["Active", "Paused"] }[sort.k];
-  $("#mDir").innerHTML = `${sort.dir > 0 ? "▲" : "▼"} ${lbl[sort.dir > 0 ? 0 : 1]}`;
+  $("#mDir").textContent = (sort.dir > 0 ? "▲ " : "▼ ") + SHORT[sort.k][sort.dir > 0 ? 0 : 1];
 
-  $("#list").innerHTML = rows.length ? rows.map(s => {
-    const off = s.active === false, n = daysUntil(s.next);
-    const color = CAT_COLOR[s.category] || CAT_COLOR.Other;
-    return `<tr class="${off ? "off" : ""}" data-id="${esc(s.id)}">
-      <td class="c-name"><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}<span class="msub">${FREQ_LABEL[s.cycle]} &middot; ${off ? "Paused" : fmtDate(s.next)}</span></div></td>
-      <td class="c-cat"><span class="cat"><i style="background:${color}"></i>${esc(s.category)}</span></td>
-      <td class="r amt c-amt">${money(s.amount)}</td>
-      <td class="c-cyc">${FREQ_LABEL[s.cycle]}</td>
-      <td class="c-due">${fmtDate(s.next)}</td>
-      <td class="c-days">${off ? `<span class="dash">&ndash;</span>` : pill(n)}</td>
-      <td class="c-st">${off ? `<span class="pill muted">Paused</span>` : `<span class="pill">Active</span>`}</td>
-      <td class="c-act"><div class="act">
-        <button data-a="edit" type="button" aria-label="Edit ${esc(s.name)}" title="Edit">${ICON.edit}</button>
-        <button data-a="toggle" type="button" aria-label="${off ? "Resume" : "Pause"} ${esc(s.name)}" title="${off ? "Resume" : "Pause"}">${off ? ICON.play : ICON.pause}</button>
-        <button data-a="del" type="button" aria-label="Delete ${esc(s.name)}" title="Delete">${ICON.del}</button>
-      </div></td>
-    </tr>`;
-  }).join("") : `<tr class="empty"><td colspan="8"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>`;
+  $("#list").innerHTML = rows.length ? rows.map(rowHtml).join("")
+    : '<tr class="empty"><td colspan="8"><strong>No subscriptions yet</strong>Add one or import a CSV to see your totals.</td></tr>';
 
-  $("#count").textContent = all.length ? `${all.length} subscription${all.length === 1 ? "" : "s"}` : "";
-  $("#ftotal").innerHTML = all.length ? `Total: <b>${money(monthly)}</b>/month` : "";
+  $("#count").textContent = all.length ? plural(all.length, "subscription") : "";
+  $("#ftotal").innerHTML = all.length ? "Total: <b>" + money(monthly) + "</b>/month" : "";
 }
 
 /* Sorting: select a header to sort; select again to reverse */
-$("#mSort").addEventListener("change", e => { const k = e.target.value; sort = { k, dir: k === "amount" ? -1 : 1 }; render(); });
+$("#mSort").addEventListener("change", e => { const k = e.target.value; sort = { k: k, dir: k === "amount" ? -1 : 1 }; render(); });
 $("#mDir").onclick = () => { sort = { k: sort.k, dir: -sort.dir }; render(); };
 document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () => {
   sort = sort.k === b.dataset.k ? { k: sort.k, dir: -sort.dir } : { k: b.dataset.k, dir: b.dataset.k === "amount" ? -1 : 1 };
@@ -548,12 +552,12 @@ document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () =
 function openForm(s) {
   editing = s ? s.id : null;
   $("#dlgTitle").textContent = s ? "Edit subscription" : "Add subscription";
-  $("#f-name").value = s?.name ?? "";
-  $("#f-amount").value = s?.amount ?? "";
-  $("#f-cycle").value = s?.cycle ?? "monthly";
-  $("#f-date").value = s?.renewal ?? new Date().toLocaleDateString("en-CA");
-  $("#f-cat").value = s?.category ?? "Other";
-  $("#f-notes").value = s?.notes ?? "";
+  $("#f-name").value = s ? s.name : "";
+  $("#f-amount").value = s ? s.amount : "";
+  $("#f-cycle").value = s ? s.cycle : "monthly";
+  $("#f-date").value = s ? s.renewal : new Date().toLocaleDateString("en-CA");
+  $("#f-cat").value = s ? s.category : "Other";
+  $("#f-notes").value = s && s.notes ? s.notes : "";
   $("#dlgX").hidden = !s;
   if (s) $("#dPause").textContent = s.active === false ? "Resume" : "Pause";
   $("#dlg").showModal();
@@ -576,7 +580,7 @@ async function save(e) {
   $("#save").disabled = true;
   try {
     if (editing) await setDoc(doc(subsCol(), editing), data, { merge: true });
-    else await addDoc(subsCol(), { ...data, active: true, createdAt: serverTimestamp() });
+    else await addDoc(subsCol(), Object.assign({}, data, { active: true, createdAt: serverTimestamp() }));
     $("#dlg").close(); say();
   } catch (err) { say("Could not save: " + err.message); }
   $("#save").disabled = false;
@@ -616,14 +620,18 @@ function parseCSV(text) {
   if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
   return rows;
 }
-const csvCell = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csvCell = v => {
+  const s = String(v == null ? "" : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
 const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 
 function parseDate(s) {
-  const t0 = s.trim(), iso = t0.includes("-") && t0.indexOf("-") === 4;
-  const p = t0.split(iso ? "-" : t0.includes("/") ? "/" : "-").map(x => x.trim());
+  const t0 = s.trim(), iso = t0.indexOf("-") === 4;
+  const p = t0.split(iso ? "-" : (t0.indexOf("/") > -1 ? "/" : "-")).map(x => x.trim());
   if (p.length !== 3 || p.some(x => !/^\d+$/.test(x))) return null;
-  let [y, m, d] = iso ? p.map(Number) : [Number(p[2]), Number(p[0]), Number(p[1])];
+  let y, m, d;
+  if (iso) { y = +p[0]; m = +p[1]; d = +p[2]; } else { m = +p[0]; d = +p[1]; y = +p[2]; }
   if (y < 100) y += 2000;
   const t = new Date(y, m - 1, d);
   return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? isoDate(t) : null;
@@ -658,61 +666,70 @@ function templateCSV() {
 
 function exportCSV() {
   if (!subs.length) { say("Nothing to export yet."); return; }
-  const rows = subs.map(s => ({ ...s, next: nextRenewal(s) })).sort((a, b) => a.next - b.next);
-  download(`subscriptions-${isoDate(new Date())}.csv`, toCSV([
-    ["name", "amount", "due date", "frequency", "category", "notes", "status"],
-    ...rows.map(s => [s.name, s.amount.toFixed(2), isoDate(s.next), FREQ_OUT[s.cycle], s.category, s.notes || "", s.active === false ? "paused" : "active"])
-  ]));
+  const rows = subs.map(s => Object.assign({}, s, { next: nextRenewal(s) })).sort((a, b) => a.next - b.next);
+  const out = [["name", "amount", "due date", "frequency", "category", "notes", "status"]].concat(
+    rows.map(s => [s.name, s.amount.toFixed(2), isoDate(s.next), FREQ_OUT[s.cycle], s.category, s.notes || "", s.active === false ? "paused" : "active"]));
+  download("subscriptions-" + isoDate(new Date()) + ".csv", toCSV(out));
   say();
 }
 
+const COL_NAMES = { name: "name", amount: "amount", date: "due date", freq: "frequency" };
 let pending = [];
 function readRows(text) {
-  const rows = parseCSV(text).map((r, i) => Object.assign(r, { line: i + 1 })).filter(r => r.some(c => c.trim()) && !r[0].trim().startsWith("#"));
+  const rows = parseCSV(text).map((r, i) => { r.line = i + 1; return r; })
+    .filter(r => r.some(c => c.trim()) && !r[0].trim().startsWith("#"));
   const ok = [], bad = [];
-  if (!rows.length) return { ok, bad: ["The file has no data rows."] };
+  if (!rows.length) return { ok: ok, bad: ["The file has no data rows."], dup: 0 };
   const head = rows[0].map(h => h.trim().toLowerCase().replace(/[^a-z]/g, ""));
-  const hasHead = head.includes("name");
-  const at = (k, alts, def) => { for (const a of [k, ...alts]) { const i = head.indexOf(a); if (i > -1) return i; } return hasHead ? -1 : def; };
+  const hasHead = head.indexOf("name") > -1;
+  const at = (k, alts, def) => {
+    const keys = [k].concat(alts);
+    for (let j = 0; j < keys.length; j++) { const i = head.indexOf(keys[j]); if (i > -1) return i; }
+    return hasHead ? -1 : def;
+  };
   const col = {
     name: at("name", ["subscription", "service"], 0), amount: at("amount", ["price", "cost"], 1),
     date: at("duedate", ["date", "renewal", "billingdate", "nextbilling"], 2), freq: at("frequency", ["freq", "cycle", "billed"], 3),
     cat: at("category", [], -1), notes: at("notes", ["note"], -1), status: at("status", [], -1)
   };
-  if (hasHead) for (const k of ["name", "amount", "date", "freq"]) if (col[k] < 0) return { ok, bad: [`Missing column: ${{ name: "name", amount: "amount", date: "due date", freq: "frequency" }[k]}`] };
+  if (hasHead) {
+    const need = ["name", "amount", "date", "freq"];
+    for (let j = 0; j < need.length; j++) if (col[need[j]] < 0) return { ok: ok, bad: ["Missing column: " + COL_NAMES[need[j]]], dup: 0 };
+  }
   const existing = new Set(subs.map(s => s.name.trim().toLowerCase()));
   const seen = new Set(), skipDup = $("#skipDup").checked;
   let dup = 0;
   (hasHead ? rows.slice(1) : rows).forEach(r => {
-    const line = `Row ${r.line}`;
-    const get = k => col[k] > -1 ? (r[col[k]] ?? "").trim() : "";
+    const line = "Row " + r.line;
+    const get = k => col[k] > -1 ? String(r[col[k]] == null ? "" : r[col[k]]).trim() : "";
     const name = get("name").slice(0, 60), rawAmt = get("amount"), rawDate = get("date"), rawFreq = get("freq");
     const amount = Number(rawAmt.replace(/[$,\s]/g, ""));
     const renewal = parseDate(rawDate), cycle = FREQ_IN[rawFreq.toLowerCase()];
-    if (!name) return bad.push(`${line}: name is blank`);
-    if (!rawAmt || !isFinite(amount) || amount < 0) return bad.push(`${line} (${name}): amount "${rawAmt}" isn't a valid number`);
-    if (!renewal) return bad.push(`${line} (${name}): due date "${rawDate}" isn't a valid date`);
-    if (!cycle) return bad.push(`${line} (${name}): frequency "${rawFreq}" should be week, month, quarter or year`);
+    const who = line + " (" + name + "): ";
+    if (!name) { bad.push(line + ": name is blank"); return; }
+    if (!rawAmt || !isFinite(amount) || amount < 0) { bad.push(who + 'amount "' + rawAmt + '" isn\'t a valid number'); return; }
+    if (!renewal) { bad.push(who + 'due date "' + rawDate + '" isn\'t a valid date'); return; }
+    if (!cycle) { bad.push(who + 'frequency "' + rawFreq + '" should be week, month, quarter or year'); return; }
     const key = name.toLowerCase();
     if (skipDup && (existing.has(key) || seen.has(key))) { dup++; return; }
     seen.add(key);
     const cat = CATS.find(c => c.toLowerCase() === get("cat").toLowerCase()) || "Other";
-    ok.push({ name, amount: Math.round(amount * 100) / 100, cycle, renewal, category: cat, notes: get("notes").slice(0, 120), active: get("status").toLowerCase() !== "paused" });
+    ok.push({ name: name, amount: Math.round(amount * 100) / 100, cycle: cycle, renewal: renewal, category: cat, notes: get("notes").slice(0, 120), active: get("status").toLowerCase() !== "paused" });
   });
-  return { ok, bad, dup };
+  return { ok: ok, bad: bad, dup: dup };
 }
 
 let lastText = "";
 function preview() {
   if (!lastText) return;
-  const { ok, bad, dup } = readRows(lastText);
-  pending = ok;
-  const parts = [`<span class="ok">${ok.length} subscription${ok.length === 1 ? "" : "s"} ready to import.</span>`];
-  if (dup) parts.push(` ${dup} skipped as already in your list.`);
-  if (bad.length) parts.push(` ${bad.length} row${bad.length === 1 ? "" : "s"} need fixing and will be skipped:<ul>${bad.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`);
-  $("#impRes").innerHTML = parts.join("");
-  $("#impGo").disabled = !ok.length;
-  $("#impGo").textContent = ok.length ? `Import ${ok.length}` : "Import";
+  const r = readRows(lastText);
+  pending = r.ok;
+  let html = '<span class="ok">' + plural(r.ok.length, "subscription") + " ready to import.</span>";
+  if (r.dup) html += " " + r.dup + " skipped as already in your list.";
+  if (r.bad.length) html += " " + plural(r.bad.length, "row") + " need fixing and will be skipped:<ul>" + r.bad.map(b => "<li>" + esc(b) + "</li>").join("") + "</ul>";
+  $("#impRes").innerHTML = html;
+  $("#impGo").disabled = !r.ok.length;
+  $("#impGo").textContent = r.ok.length ? "Import " + r.ok.length : "Import";
 }
 
 async function loadFile(f) {
@@ -737,16 +754,16 @@ async function runImport(e) {
   try {
     for (let i = 0; i < pending.length; i += 400) {
       const batch = writeBatch(db);
-      pending.slice(i, i + 400).forEach(s => batch.set(doc(subsCol()), { ...s, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+      pending.slice(i, i + 400).forEach(s => batch.set(doc(subsCol()), Object.assign({}, s, { createdAt: serverTimestamp(), updatedAt: serverTimestamp() })));
       await batch.commit();
     }
     const n = pending.length;
     $("#imp").close();
-    say(`Imported ${n} subscription${n === 1 ? "" : "s"}.`, true);
+    say("Imported " + plural(n, "subscription") + ".", true);
     setTimeout(() => { if ($("#msg").textContent.startsWith("Imported")) say(); }, 4000);
   } catch (err) {
     $("#impRes").textContent = "Import failed: " + err.message;
-    $("#impGo").disabled = false; $("#impGo").textContent = `Import ${pending.length}`;
+    $("#impGo").disabled = false; $("#impGo").textContent = "Import " + pending.length;
   }
 }
 
@@ -763,14 +780,15 @@ const drop = $("#drop");
 ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
 
-/* Edit sheet: pause / delete (used on phones, works everywhere) */
+/* Edit sheet: pause / delete */
 $("#dPause").onclick = async () => {
   const s = subs.find(x => x.id === editing); if (!s) return;
   try { await setDoc(doc(subsCol(), s.id), { active: s.active === false, updatedAt: serverTimestamp() }, { merge: true }); $("#dlg").close(); }
   catch (err) { say("Could not update: " + err.message); }
 };
 $("#dDel").onclick = async () => {
-  const s = subs.find(x => x.id === editing); if (!s || !confirm(`Delete ${s.name}?`)) return;
+  const s = subs.find(x => x.id === editing);
+  if (!s || !confirm("Delete " + s.name + "?")) return;
   try { await deleteDoc(doc(subsCol(), s.id)); $("#dlg").close(); }
   catch (err) { say("Could not delete: " + err.message); }
 };
@@ -778,14 +796,14 @@ $("#list").addEventListener("click", async e => {
   const b = e.target.closest("button[data-a]");
   if (!b) {
     const tr = e.target.closest("tr[data-id]");
-    if (tr && isPhone)) openForm(subs.find(x => x.id === tr.dataset.id));
+    if (tr && isPhone()) openForm(subs.find(x => x.id === tr.dataset.id));
     return;
   }
   const id = b.closest("tr").dataset.id, s = subs.find(x => x.id === id);
   try {
     if (b.dataset.a === "edit") openForm(s);
     if (b.dataset.a === "toggle") await setDoc(doc(subsCol(), id), { active: s.active === false, updatedAt: serverTimestamp() }, { merge: true });
-    if (b.dataset.a === "del" && confirm(`Delete ${s.name}?`)) await deleteDoc(doc(subsCol(), id));
+    if (b.dataset.a === "del" && confirm("Delete " + s.name + "?")) await deleteDoc(doc(subsCol(), id));
   } catch (err) { say("Could not update: " + err.message); }
 });
 
@@ -812,10 +830,10 @@ if (!configured) {
     $("#avatar").src = u.photoURL || ""; $("#avatar").hidden = !u.photoURL;
     $("#uname").textContent = u.displayName || u.email;
     const first = (u.displayName || "").trim().split(/\s+/)[0];
-    $("#greet").textContent = first ? `Hello, ${first}` : "Hello";
+    $("#greet").textContent = first ? "Hello, " + first : "Hello";
     setDoc(doc(db, "users", u.uid), { displayName: u.displayName || null, email: u.email || null, lastLoginAt: serverTimestamp() }, { merge: true }).catch(() => {});
     stop = onSnapshot(subsCol(), snap => {
-      subs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      subs = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
       render();
     }, err => say("Could not load subscriptions: " + err.message));
     render();
