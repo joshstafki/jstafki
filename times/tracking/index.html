@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Subscriptions</title>
 <meta name="description" content="Track every recurring charge, see what renews next, and know your monthly and yearly total. Sign in with Google to sync across devices.">
 <meta name="theme-color" content="#131314">
@@ -63,9 +63,10 @@ button{cursor:pointer}
 .gbtn{padding:12px 22px;font-size:15px;background:var(--panel);border-color:var(--line)}
 
 /* Signed-out */
-.intro{padding:40px 0}
-.intro .hello{margin-bottom:28px}
-.intro .lead{max-width:520px;margin:0 0 28px;color:var(--muted);font-size:17px}
+.intro{min-height:calc(100vh - 140px);min-height:calc(100dvh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 0 48px}
+.intro .hello{margin:0 0 20px}
+.intro .lead{max-width:460px;margin:0 auto 32px;color:var(--muted);font-size:17px}
+.intro .note{max-width:420px}
 .note{margin-top:16px;font-size:14px;color:var(--warn)}
 #msg{margin:16px 0 0;font-size:14px;color:var(--bad)}
 #msg:empty{margin:0}
@@ -133,7 +134,7 @@ tr.off .amt{text-decoration:line-through}
 .act{display:flex;justify-content:flex-end;gap:2px}
 .act button{display:grid;place-items:center;width:30px;height:30px;background:none;border:0;border-radius:50%;color:var(--muted)}
 .act button:hover{color:var(--ink);background:var(--line)}
-.act button[data-a=del]:hover{color:var(--bad);background:var(--bad-soft)}
+.act button[data-a=del\]:hover{color:var(--bad);background:var(--bad-soft)}
 .act svg{width:16px;height:16px}
 .empty td{text-align:center;height:auto;padding:40px 16px;color:var(--muted);white-space:normal}
 .empty strong{display:block;color:var(--ink);margin-bottom:4px}
@@ -169,15 +170,66 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
 .check{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:500;font-size:14px;color:var(--ink)}
 .check input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
 
+.msort{display:none}
+.mlabel{display:none}
+
 @media(max-width:900px){
   .overview{grid-template-columns:1fr 1fr}
   .overview .rail{grid-column:1/-1}
 }
-@media(max-width:560px){
-  .wrap{padding:12px 16px 64px}
-  .overview{grid-template-columns:1fr}
-  .tools .lbl{display:none}
+@media(max-width:640px){
+  .wrap{padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+  .top{padding-bottom:20px}
   .who #uname{display:none}
+  .hello{margin:4px 0 24px}
+  .overview{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+  .stat{padding:18px 20px}
+  .big{font-size:34px}
+
+  /* Toolbar: title + actions on one line, sort control below */
+  .bar{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .tools{grid-column:2;grid-row:1}
+  .tools .lbl{display:none}
+  .tools .btn{padding:0;width:40px;height:40px}
+  .tools .btn.pri{width:auto;padding:0 16px}
+  .msort{display:flex;gap:8px;grid-column:1/-1}
+  .msort select{flex:1;margin:0;height:40px;padding:0 12px;font-size:16px}
+  .msort .btn{height:40px;white-space:nowrap;font-size:13px}
+
+  /* Table becomes stacked rows */
+  .card:has(table){border-radius:var(--r)}
+  .panel{overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name amt" "cat cyc" "due days" "st act";gap:6px 12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  tbody tr:hover{background:none}
+  td{display:block;height:auto;padding:0;border:0!important;white-space:normal;min-width:0}
+  .c-name{grid-area:name}.c-amt{grid-area:amt;font-size:16px}
+  .c-cat{grid-area:cat;font-size:13px;color:var(--muted)}.c-cyc{grid-area:cyc;text-align:right;font-size:13px;color:var(--muted)}
+  .c-due{grid-area:due;font-size:13px}.c-days{grid-area:days;text-align:right}
+  .c-st{grid-area:st}.c-act{grid-area:act}
+  .mlabel{display:inline;color:var(--muted)}
+  .nmcell strong{font-size:16px;max-width:none;white-space:nowrap}
+  .nmcell small{max-width:none}
+  .act{margin-right:-8px}
+  .act button{width:40px;height:40px}
+  .empty{display:block!important}
+  .empty td{padding:32px 16px}
+  .tfoot{padding:12px 16px}
+
+  /* Dialogs: full-width sheet, no iOS zoom on focus */
+  dialog{padding:22px 20px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  input,select{font-size:16px}
+  .foot .btn{flex:1;height:44px}
+
+  .intro{min-height:calc(100dvh - 120px)}
+  .intro .lead{font-size:16px}
+  .gbtn{width:100%;max-width:320px}
+}
+@media(max-width:360px){
+  .two{grid-template-columns:1fr;gap:0}
 }
 @media(prefers-reduced-motion:no-preference){.dot{transition:transform .15s}.dot:hover{transform:scale(1.4)}}
 </style>
@@ -228,6 +280,14 @@ dialog.wide{width:min(520px,calc(100vw - 32px))}
 
   <div class="bar">
    <h2 class="section">Your subscriptions</h2>
+   <div class="msort">
+    <label class="sr" for="mSort">Sort by</label>
+    <select id="mSort">
+     <option value="next">Next due</option><option value="days">Days left</option><option value="name">Name</option><option value="amount">Amount</option>
+     <option value="category">Category</option><option value="cycle">Billed</option><option value="status">Status</option>
+    </select>
+    <button class="btn" id="mDir" type="button" aria-label="Reverse sort order"></button>
+   </div>
    <div class="tools">
     <button class="btn" id="importBtn" type="button" title="Import CSV" aria-label="Import CSV">
      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
@@ -386,7 +446,7 @@ function render() {
 
   $("#sTotal").innerHTML = `<span class="label">Monthly spend</span>
     <span class="big">${money(monthly)}</span>
-    <span class="meta"><b>${money(monthly * 12)}</b> per year &middot; <b>${live.length}</b> active${paused ? `, ${paused} paused` : ""}</span>`;
+    <span class="meta"><b>${money(monthly * 12)}</b> per year &middot; <b>${live.length}</b> active${paused ? ` ${paused} paused` : ""}</span>`;
   $("#sNext").innerHTML = first
     ? `<span class="label">Next renewal</span><span class="nm" title="${esc(first.name)}">${esc(first.name)}</span>
        <span class="meta">${money(first.amount)} on ${fmtDate(first.next)}</span>${pill(daysUntil(first.next))}`
@@ -409,18 +469,23 @@ function render() {
       next: ["Soonest first", "Latest first"], days: ["Fewest first", "Most first"], status: ["Active first", "Paused first"] }[b.dataset.k][on && sort.dir > 0 ? 1 : 0] + " (select to sort)";
   });
 
+  $("#mSort").value = sort.k;
+  const lbl = { name: ["A–Z", "Z–A"], category: ["A–Z", "Z–A"], amount: ["Low–high", "High–low"], cycle: ["Short–long", "Long–short"],
+    next: ["Soonest", "Latest"], days: ["Fewest", "Most"], status: ["Active", "Paused"] }[sort.k];
+  $("#mDir").innerHTML = `${sort.dir > 0 ? "▲" : "▼"} ${lbl[sort.dir > 0 ? 0 : 1]}`;
+
   $("#list").innerHTML = rows.length ? rows.map(s => {
     const off = s.active === false, n = daysUntil(s.next);
     const color = CAT_COLOR[s.category] || CAT_COLOR.Other;
     return `<tr class="${off ? "off" : ""}" data-id="${esc(s.id)}">
-      <td><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}</div></td>
-      <td><span class="cat"><i style="background:${color}"></i>${esc(s.category)}</span></td>
-      <td class="r amt">${money(s.amount)}</td>
-      <td>${FREQ_LABEL[s.cycle]}</td>
-      <td>${fmtDate(s.next)}</td>
-      <td>${off ? `<span class="dash">&ndash;</span>` : pill(n)}</td>
-      <td>${off ? `<span class="pill muted">Paused</span>` : `<span class="pill">Active</span>`}</td>
-      <td><div class="act">
+      <td class="c-name"><div class="nmcell"><strong>${esc(s.name)}</strong>${s.notes ? `<small>${esc(s.notes)}</small>` : ""}</div></td>
+      <td class="c-cat"><span class="cat"><i style="background:${color}"></i>${esc(s.category)}</span></td>
+      <td class="r amt c-amt">${money(s.amount)}</td>
+      <td class="c-cyc">${FREQ_LABEL[s.cycle]}</td>
+      <td class="c-due"><span class="mlabel">Next due </span>${fmtDate(s.next)}</td>
+      <td class="c-days">${off ? `<span class="dash">&ndash;</span>` : pill(n)}</td>
+      <td class="c-st">${off ? `<span class="pill muted">Paused</span>` : `<span class="pill">Active</span>`}</td>
+      <td class="c-act"><div class="act">
         <button data-a="edit" type="button" aria-label="Edit ${esc(s.name)}" title="Edit">${ICON.edit}</button>
         <button data-a="toggle" type="button" aria-label="${off ? "Resume" : "Pause"} ${esc(s.name)}" title="${off ? "Resume" : "Pause"}">${off ? ICON.play : ICON.pause}</button>
         <button data-a="del" type="button" aria-label="Delete ${esc(s.name)}" title="Delete">${ICON.del}</button>
@@ -433,6 +498,8 @@ function render() {
 }
 
 /* Sorting: select a header to sort; select again to reverse */
+$("#mSort").addEventListener("change", e => { const k = e.target.value; sort = { k, dir: k === "amount" ? -1 : 1 }; render(); });
+$("#mDir").onclick = () => { sort = { k: sort.k, dir: -sort.dir }; render(); };
 document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () => {
   sort = sort.k === b.dataset.k ? { k: sort.k, dir: -sort.dir } : { k: b.dataset.k, dir: b.dataset.k === "amount" ? -1 : 1 };
   render();
