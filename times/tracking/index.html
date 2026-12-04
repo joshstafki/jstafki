@@ -133,6 +133,30 @@ input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 
+/* Toolbar + import */
+.tools{display:flex;align-items:center;gap:8px}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted);padding:9px 12px}
+.btn.ghost:hover{color:var(--ink);background:var(--line)}
+.btn svg{flex:none}
+dialog.wide{width:min(520px,calc(100vw - 32px))}
+.hint{margin:-8px 0 18px;font-size:14px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0}
+.cols li{display:block;padding:3px 9px;border:0;border-radius:6px;background:var(--bg);font-size:13px;font-weight:600;color:var(--ink)}
+.cols li:hover{background:var(--bg)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;font-weight:400;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{color:var(--ink);font-size:15px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.textlink{background:none;border:0;padding:0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:2px}
+.res{margin:14px 0 0;font-size:14px}
+.res:empty{display:none}
+.res .ok{font-weight:600}
+.res ul{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px;max-height:140px;overflow:auto}
+.res ul li{display:block;padding:2px 0;border:0;font-size:13px}
+.res ul li:hover{background:none}
+.check{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:400;font-size:14px;color:var(--ink)}
+.check input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+
 @media(max-width:640px){
   .summary{grid-template-columns:1fr}
   .total,.next{padding:20px}
@@ -142,6 +166,8 @@ input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3
   .main{grid-column:2}.amt{grid-column:3;grid-row:1}
   .when{grid-column:2;grid-row:2;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
   .act{grid-column:3;grid-row:2;justify-content:flex-end}
+  .tools .lbl{display:none}
+  .btn.ghost{padding:9px 10px}
   .intro{padding-top:56px}
 }
 @media(prefers-reduced-motion:no-preference){.dot{transition:transform .15s}.dot:hover{transform:scale(1.4)}}
@@ -166,7 +192,7 @@ input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3
   <h1>Know what renews before it charges you.</h1>
   <p>Every recurring charge in one place, with your true monthly cost and the next renewal up front.</p>
   <button class="btn gbtn" id="signin" type="button">
-   <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.480-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+   <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.930-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
    Continue with Google
   </button>
   <p class="note" id="setup" hidden>Add your Firebase config in the script at the bottom of this file to turn on sign-in.</p>
@@ -186,10 +212,20 @@ input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3
 
   <div class="list-head">
    <h2>All subscriptions</h2>
-   <button class="btn pri" id="add" type="button">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-    Add
-   </button>
+   <div class="tools">
+    <button class="btn ghost" id="importBtn" type="button" title="Import CSV" aria-label="Import CSV">
+     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+     <span class="lbl">Import</span>
+    </button>
+    <button class="btn ghost" id="exportBtn" type="button" title="Export CSV" aria-label="Export CSV">
+     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg>
+     <span class="lbl">Export</span>
+    </button>
+    <button class="btn pri" id="add" type="button">
+     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+     Add
+    </button>
+   </div>
   </div>
   <div class="card list"><ul id="list"></ul></div>
  </main>
@@ -220,10 +256,29 @@ input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3
  </form>
 </dialog>
 
+<dialog id="imp" class="wide">
+ <form id="impForm">
+  <h2>Import from CSV</h2>
+  <p class="hint">One subscription per row, with these columns. Frequency is <b>week</b>, <b>month</b>, <b>quarter</b> or <b>year</b>. <button class="textlink" type="button" id="tpl">Download template</button></p>
+  <ul class="cols"><li>name</li><li>amount</li><li>due date</li><li>frequency</li></ul>
+  <label class="drop" id="drop">
+   <input type="file" id="file" accept=".csv,text/csv">
+   <strong id="fileName">Choose a CSV file</strong>
+   <span>or drag it here</span>
+  </label>
+  <div class="res" id="impRes" aria-live="polite"></div>
+  <label class="check"><input type="checkbox" id="skipDup" checked> Skip names already in my list</label>
+  <div class="foot">
+   <button class="btn" type="button" id="impCancel">Cancel</button>
+   <button class="btn pri" type="submit" id="impGo" disabled>Import</button>
+  </div>
+ </form>
+</dialog>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* Firebase console > Project settings > Your apps > Web app > SDK setup and configuration */
 const firebaseConfig = {
@@ -251,7 +306,7 @@ const ICON = {
 
 let auth, db, user = null, subs = [], stop = null, editing = null;
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
-const say = (t = "") => { $("#msg").textContent = t; };
+const say = (t = "", ok = false) => { $("#msg").textContent = t; $("#msg").style.color = ok ? "var(--muted)" : ""; };
 
 /* Next charge on or after today, rolled forward from any past billing date */
 function nextRenewal(s) {
@@ -364,6 +419,181 @@ $("#form").addEventListener("submit", save);
 $("#cancel").onclick = () => $("#dlg").close();
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
 $("#add").onclick = () => openForm();
+
+/* ---------- CSV import / export ---------- */
+const FREQ_OUT = { weekly: "week", monthly: "month", quarterly: "quarter", yearly: "year" };
+const FREQ_IN = {
+  week: "weekly", weekly: "weekly", wk: "weekly", w: "weekly",
+  month: "monthly", monthly: "monthly", mo: "monthly", m: "monthly",
+  quarter: "quarterly", quarterly: "quarterly", qtr: "quarterly", q: "quarterly",
+  year: "yearly", yearly: "yearly", annual: "yearly", annually: "yearly", yr: "yearly", y: "yearly"
+};
+const CATS = Object.keys(CAT_COLOR);
+const isoDate = d => d.toLocaleDateString("en-CA");
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const csvCell = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+
+function parseDate(s) {
+  s = s.trim(); let y, m, d, r;
+  if ((r = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [, y, m, d] = r.map(Number);
+  else if ((r = s.match(/^(\d{1,2})\d{1,2}\d{2}|\d{4}$/))) { [, m, d, y] = r.map(Number); if (y < 100) y += 2000; }
+  else return null;
+  const t = new Date(y, m - 1, d);
+  return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? isoDate(t) : null;
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function templateCSV() {
+  const day = k => { const d = new Date(); d.setDate(d.getDate() + k); return isoDate(d); };
+  return toCSV([
+    ["# HOW TO USE: one subscription per row under the header. Lines starting with # are ignored."],
+    ["# name: what you pay for"],
+    ["# amount: price per billing period in USD. Example: 15.49"],
+    ["# due date: next (or any past) billing date as YYYY-MM-DD or MM/DD/YYYY"],
+    ["# FREQUENCY GUIDE (enter the time unit):"],
+    ["#   week    = billed every week (weekly)"],
+    ["#   month   = billed every month (monthly)"],
+    ["#   quarter = billed every 3 months (quarterly)"],
+    ["#   year    = billed once a year (yearly)"],
+    ["# Optional extra columns: category / notes. Replace the example rows below with your own."],
+    ["name", "amount", "due date", "frequency"],
+    ["Netflix", "15.49", day(10), "month"],
+    ["Microsoft 365", "99.99", day(45), "year"],
+    ["Newspaper", "4.00", day(3), "week"]
+  ]);
+}
+
+function exportCSV() {
+  if (!subs.length) { say("Nothing to export yet."); return; }
+  const rows = subs.map(s => ({ ...s, next: nextRenewal(s) })).sort((a, b) => a.next - b.next);
+  download(`subscriptions-${isoDate(new Date())}.csv`, toCSV([
+    ["name", "amount", "due date", "frequency", "category", "notes", "status"],
+    ...rows.map(s => [s.name, s.amount.toFixed(2), isoDate(s.next), FREQ_OUT[s.cycle], s.category, s.notes || "", s.active === false ? "paused" : "active"])
+  ]));
+  say();
+}
+
+let pending = [];
+function readRows(text) {
+  const rows = parseCSV(text).map((r, i) => Object.assign(r, { line: i + 1 })).filter(r => r.some(c => c.trim()) && !r[0].trim().startsWith("#"));
+  const ok = [], bad = [];
+  if (!rows.length) return { ok, bad: ["The file has no data rows."] };
+  const head = rows[0].map(h => h.trim().toLowerCase().replace(/[^a-z]/g, ""));
+  const hasHead = head.includes("name");
+  const at = (k, alts, def) => { for (const a of [k, ...alts]) { const i = head.indexOf(a); if (i > -1) return i; } return hasHead ? -1 : def; };
+  const col = {
+    name: at("name", ["subscription", "service"], 0), amount: at("amount", ["price", "cost"], 1),
+    date: at("duedate", ["date", "renewal", "billingdate", "nextbilling"], 2), freq: at("frequency", ["freq", "cycle", "billed"], 3),
+    cat: at("category", [], -1), notes: at("notes", ["note"], -1), status: at("status", [], -1)
+  };
+  if (hasHead) for (const k of ["name", "amount", "date", "freq"]) if (col[k] < 0) return { ok, bad: [`Missing column: ${{ name: "name", amount: "amount", date: "due date", freq: "frequency" }[k]}`] };
+  const existing = new Set(subs.map(s => s.name.trim().toLowerCase()));
+  const seen = new Set(), skipDup = $("#skipDup").checked;
+  let dup = 0;
+  (hasHead ? rows.slice(1) : rows).forEach(r => {
+    const line = `Row ${r.line}`;
+    const get = k => col[k] > -1 ? (r[col[k]] ?? "").trim() : "";
+    const name = get("name").slice(0, 60), rawAmt = get("amount"), rawDate = get("date"), rawFreq = get("freq");
+    const amount = Number(rawAmt.replace(/[$,\s]/g, ""));
+    const renewal = parseDate(rawDate), cycle = FREQ_IN[rawFreq.toLowerCase()];
+    if (!name) return bad.push(`${line}: name is blank`);
+    if (!rawAmt || !isFinite(amount) || amount < 0) return bad.push(`${line} (${name}): amount "${rawAmt}" isn't a valid number`);
+    if (!renewal) return bad.push(`${line} (${name}): due date "${rawDate}" isn't a valid date`);
+    if (!cycle) return bad.push(`${line} (${name}): frequency "${rawFreq}" should be week, month, quarter or year`);
+    const key = name.toLowerCase();
+    if (skipDup && (existing.has(key) || seen.has(key))) { dup++; return; }
+    seen.add(key);
+    const cat = CATS.find(c => c.toLowerCase() === get("cat").toLowerCase()) || "Other";
+    ok.push({ name, amount: Math.round(amount * 100) / 100, cycle, renewal, category: cat, notes: get("notes").slice(0, 120), active: get("status").toLowerCase() !== "paused" });
+  });
+  return { ok, bad, dup };
+}
+
+let lastText = "";
+function preview() {
+  if (!lastText) return;
+  const { ok, bad, dup } = readRows(lastText);
+  pending = ok;
+  const parts = [`<span class="ok">${ok.length} subscription${ok.length === 1 ? "" : "s"} ready to import.</span>`];
+  if (dup) parts.push(` ${dup} skipped as already in your list.`);
+  if (bad.length) parts.push(` ${bad.length} row${bad.length === 1 ? "" : "s"} need fixing and will be skipped:<ul>${bad.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`);
+  $("#impRes").innerHTML = parts.join("");
+  $("#impGo").disabled = !ok.length;
+  $("#impGo").textContent = ok.length ? `Import ${ok.length}` : "Import";
+}
+
+async function loadFile(f) {
+  if (!f) return;
+  if (f.size > 2e6) { $("#impRes").textContent = "That file is too large. Keep it under 2 MB."; return; }
+  $("#fileName").textContent = f.name;
+  lastText = await f.text();
+  preview();
+}
+
+function openImport() {
+  pending = []; lastText = "";
+  $("#file").value = ""; $("#fileName").textContent = "Choose a CSV file";
+  $("#impRes").innerHTML = ""; $("#impGo").disabled = true; $("#impGo").textContent = "Import";
+  $("#imp").showModal();
+}
+
+async function runImport(e) {
+  e.preventDefault();
+  if (!pending.length) return;
+  $("#impGo").disabled = true; $("#impGo").textContent = "Importing…";
+  try {
+    for (let i = 0; i < pending.length; i += 400) {
+      const batch = writeBatch(db);
+      pending.slice(i, i + 400).forEach(s => batch.set(doc(subsCol()), { ...s, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+      await batch.commit();
+    }
+    const n = pending.length;
+    $("#imp").close();
+    say(`Imported ${n} subscription${n === 1 ? "" : "s"}.`, true);
+    setTimeout(() => { if ($("#msg").textContent.startsWith("Imported")) say(); }, 4000);
+  } catch (err) {
+    $("#impRes").textContent = "Import failed: " + err.message;
+    $("#impGo").disabled = false; $("#impGo").textContent = `Import ${pending.length}`;
+  }
+}
+
+$("#importBtn").onclick = openImport;
+$("#exportBtn").onclick = exportCSV;
+$("#tpl").onclick = () => download("subscriptions-template.csv", templateCSV());
+$("#file").addEventListener("change", e => loadFile(e.target.files[0]));
+$("#skipDup").addEventListener("change", preview);
+$("#impForm").addEventListener("submit", runImport);
+$("#impCancel").onclick = () => $("#imp").close();
+$("#imp").addEventListener("click", e => { if (e.target === $("#imp")) $("#imp").close(); });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
 $("#list").addEventListener("click", async e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const id = b.closest("li").dataset.id, s = subs.find(x => x.id === id);
