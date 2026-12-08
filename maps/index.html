@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<title>Layered Lake Depth Map</title>
+<style>
+html{background:#050607}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 35% 30%,#14110D 0%,#0A0908 45%,#040404 100%) #050607}
+
+#stage{position:fixed;inset:0;overflow:hidden}
+#stage>svg,#stage>canvas,#stage>.ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---- per-layer SVGs: transform/opacity only, so each filter rasterizes once ---- */
+.layer,.land{opacity:0;transform-origin:50% 50%}
+.layer.go{will-change:transform,opacity;
+  animation:drop var(--dur) cubic-bezier(.16,1,.3,1) var(--d) both,
+            fadein calc(var(--dur) * .4) linear var(--d) both}
+.land.go{will-change:opacity;animation:fadein var(--dur) ease-out var(--d) both}
+.kerf{fill:none;stroke:#0A0806;stroke-opacity:.8;stroke-width:.9;stroke-linejoin:round;opacity:0}
+
+/* ---- HTML light / frame overlays (light from upper left) ---- */
+.ov{pointer-events:none;opacity:0}
+.ov.go{animation:fadein var(--dur) ease-out var(--d) both}
+#spot{background:radial-gradient(90% 80% at 10% 6%,rgba(255,225,170,.08) 0%,rgba(255,225,170,.03) 35%,rgba(255,225,170,0) 70%)}
+#stage>#frame{inset:2vw;width:auto;height:auto;box-sizing:border-box;
+  border:1px solid rgba(232,199,122,.18);
+  box-shadow:inset 0 40px 80px rgba(0,0,0,.9),        /* top: heavy */
+             inset 24px 0 60px -20px rgba(0,0,0,.55),  /* left: upper-left inside edges shaded */
+             inset 0 -14px 36px rgba(0,0,0,.4),        /* bottom: lighter */
+             inset -1px -1px 0 rgba(232,199,122,.08)}  /* lower-right inside highlight */
+#stage>#grain{pointer-events:none;opacity:.04}         /* static anti-banding noise, never animated */
+
+.done{opacity:1!important;animation:none!important;transform:none;will-change:auto}
+
+@keyframes drop{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .layer,.land,.ov{opacity:1!important;animation:none!important}
+  .kerf{opacity:.8}
+  #fx{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared filter defs (0x0, not display:none, so filters still resolve) -->
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="inner" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <!-- inner shadow: upper-left inside edges -->
+      <feComponentTransfer in="SourceAlpha"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+      <feGaussianBlur stdDeviation="1.5"/>
+      <feOffset dx="2" dy="3" result="ob"/>
+      <feFlood flood-color="#070503" flood-opacity="0.7"/>
+      <feComposite in2="ob" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in" result="sh"/>
+      <feMerge result="shaded"><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge>
+      <!-- edge highlight: lower-right inside edges -->
+      <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+      <feGaussianBlur in="inv" stdDeviation="1.4" result="soft"/>
+      <feSpecularLighting in="soft" surfaceScale="4" specularConstant="0.9" specularExponent="28" lighting-color="#FFE9B0" result="spec">
+        <feDistantLight azimuth="225" elevation="35"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+    </filter>
+    <filter id="drop" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage" role="img" aria-label="Layered brass depth map of a lake: seven laser-cut depth bands, from shallow and bright at the shore to deep and dark at the center.">
+  <svg class="layer" data-band="0" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="1" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="2" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="3" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="4" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="5" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="layer" data-band="6" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
+  <svg class="land" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill" fill="#0D0C0B" fill-rule="evenodd" filter="url(#drop)"/></g></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="spot" class="ov"></div>
+  <div id="frame" class="ov"></div>
+  <svg id="grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" stitchTiles="stitch"/>
+      <feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+</div>
+
+<!-- boot: runs before d3 loads so the frame/spotlight fade starts immediately -->
+<script>
+const TIMING={
+  voidMs:120, frameIn:280,                        // 0-400: void, then frame + spotlight
+  assemblyStart:400, layerStagger:280, layerDur:900,
+  landStart:2600, landDur:600,
+  laserStart:3000, laserStagger:180, laserSpeed:1500, laserMin:1000, laserMax:2400,
+  coolDur:1200, kerfOpacity:0.8,
+  introDone:7000,
+  sweepDelay:800, sweepDur:2600, sweepPeriod:11000,
+  resizeDebounce:150
+};
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let t0=performance.now();
+const view={tx:0,ty:0,s:1,vw:1,vh:1,dpr:1,inset:0};   // shared view transform (lake units -> CSS px)
+if(!REDUCED) for(const el of document.querySelectorAll(".ov")){
+  el.style.setProperty("--d",TIMING.voidMs+"ms");
+  el.style.setProperty("--dur",TIMING.frameIn+"ms");
+  el.classList.add("go");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+// ---------- knobs ----------
+const W=1050, H=1000;
+const N=420, M=400;
+const cell=W/N;
+const SHORE=0.15, SHALLOW_RAMP=4;
+const DEPTH_CURVE=2.2;
+const MAX_DEPTH=157;
+const SEED=7;
+const PAD=0.06;                       // land margin around the lake, fraction of screen
+
+const bands=[0,25,40,52,75,90,110];
+const ramp=["#D3B369","#C5A049","#A88738","#866D32","#655329","#4A3E21","#302918"];
+const HOT="#FFF1C9", EMBER="#FF9A3C";
+
+const LUT_N=600, MIN_RING=40;
+const TRAIL=[ // [width, alpha, color] -- stroked with 'lighter'
+  [7,  .10, EMBER],
+  [2.4,.35, EMBER],
+  [1,  .95, HOT]
+];
+const HEAD={glow:14, core:2};
+const EMB={max:(navigator.hardwareConcurrency||8)<=4?60:120, vMin:10, vMax:40, rise:12, drag:2.5, lifeMin:.4, lifeMax:.9, size:1.1};
+const SWEEP={angle:35*Math.PI/180, widthFrac:.18, peak:.55, fillPeak:.06, stroke:1.4, minW:.05, budgetMs:4, fallbackBands:3};
+
+// ---------- globals kept for the later interactive layer ----------
+let depth=null, paths=null, rings=null;   // rings[band] = [{d,len,p2d,lut}]
+
+// ---------- seeded value noise + fBm ----------
+function rng(s){return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+function makeNoise(seed){
+  const r=rng(seed), P=new Float32Array(65536).map(()=>r());
+  const at=(x,y)=>P[((y&255)<<8)|(x&255)], sm=t=>t*t*(3-2*t);
+  return (x,y)=>{
+    const xi=Math.floor(x), yi=Math.floor(y), fx=sm(x-xi), fy=sm(y-yi);
+    const a=at(xi,yi), b=at(xi+1,yi), c=at(xi,yi+1), d=at(xi+1,yi+1);
+    return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy;
+  };
+}
+
+// ---------- DOM ----------
+const layerEls=[...document.querySelectorAll("#stage>svg.layer")];
+const landEl=document.querySelector("#stage>svg.land");
+const ovEls=[...document.querySelectorAll(".ov")];
+const frameEl=document.getElementById("frame");
+const viewGroups=[...layerEls,landEl].map(s=>s.querySelector("g.view"));
+const fillEls=layerEls.map(s=>s.querySelector("path.fill"));
+const kerfEls=layerEls.map(s=>s.querySelector("path.kerf"));
+const landPath=landEl.querySelector("path.fill");
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+
+// ---------- depth grid + contours (deferred until after first paint) ----------
+function buildDepth(){
+  const n=makeNoise(SEED);
+  const fbm=(x,y)=>{let v=0,a=.5,f=1;for(let k=0;k<5;k++){v+=a*n(x*f,y*f);f*=2;a*=.5}return v/.97};
+  const isl=[[.30,.20,.06]];
+  depth=new Float32Array(N*M);
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+    const u=i/N, v=j/M;
+    const wx=u*3+(fbm(u*2,v*2)-.5)*1.2, wy=v*3+(fbm(u*2+9,v*2+9)-.5)*1.2;
+    const base=fbm(wx,wy);
+    const rim=1-Math.min(1,Math.hypot((u-.5)*2,(v-.5)*2));
+    let s=rim+(fbm(u*4+20,v*4+20)-.5)*.5;
+    for(const [cx,cy,r] of isl) s-=1.2*Math.exp(-((u-cx)**2+(v-cy)**2)/(r*r));
+    depth[j*N+i]= s<SHORE ? -1 : base*Math.min(1,(s-SHORE)*SHALLOW_RAMP);
+  }
+  const idx=[]; for(let k=0;k<depth.length;k++) if(depth[k]>=0) idx.push(k);
+  idx.sort((a,b)=>depth[a]-depth[b]);
+  const L=idx.length-1||1;
+  idx.forEach((k,r)=>{ depth[k]=MAX_DEPTH*Math.pow(r/L,DEPTH_CURVE); });
+}
+
+const line=d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
+function smoothRings(mp){           // one closed ring per entry (no teleporting heads)
+  const out=[];
+  for(const poly of mp.coordinates) for(const ring of poly){
+    const pts=ring.slice(0,-1).map(([x,y])=>[x*cell,y*cell]);
+    if(pts.length>2) out.push({d:line(pts),pts});
+  }
+  return out;
+}
+
+// ---------- layout: shared view transform for every layer + canvas ----------
+function layout(){
+  const vw=Math.max(1,innerWidth), vh=Math.max(1,innerHeight);
+  const s=Math.min(vw*(1-2*PAD)/W, vh*(1-2*PAD)/H);
+  const tx=(vw-W*s)/2, ty=(vh-H*s)/2;
+  const inset=Math.max(0,Math.min(vw*.02, tx-6, ty-6));      // recess frame ~2vw, never cuts the lake
+  const dpr=Math.min(2,devicePixelRatio||1);
+  Object.assign(view,{vw,vh,s,tx,ty,dpr,inset});
+  const vb=`0 0 ${vw} ${vh}`, tr=`translate(${tx},${ty}) scale(${s})`;
+  for(const el of [...layerEls,landEl]) el.setAttribute("viewBox",vb);
+  for(const g of viewGroups) g.setAttribute("transform",tr);
+  frameEl.style.inset=inset+"px";
+  if(paths){ // land = mat inside the recess, with the lake cut out
+    const x0=(inset-tx)/s, y0=(inset-ty)/s, x1=(vw-inset-tx)/s, y1=(vh-inset-ty)/s;
+    landPath.setAttribute("d",`M${x0},${y0}H${x1}V${y1}H${x0}Z`+paths[0]);
+  }
+  canvas.width=Math.round(vw*dpr); canvas.height=Math.round(vh*dpr);
+  dirty=false;
+}
+function applyView(){const d=view.dpr; ctx.setTransform(d*view.s,0,0,d*view.s,d*view.tx,d*view.ty);}
+function clearFx(){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.setLineDash([]);ctx.clearRect(0,0,canvas.width,canvas.height);}
+
+// ---------- hooks for hover / scroll ----------
+function pointerToLake(px,py){return [(px-view.tx)/view.s,(py-view.ty)/view.s];}
+function depthAtLake(x,y){
+  if(!depth) return -1;
+  const i=Math.floor(x/cell), j=Math.floor(y/cell);
+  return (i<0||j<0||i>=N||j>=M) ? -1 : depth[j*N+i];
+}
+
+// ---------- state ----------
+let mode="boot";            // boot | intro | idle | off
+let skipRequested=false, dirty=false;
+let laser=[], introEnd=TIMING.introDone, bandP2D=[], sweepBins=null;
+let idleT0=0, sweepBandCount=bands.length, costAvg=0, costN=0;
+let rafId=0, lastNow=0, sleepTimer=0, hiddenAt=0, pausedAnims=[];
+
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+// ---------- ring LUTs (equal arc length, built once, never per frame) ----------
+// getPointAtLength is O(path) per call: 600 calls on a 3,000-unit ring measured 1.8-6 s in testing.
+// Instead, replay the same Catmull-Rom curve through a recording context, flatten it once,
+// and resample at equal arc length. Same geometry as the SVG/Path2D, O(segments) total.
+const FLAT=8;
+let recP=null, rcx=0, rcy=0, rsx=0, rsy=0;
+const recCtx={
+  moveTo(x,y){recP.push(x,y);rcx=rsx=x;rcy=rsy=y;},
+  lineTo(x,y){recP.push(x,y);rcx=x;rcy=y;},
+  bezierCurveTo(x1,y1,x2,y2,x,y){
+    for(let k=1;k<=FLAT;k++){const t=k/FLAT,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;
+      recP.push(a*rcx+b*x1+c*x2+d*x, a*rcy+b*y1+c*y2+d*y);}
+    rcx=x;rcy=y;
+  },
+  closePath(){recP.push(rsx,rsy);}
+};
+const lineRec=d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5)).context(recCtx);
+function buildLUT(pts){
+  recP=[]; lineRec(pts); const P=recP; recP=null;
+  const n=P.length/2, cum=new Float64Array(n);
+  for(let k=1;k<n;k++) cum[k]=cum[k-1]+Math.hypot(P[2*k]-P[2*k-2],P[2*k+1]-P[2*k-1]);
+  const L=cum[n-1], a=new Float32Array(LUT_N*2);
+  for(let k=0,j=0;k<LUT_N;k++){
+    const target=L*k/(LUT_N-1);
+    while(j<n-2&&cum[j+1]<target) j++;
+    const seg=cum[j+1]-cum[j]||1, u=clamp((target-cum[j])/seg,0,1);
+    a[2*k]=P[2*j]+(P[2*j+2]-P[2*j])*u; a[2*k+1]=P[2*j+1]+(P[2*j+3]-P[2*j+1])*u;
+  }
+  return {len:L,lut:a};
+}
+function lutAt(a,p){
+  const f=clamp(p,0,1)*(LUT_N-1), k=Math.min(LUT_N-2,Math.floor(f)), u=f-k;
+  return [a[2*k]+(a[2*k+2]-a[2*k])*u, a[2*k+1]+(a[2*k+3]-a[2*k+1])*u];
+}
+
+function prepRings(ringData){
+  rings=ringData.map(arr=>arr.map(({d,pts})=>{
+    const {len,lut}=buildLUT(pts);
+    return {d,len,lut,p2d:null};
+  }).filter(r=>r.len>=MIN_RING));
+  for(const arr of rings) for(const r of arr) r.p2d=new Path2D(r.d);
+  bandP2D=paths.map(d=>new Path2D(d));
+  laser=rings.map((arr,i)=>{
+    let head=null; for(const r of arr) if(!head||r.len>head.len) head=r;
+    const dur=head?clamp(head.len/TIMING.laserSpeed*1000,TIMING.laserMin,TIMING.laserMax):0;
+    const start=TIMING.laserStart+i*TIMING.laserStagger;
+    return {head,start,dur,end:start+dur,kerfOn:false};
+  });
+  introEnd=Math.max(TIMING.introDone,...laser.map(l=>l.end+TIMING.coolDur));
+  buildSweepBins();
+}
+
+// ---------- idle sweep: bin edge segments by how much they face the light ----------
+function buildSweepBins(){
+  const lx=-Math.cos(SWEEP.angle), ly=-Math.sin(SWEEP.angle);   // toward the light (upper left)
+  sweepBins=rings.map((arr,i)=>{
+    const bins=[0,1,2,3].map(()=>new Path2D());
+    for(const r of arr){
+      const a=r.lut; if(!a) continue;
+      let vote=0;                                               // which side is inside this band?
+      for(let q=0;q<16;q++){
+        const k=1+Math.floor(q*(LUT_N-3)/16);
+        const tx=a[2*k+2]-a[2*k-2], ty=a[2*k+3]-a[2*k-1], l=Math.hypot(tx,ty)||1;
+        vote+=depthAtLake(a[2*k]-ty/l*4, a[2*k+1]+tx/l*4)>=bands[i]?1:-1;
+      }
+      const sg=vote>=0?1:-1;
+      let prev=-1;
+      for(let k=0;k<LUT_N-1;k++){
+        const x0=a[2*k],y0=a[2*k+1],x1=a[2*k+2],y1=a[2*k+3];
+        const dx=x1-x0, dy=y1-y0, l=Math.hypot(dx,dy);
+        if(l<1e-6) continue;
+        const w=sg*((-dy/l)*lx+(dx/l)*ly);                      // max(0, dot(inward normal, lightDir))
+        if(w<=SWEEP.minW){prev=-1;continue;}
+        const b=Math.min(3,(w*4)|0);
+        if(b!==prev) bins[b].moveTo(x0,y0);
+        bins[b].lineTo(x1,y1); prev=b;
+      }
+    }
+    return bins;
+  });
+}
+
+// ---------- embers ----------
+const ex=new Float32Array(EMB.max), ey=new Float32Array(EMB.max), evx=new Float32Array(EMB.max),
+      evy=new Float32Array(EMB.max), eage=new Float32Array(EMB.max), elife=new Float32Array(EMB.max),
+      ealive=new Uint8Array(EMB.max);
+let efree=[...Array(EMB.max).keys()];
+function emReset(){ealive.fill(0);efree=[...Array(EMB.max).keys()];}
+function emit(x,y,count){
+  for(let c=0;c<count&&efree.length;c++){
+    const k=efree.pop(), ang=Math.random()*Math.PI*2, sp=EMB.vMin+Math.random()*(EMB.vMax-EMB.vMin);
+    ex[k]=x; ey[k]=y; evx[k]=Math.cos(ang)*sp; evy[k]=Math.sin(ang)*sp-6;
+    eage[k]=0; elife[k]=EMB.lifeMin+Math.random()*(EMB.lifeMax-EMB.lifeMin); ealive[k]=1;
+  }
+}
+function stepAndDrawEmbers(dt){
+  const dr=Math.exp(-EMB.drag*dt);
+  for(let k=0;k<EMB.max;k++){
+    if(!ealive[k]) continue;
+    eage[k]+=dt;
+    if(eage[k]>=elife[k]){ealive[k]=0;efree.push(k);continue;}
+    evx[k]*=dr; evy[k]=evy[k]*dr-EMB.rise*dt;
+    ex[k]+=evx[k]*dt; ey[k]+=evy[k]*dt;
+    const f=eage[k]/elife[k], u=Math.min(1,f/.35);              // hot -> ember -> transparent
+    const g=Math.round(241+(154-241)*u), b=Math.round(201+(60-201)*u);
+    ctx.globalAlpha=1;
+    ctx.fillStyle=`rgba(255,${g},${b},${((1-f)**1.4).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(ex[k],ey[k],EMB.size,0,Math.PI*2); ctx.fill();
+  }
+}
+
+// ---------- laser ----------
+function strokeTrail(r,drawn,full,emberFade,hotFade){
+  if(drawn<.5) return;
+  ctx.setLineDash(full?[]:[drawn,1e6]);
+  for(const [w,a,c] of TRAIL){
+    ctx.lineWidth=w; ctx.strokeStyle=c; ctx.globalAlpha=a*(c===HOT?hotFade:emberFade);
+    ctx.stroke(r.p2d);
+  }
+}
+function drawHead(x,y){
+  const g=ctx.createRadialGradient(x,y,0,x,y,HEAD.glow);
+  g.addColorStop(0,"rgba(255,241,201,1)");
+  g.addColorStop(.25,"rgba(255,241,201,.55)");
+  g.addColorStop(.6,"rgba(255,154,60,.15)");
+  g.addColorStop(1,"rgba(255,154,60,0)");
+  ctx.setLineDash([]); ctx.globalAlpha=1;
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,HEAD.glow,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(x,y,HEAD.core,0,Math.PI*2); ctx.fill();
+}
+function revealKerf(i,instant){
+  const k=kerfEls[i];
+  k.style.transition=instant?"none":`opacity ${TIMING.coolDur}ms cubic-bezier(.4,0,.2,1)`;
+  k.style.opacity=TIMING.kerfOpacity;
+}
+
+function drawIntro(t,dt){
+  if(t<TIMING.laserStart) return TIMING.laserStart-t;          // nothing on canvas yet: sleep
+  clearFx(); applyView();
+  ctx.globalCompositeOperation="lighter"; ctx.lineCap="round"; ctx.lineJoin="round";
+  for(let i=0;i<laser.length;i++){
+    const L=laser[i]; if(t<L.start) continue;
+    const p=L.dur?Math.min(1,(t-L.start)/L.dur):1;
+    let ef=1, hf=1;
+    if(p>=1){                                                   // hand-off: trail cools, kerf appears
+      if(!L.kerfOn){L.kerfOn=true; revealKerf(i,false);}
+      const k=(t-L.end)/TIMING.coolDur; if(k>=1) continue;
+      ef=1-k; hf=(1-k)**2.5;                                    // hot core cools faster than ember glow
+    }
+    for(const r of rings[i]) strokeTrail(r,p*r.len,p>=1,ef,hf);
+    if(p<1&&L.head){
+      const [x,y]=lutAt(L.head.lut,p);
+      drawHead(x,y);
+      emit(x,y,2+(Math.random()<.5?1:0));
+    }
+  }
+  stepAndDrawEmbers(dt);
+  if(t>=introEnd) finishIntro(false);
+  return true;
+}
+
+function drawSweep(e){
+  const ca=Math.cos(SWEEP.angle), sa=Math.sin(SWEEP.angle);
+  const w=Math.hypot(W,H)*SWEEP.widthFrac, pmax=W*ca+H*sa;
+  const c=(-w)+(pmax+2*w)*e;                                    // before the lake -> beyond it
+  const x0=ca*(c-w/2), y0=sa*(c-w/2), x1=ca*(c+w/2), y1=sa*(c+w/2);
+  const g=ctx.createLinearGradient(x0,y0,x1,y1);
+  g.addColorStop(0,"rgba(255,236,190,0)"); g.addColorStop(.5,`rgba(255,236,190,${SWEEP.peak})`); g.addColorStop(1,"rgba(255,236,190,0)");
+  ctx.globalCompositeOperation="lighter"; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.strokeStyle=g; ctx.lineWidth=SWEEP.stroke;
+  for(let i=0;i<sweepBandCount;i++){
+    if(sweepBins){ for(let b=0;b<4;b++){ctx.globalAlpha=(b+.5)/4; ctx.stroke(sweepBins[i][b]);} }
+    else { ctx.globalAlpha=1; ctx.stroke(bandP2D[i]); }
+  }
+  const gf=ctx.createLinearGradient(x0,y0,x1,y1);              // brass catching the light
+  gf.addColorStop(0,"rgba(211,179,105,0)"); gf.addColorStop(.5,`rgba(211,179,105,${SWEEP.fillPeak})`); gf.addColorStop(1,"rgba(211,179,105,0)");
+  ctx.globalAlpha=1; ctx.fillStyle=gf; ctx.fill(bandP2D[0],"evenodd");
+}
+
+function drawIdle(now){
+  const ph=now-idleT0;
+  if(ph<0) return -ph;
+  const m=ph%TIMING.sweepPeriod;
+  if(m>=TIMING.sweepDur){                                       // rest: clear once, then sleep
+    if(dirty){clearFx(); dirty=false;}
+    return TIMING.sweepPeriod-m;
+  }
+  const c0=performance.now();
+  clearFx(); applyView(); drawSweep(easeInOut(m/TIMING.sweepDur)); dirty=true;
+  const cost=performance.now()-c0;
+  costAvg=costN?costAvg*.9+cost*.1:cost; costN++;
+  if(costN>30&&costAvg>SWEEP.budgetMs&&sweepBandCount>SWEEP.fallbackBands) sweepBandCount=SWEEP.fallbackBands;
+  return true;
+}
+
+// ---------- loop ----------
+function tick(now){
+  rafId=0;
+  const dt=Math.min(.05,Math.max(0,(now-lastNow)/1000)); lastNow=now;
+  const r = mode==="intro" ? drawIntro(now-t0,dt) : mode==="idle" ? drawIdle(now) : false;
+  if(r===true) rafId=requestAnimationFrame(tick);
+  else if(typeof r==="number") sleepTimer=setTimeout(()=>{sleepTimer=0;startLoop();},Math.max(0,r-8));
+}
+function startLoop(){
+  if(rafId||document.hidden||(mode!=="intro"&&mode!=="idle")) return;
+  clearTimeout(sleepTimer); sleepTimer=0;
+  lastNow=performance.now(); rafId=requestAnimationFrame(tick);
+}
+function stopLoop(){cancelAnimationFrame(rafId);rafId=0;clearTimeout(sleepTimer);sleepTimer=0;}
+
+// ---------- intro control ----------
+function startIntro(){
+  const now=performance.now();
+  if(now-t0>TIMING.assemblyStart) t0=now-TIMING.assemblyStart;  // build ran long: shift timeline, don't skip it
+  const el=now-t0;
+  layerEls.forEach((s,i)=>{
+    s.style.setProperty("--d",(TIMING.assemblyStart+i*TIMING.layerStagger-el)+"ms");
+    s.style.setProperty("--dur",TIMING.layerDur+"ms");
+    s.classList.add("go");
+  });
+  landEl.style.setProperty("--d",(TIMING.landStart-el)+"ms");
+  landEl.style.setProperty("--dur",TIMING.landDur+"ms");
+  landEl.classList.add("go");
+  mode="intro"; startLoop();
+}
+function finishIntro(skipped){
+  mode="idle";
+  for(const el of [...layerEls,landEl,...ovEls]){el.classList.remove("go");el.classList.add("done");} // drops will-change
+  kerfEls.forEach((_,i)=>{ if(skipped||!laser[i]||!laser[i].kerfOn) revealKerf(i,true); });
+  emReset(); clearFx(); dirty=false;
+  idleT0=performance.now()+TIMING.sweepDelay;
+}
+function skip(){
+  if(mode==="boot"){skipRequested=true;return;}
+  if(mode==="intro"){stopLoop(); finishIntro(true); startLoop();}
+}
+addEventListener("pointerdown",skip,{passive:true});
+addEventListener("keydown",skip);
+
+// ---------- visibility: pause clock, CSS animations and rAF together ----------
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    hiddenAt=performance.now(); stopLoop();
+    pausedAnims=document.getAnimations().filter(a=>a.playState==="running");
+    pausedAnims.forEach(a=>a.pause());
+  }else{
+    const d=performance.now()-hiddenAt; t0+=d; idleT0+=d;
+    pausedAnims.forEach(a=>a.play()); pausedAnims=[];
+    startLoop();
+  }
+});
+
+// ---------- resize (debounced: filters re-rasterize) ----------
+let rsz=0;
+addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>{layout();if(mode==="idle"){stopLoop();startLoop();}},TIMING.resizeDebounce);});
+
+// ---------- build after first paint ----------
+layout();
+requestAnimationFrame(()=>setTimeout(()=>{
+  buildDepth();
+  const cs=d3.contours().size([N,M]).thresholds(bands)(depth);
+  const ringData=cs.map(smoothRings);
+  paths=ringData.map(r=>r.map(x=>x.d).join(""));                         // joined string for fills/kerfs
+  layerEls.forEach((s,i)=>{s.dataset.band=i; s.dataset.depth=bands[i];});
+  fillEls.forEach((p,i)=>{
+    p.setAttribute("d",paths[i]); p.setAttribute("fill",ramp[i]); p.setAttribute("fill-rule","evenodd");
+    if(i) p.setAttribute("filter","url(#inner)");               // band 0: land drop shadow does the work
+  });
+  kerfEls.forEach((k,i)=>k.setAttribute("d",paths[i]));
+  layout();
+  if(REDUCED){
+    mode="off";
+    for(const el of [...layerEls,landEl,...ovEls]) el.classList.add("done");
+    kerfEls.forEach((_,i)=>revealKerf(i,true));
+    return;
+  }
+  prepRings(ringData);
+  if(skipRequested){mode="intro";finishIntro(true);startLoop();}
+  else startIntro();
+},0));
+
+window.lakeMap={view,TIMING,bands,ramp,N,M,cell,
+  get depth(){return depth}, get paths(){return paths}, get rings(){return rings},
+  pointerToLake, depthAtLake, skip};
+</script>
+</body>
+</html>
