@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
 <title>Layered Lake Depth Map</title>
 <style>
 html{background:#050607}
@@ -27,11 +30,28 @@ body{background:radial-gradient(120% 90% at 35% 30%,#14110D 0%,#0A0908 45%,#0404
 #spot{background:radial-gradient(90% 80% at 10% 6%,rgba(255,225,170,.08) 0%,rgba(255,225,170,.03) 35%,rgba(255,225,170,0) 70%)}
 #stage>#frame{inset:2vw;width:auto;height:auto;box-sizing:border-box;
   border:1px solid rgba(232,199,122,.18);
-  box-shadow:inset 0 40px 80px rgba(0,0,0,.9),        /* top: heavy */
+  box-shadow:inset 0 24px 48px rgba(0,0,0,.5),         /* top: soft, stays off the lake */
              inset 24px 0 60px -20px rgba(0,0,0,.55),  /* left: upper-left inside edges shaded */
              inset 0 -14px 36px rgba(0,0,0,.4),        /* bottom: lighter */
              inset -1px -1px 0 rgba(232,199,122,.08)}  /* lower-right inside highlight */
 #stage>#grain{pointer-events:none;opacity:.04}         /* static anti-banding noise, never animated */
+
+/* ---- dim: lake fades to near-black after the intro (under the sweep canvas, so glints still read) ---- */
+#stage>#dim{position:absolute;inset:0;pointer-events:none;background:#050607;opacity:0}
+
+/* ---- title reveal ---- */
+#title{position:fixed;inset:0;margin:0;padding:0 6vw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;opacity:0;font-family:"Italiana","Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:400;
+  filter:drop-shadow(0 0 22px rgba(232,199,122,.22))}
+#title.in,#title.shown{opacity:1}
+#title span{display:block;letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1)}
+#title .t1{--ls:.12em;--ls0:.34em;font-size:clamp(3rem,11vw,9rem);line-height:1.05;
+  background:linear-gradient(180deg,#FFF1C9 0%,#E2C57F 45%,#A88738 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#title .t2{--ls:.42em;--ls0:.7em;margin-top:1.6rem;font-size:clamp(.8rem,1.5vw,1.1rem);text-transform:uppercase;color:#D3B369}
+#title.in .t1,#title.in .t2{animation:titleIn var(--tdur) cubic-bezier(.16,1,.3,1) var(--td) both}
+#title.in .t2{animation-delay:calc(var(--td) + 350ms)}
+@keyframes titleIn{from{opacity:0;letter-spacing:var(--ls0);margin-right:calc(var(--ls0)*-1);filter:blur(12px);transform:translateY(10px)}
+  to{opacity:1;letter-spacing:var(--ls);margin-right:calc(var(--ls)*-1);filter:blur(0);transform:none}}
 
 .done{opacity:1!important;animation:none!important;transform:none;will-change:auto}
 
@@ -83,17 +103,19 @@ body{background:radial-gradient(120% 90% at 35% 30%,#14110D 0%,#0A0908 45%,#0404
   <svg class="layer" data-band="5" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
   <svg class="layer" data-band="6" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill"/><path class="kerf"/></g></svg>
   <svg class="land" preserveAspectRatio="none" aria-hidden="true"><g class="view"><path class="fill" fill="#0D0C0B" fill-rule="evenodd" filter="url(#drop)"/></g></svg>
+  <div id="dim" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="spot" class="ov"></div>
   <div id="frame" class="ov"></div>
   <svg id="grain" width="100%" height="100%" aria-hidden="true">
-    <filter id="noise" x="0" y="0" width="100%" height="100%">
+    <filter id="noise" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" stitchTiles="stitch"/>
       <feColorMatrix values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/>
     </filter>
     <rect width="100%" height="100%" filter="url(#noise)"/>
   </svg>
 </div>
+<h1 id="title"><span class="t1">Depths:</span> <span class="t2">Lake Maps - Tom Stafki</span></h1>
 
 <!-- boot: runs before d3 loads so the frame/spotlight fade starts immediately -->
 <script>
@@ -105,7 +127,9 @@ const TIMING={
   coolDur:1200, kerfOpacity:0.8,
   introDone:7000,
   sweepDelay:800, sweepDur:2600, sweepPeriod:11000,
-  resizeDebounce:150
+  resizeDebounce:150,
+  dimDelay:1400, dimSkipDelay:500, dimDur:2600, dimTo:0.93,   // after the intro: hold, then lake -> ~7% brightness
+  titleDelay:900, titleDur:2200                              // title starts 900ms into the dim
 };
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let t0=performance.now();
@@ -133,6 +157,7 @@ const ramp=["#D3B369","#C5A049","#A88738","#866D32","#655329","#4A3E21","#302918
 const HOT="#FFF1C9", EMBER="#FF9A3C";
 
 const LUT_N=600, MIN_RING=40;
+const MIN_POLY_SHORE=60, MIN_POLY=14;   // grid cells^2: smaller polygons are dropped as specks (shore / deeper bands)
 const TRAIL=[ // [width, alpha, color] -- stroked with 'lighter'
   [7,  .10, EMBER],
   [2.4,.35, EMBER],
@@ -143,7 +168,7 @@ const EMB={max:(navigator.hardwareConcurrency||8)<=4?60:120, vMin:10, vMax:40, r
 const SWEEP={angle:35*Math.PI/180, widthFrac:.18, peak:.55, fillPeak:.06, stroke:1.4, minW:.05, budgetMs:4, fallbackBands:3};
 
 // ---------- globals kept for the later interactive layer ----------
-let depth=null, paths=null, rings=null;   // rings[band] = [{d,len,p2d,lut}]
+let depth=null, shoreF=null, paths=null, rings=null;   // rings[band] = [{d,len,p2d,lut}]
 
 // ---------- seeded value noise + fBm ----------
 function rng(s){return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
@@ -174,7 +199,7 @@ function buildDepth(){
   const n=makeNoise(SEED);
   const fbm=(x,y)=>{let v=0,a=.5,f=1;for(let k=0;k<5;k++){v+=a*n(x*f,y*f);f*=2;a*=.5}return v/.97};
   const isl=[[.30,.20,.06]];
-  depth=new Float32Array(N*M);
+  depth=new Float32Array(N*M); shoreF=new Float32Array(N*M);
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){
     const u=i/N, v=j/M;
     const wx=u*3+(fbm(u*2,v*2)-.5)*1.2, wy=v*3+(fbm(u*2+9,v*2+9)-.5)*1.2;
@@ -182,6 +207,7 @@ function buildDepth(){
     const rim=1-Math.min(1,Math.hypot((u-.5)*2,(v-.5)*2));
     let s=rim+(fbm(u*4+20,v*4+20)-.5)*.5;
     for(const [cx,cy,r] of isl) s-=1.2*Math.exp(-((u-cx)**2+(v-cy)**2)/(r*r));
+    shoreF[j*N+i]=s-SHORE;
     depth[j*N+i]= s<SHORE ? -1 : base*Math.min(1,(s-SHORE)*SHALLOW_RAMP);
   }
   const idx=[]; for(let k=0;k<depth.length;k++) if(depth[k]>=0) idx.push(k);
@@ -191,9 +217,9 @@ function buildDepth(){
 }
 
 const line=d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
-function smoothRings(mp){           // one closed ring per entry (no teleporting heads)
+function smoothRings(mp,bi){           // one closed ring per entry (no teleporting heads)
   const out=[];
-  for(const poly of mp.coordinates) for(const ring of poly){
+  for(const poly of mp.coordinates.filter(p=>Math.abs(d3.polygonArea(p[0]))>=(bi===0?MIN_POLY_SHORE:MIN_POLY))) for(const ring of poly){
     const pts=ring.slice(0,-1).map(([x,y])=>[x*cell,y*cell]);
     if(pts.length>2) out.push({d:line(pts),pts});
   }
@@ -465,12 +491,25 @@ function startIntro(){
   landEl.classList.add("go");
   mode="intro"; startLoop();
 }
+let titleScheduled=false;
 function finishIntro(skipped){
   mode="idle";
   for(const el of [...layerEls,landEl,...ovEls]){el.classList.remove("go");el.classList.add("done");} // drops will-change
   kerfEls.forEach((_,i)=>{ if(skipped||!laser[i]||!laser[i].kerfOn) revealKerf(i,true); });
   emReset(); clearFx(); dirty=false;
   idleT0=performance.now()+TIMING.sweepDelay;
+  if(!titleScheduled){titleScheduled=true; setTimeout(()=>revealTitle(false),skipped?TIMING.dimSkipDelay:TIMING.dimDelay);}
+}
+function revealTitle(instant){      // lake dims to near-black, then the header comes in
+  const t=document.getElementById("title"), d=document.getElementById("dim");
+  const go=()=>{
+    d.style.transition=instant?"none":`opacity ${TIMING.dimDur}ms cubic-bezier(.4,0,.2,1)`;
+    d.style.opacity=TIMING.dimTo;
+    t.style.setProperty("--tdur",TIMING.titleDur+"ms");
+    t.style.setProperty("--td",TIMING.titleDelay+"ms");
+    t.classList.add(instant?"shown":"in");
+  };
+  Promise.race([document.fonts.load("1em Italiana"),new Promise(r=>setTimeout(r,1500))]).then(go,go);
 }
 function skip(){
   if(mode==="boot"){skipRequested=true;return;}
@@ -501,6 +540,7 @@ layout();
 requestAnimationFrame(()=>setTimeout(()=>{
   buildDepth();
   const cs=d3.contours().size([N,M]).thresholds(bands)(depth);
+  cs[0]=d3.contours().size([N,M]).thresholds([0])(shoreF)[0];   // smooth shoreline (land is a hard -1 in depth)
   const ringData=cs.map(smoothRings);
   paths=ringData.map(r=>r.map(x=>x.d).join(""));                         // joined string for fills/kerfs
   layerEls.forEach((s,i)=>{s.dataset.band=i; s.dataset.depth=bands[i];});
@@ -514,6 +554,7 @@ requestAnimationFrame(()=>setTimeout(()=>{
     mode="off";
     for(const el of [...layerEls,landEl,...ovEls]) el.classList.add("done");
     kerfEls.forEach((_,i)=>revealKerf(i,true));
+    revealTitle(true);
     return;
   }
   prepRings(ringData);
@@ -523,7 +564,7 @@ requestAnimationFrame(()=>setTimeout(()=>{
 
 window.lakeMap={view,TIMING,bands,ramp,N,M,cell,
   get depth(){return depth}, get paths(){return paths}, get rings(){return rings},
-  pointerToLake, depthAtLake, skip};
+  pointerToLake, depthAtLake, skip, revealTitle};
 </script>
 </body>
 </html>
