@@ -62,6 +62,32 @@
  .lnk:hover,.lnk:focus-visible{color:var(--ink-hi);text-decoration-color:var(--ink-hi)}
  .lnk:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
  @media (prefers-reduced-motion:reduce){.lnk{transition:none}}
+
+ /* ---- Credits: subtle (i) in the top-right corner, popup beneath it ---- */
+ .cr-btn{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 14px);right:calc(env(safe-area-inset-right) + 14px);
+ width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:var(--ink);
+ opacity:.4;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s,color .3s}
+ .cr-btn svg{display:block;width:100%;height:100%}
+ .cr-btn:hover,.cr-btn[aria-expanded="true"]{opacity:1;color:var(--ink-hi)}
+ .cr-btn:focus-visible{opacity:1;outline:1px solid var(--ink);outline-offset:3px}
+ .cr{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 54px);right:calc(env(safe-area-inset-right) + 14px);
+ box-sizing:border-box;width:min(320px,calc(100vw - 28px));max-height:calc(100% - 80px);overflow:auto;
+ padding:20px 20px 18px;background:rgba(10,9,7,.94);border:1px solid rgba(205,178,115,.3);
+ color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:13px;line-height:1.55;text-align:center;
+ -webkit-font-smoothing:antialiased;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+ .cr[hidden]{display:none}
+ .cr.open{opacity:1;transform:none}
+ .cr:focus{outline:none}
+ .cr h2{margin:0 0 14px;font-size:11px;font-weight:400;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;opacity:.75}
+ /* logo sits on a light backdrop: invert + screen drops the background and tints the mark gold */
+ .cr img{display:block;width:140px;height:auto;margin:0 auto 14px;
+ filter:invert(1) sepia(1) saturate(1.6) brightness(.9);mix-blend-mode:screen}
+ .cr p{margin:0 0 12px}
+ .cr .fine{font-size:11px;line-height:1.5;opacity:.7}
+ .cr a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+ .cr a:hover,.cr a:focus-visible{color:var(--ink-hi)}
+ .cr p:last-child{margin-bottom:0}
+ @media (prefers-reduced-motion:reduce){.cr,.cr-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -69,7 +95,32 @@
  <canvas id="c"></canvas>
  <div class="t tl"><span class="times">Times</span></div>
  <div class="t br"><span class="sub">a <span class="ft">Fintech</span> derivative</span><a class="lnk" href="https://www.jstafki.com/times/tracking">model subscription tracker</a></div>
+
+ <button class="cr-btn" type="button" aria-label="Credits" aria-expanded="false" aria-controls="cr">
+ <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="15" cy="9.6" r="1.25" fill="currentColor"/><rect x="14.25" y="12.8" width="1.5" height="8.6" fill="currentColor"/></svg>
+ </button>
+ <div class="cr" id="cr" role="dialog" aria-label="Credits" tabindex="-1" hidden>
+ <h2>Credits</h2>
+ <img src="https://ih1.redbubble.net/image.4999885602.3937/raf,360x360,075,t,fafafa:ca443f4786.webp" alt="Silo logo" width="140" height="140" referrerpolicy="no-referrer" loading="lazy">
+ <p>Directly inspired by <i>Silo</i>, as adapted for streaming by Apple&nbsp;TV (formerly Apple&nbsp;TV+), and the novel series of the same name by Hugh&nbsp;Howey.</p>
+ <p class="fine"><i>Silo</i> logo and series imagery &copy; Apple&nbsp;Inc. <i>Silo</i> novels &copy; Hugh&nbsp;Howey. All trademarks belong to their respective owners. TIMES is an independent fan project and is not affiliated with or endorsed by Apple or Hugh&nbsp;Howey.</p>
+ <p>Designed independently by <a href="https://www.jstafki.com">jstafki.com</a></p>
+ </div>
 </div>
+<script>
+/* credits popup: runs on its own so it works even when WebGL is unavailable */
+(function(){
+ var btn=document.querySelector('.cr-btn'),pn=document.getElementById('cr'),img=pn.querySelector('img');
+ img.addEventListener('error',function(){img.remove();});
+ function open(){pn.hidden=false;requestAnimationFrame(function(){pn.classList.add('open');});
+ btn.setAttribute('aria-expanded','true');pn.focus({preventScroll:true});}
+ function close(refocus){if(pn.hidden)return;pn.classList.remove('open');pn.hidden=true;
+ btn.setAttribute('aria-expanded','false');if(refocus)btn.focus({preventScroll:true});}
+ btn.addEventListener('click',function(){pn.hidden?open():close(false);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);});
+ document.addEventListener('pointerdown',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!btn.contains(e.target))close(false);});
+})();
+</script>
 <script>
 (function(){
 /* ---- Timing (seconds) ---- */
