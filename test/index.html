@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-21RfUNwyJu/DDwmPBTIbXrarekZjlFYBiJCePebaAks=' https://www.gstatic.com/firebasejs/12.15.0/ https://apis.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com https://cloudflareinsights.com; frame-src 'self' https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="dark">
+<title>Σ AGG · Session Archive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'%3EΣ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b16;--card:#0e1424;--line:rgba(255,255,255,.09);--txt:#e5e7eb;--mut:#94a3b8;--violet:#8b5cf6;--blue:#3b82f6;--teal:#2dd4bf;--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 10% 0%,rgba(124,58,237,.22),transparent 60%),radial-gradient(80% 60% at 100% 100%,rgba(45,212,191,.12),transparent 60%),var(--bg)}
+.wrap{max-width:980px;margin:0 auto}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 10px}
+.mark{display:flex;align-items:baseline;gap:.18em;font-weight:800;font-size:1.9rem;letter-spacing:.04em;line-height:1;background:linear-gradient(90deg,#c4b5fd,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{display:flex;align-items:center;gap:10px;min-width:0;font-size:.8rem;color:var(--mut)}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-weight:600;color:var(--txt);cursor:pointer}
+#signin{text-align:center;padding:16vh 0 0}
+#signin .mark{justify-content:center;font-size:4.5rem}
+#signin p{margin:14px auto 26px;max-width:300px;color:var(--mut)}
+.go{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#fff;color:#0b0f1a;font:inherit;font-weight:700;cursor:pointer}
+#err,#msg{margin-top:16px;text-align:center;color:var(--mut)}
+button:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 3D archive */
+.stage{position:relative;height:400px;perspective:1100px;perspective-origin:50% 28%;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 80% at 50% 0%,rgba(59,130,246,.18),transparent 60%),#0a0f1e;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.dragging{cursor:grabbing}
+.world{position:absolute;left:50%;top:72%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage.dragging .world{transition:none}
+.box{position:absolute;transform-style:preserve-3d;cursor:pointer}
+.f{position:absolute;left:0;top:0;background-color:var(--c);border:1px solid rgba(255,255,255,.16);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sd{background-image:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.32))}
+.bk{background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5))}
+.tp{background-image:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.24))}
+.pos{--c:#0d9488}.neg{--c:#dc2626}.sel{--c:#7c3aed}
+.sel .f{border-color:rgba(255,255,255,.55);box-shadow:0 0 26px rgba(139,92,246,.75)}
+.wire{pointer-events:none}
+.wire .f{background:transparent;border:1px dashed rgba(94,234,212,.75);backface-visibility:visible;-webkit-backface-visibility:visible}
+.floor{position:absolute;transform:rotateX(90deg);pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%)}
+.tag{position:absolute;left:-60px;top:-9px;width:120px;text-align:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.65);white-space:nowrap;pointer-events:none}
+.tag.on{color:#fff}
+.hud{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);pointer-events:none}
+.nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.nav select{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);font:inherit}
+.nb{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);font:inherit;font-size:1.1rem;cursor:pointer}
+.nb:disabled{opacity:.35;cursor:default}
+
+/* record */
+.rhead{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.rhead h2{font-size:1.35rem;font-weight:800}
+.rhead p{color:var(--mut);font-size:.85rem;margin-top:4px}
+.lock{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(45,212,191,.4);border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:#5eead4;background:rgba(45,212,191,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}.stage{height:340px}}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.grid2>.card,.cards>.card{min-width:0}
+.card h3{padding:12px 14px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.stage.sm{height:290px;border:0;border-radius:0;cursor:default;touch-action:auto}
+.stage.sm .world{top:80%;transition:none}
+.spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:spin 22s linear infinite}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;list-style:none;font-size:.82rem;color:rgba(255,255,255,.75);border-top:1px solid var(--line)}
+.leg i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.leg b{color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.k{padding:14px;background:var(--card)}
+.k small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.k b{display:block;margin-top:4px;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.k b.g{background:linear-gradient(90deg,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k b.neg{color:var(--red)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:280px;border-collapse:collapse}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
+th{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{background:rgba(255,255,255,.03);font-weight:700}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:700}
+.ok{background:rgba(16,185,129,.18);color:#34d399}
+.no{background:rgba(239,68,68,.18);color:#f87171}
+.bar{height:10px;margin:0 14px 14px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--teal))}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:12px 14px 8px;font-size:.9rem}
+pre{padding:14px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.9rem}
+.full{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.world{transition:none}.spin{animation:none;transform:rotateX(-20deg) rotateY(-35deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="mark" aria-label="Sigma AGG"><span>Σ</span><span>AGG</span></div>
+ <div class="who" id="who" hidden><span id="email"></span><button type="button" class="link" id="out">Sign out</button></div>
+</header>
+
+<section id="signin" hidden>
+ <div class="mark" aria-hidden="true"><span>Σ</span><span>AGG</span></div>
+ <p>Sign in with the Google account you use for FINTECH.</p>
+ <button type="button" class="go" id="in">Sign in with Google</button>
+ <div id="err" role="alert"></div>
+</section>
+
+<div id="msg" role="status"></div>
+
+<main id="main" hidden>
+ <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="3D session archive" aria-label="Session archive. Left and right arrows change session; up and down tilt the view; drag to orbit.">
+  <div class="hud" aria-hidden="true"><span>Archive · height = spent · depth = days</span><span id="count"></span></div>
+  <div class="world" id="world"></div>
+ </div>
+ <div class="nav">
+  <button type="button" class="nb" id="prev" aria-label="Older session">‹</button>
+  <label for="pick" class="sr">Session</label>
+  <select id="pick"></select>
+  <button type="button" class="nb" id="next" aria-label="Newer session">›</button>
+ </div>
+ <div id="rec" aria-live="polite"></div>
+</main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+const app = initializeApp({
+ apiKey: "AIzaSyCy-TtJUv-lqhNd_aiadEoiLSveYSTatVA",
+ authDomain: "fintech-dashboard-ff65f.firebaseapp.com",
+ projectId: "fintech-dashboard-ff65f",
+ storageBucket: "fintech-dashboard-ff65f.firebasestorage.app",
+ messagingSenderId: "447875559759",
+ appId: "1:447875559759:web:93cd3a61024ed62336953a"
+});
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = (v) => Number.isFinite(+v) ? +v : 0;
+const money = (v) => (n(v) < 0 ? '-' : '') + '$' + Math.abs(n(v)).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const fmt = (d, o = {month:'short', day:'numeric', year:'numeric'}) => d.toLocaleDateString('en-US', o);
+const toDate = (s) => new Date(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+const day = (s) => DAY.test(s) ? fmt(toDate(s)) : '—';
+const short = (s) => DAY.test(s) ? fmt(toDate(s), {month:'short', day:'numeric'}) : '—';
+const list = (a) => Array.isArray(a) ? a : [];
+const sum = (a, f = (x) => x) => a.reduce((t, x) => t + n(f(x)), 0);
+const ST = (s) => String(s || '').toUpperCase();
+const badge = (s) => s ? `<span class="badge ${ST(s) === 'PAID' ? 'ok' : 'no'}">${esc(s)}</span>` : '';
+const saved = (s) => s.savedAt?.toDate ? fmt(s.savedAt.toDate()) : '—';
+const label = (s) => DAY.test(s.session?.start) && DAY.test(s.session?.end) ? `${day(s.session.start)} – ${day(s.session.end)}` : `Undated · saved ${saved(s)}`;
+const spentOf = (s) => { const T = s.totals || {}; return n(T.totalExpenses) + n(T.estGas) + n(T.estGroceries); };
+
+/* ---------- 3D primitives (CSS 3D, no libraries) ---------- */
+const faces = (w, h, d) =>
+ `<i class="f fr" style="width:${w}px;height:${h}px;transform:translateZ(${d/2}px)"></i>` +
+ `<i class="f bk" style="width:${w}px;height:${h}px;transform:rotateY(180deg) translateZ(${d/2}px)"></i>` +
+ `<i class="f sd" style="width:${d}px;height:${h}px;left:${(w-d)/2}px;transform:rotateY(90deg) translateZ(${w/2}px)"></i>` +
+ `<i class="f sd" style="width:${d}px;height:${h}px;left:${(w-d)/2}px;transform:rotateY(-90deg) translateZ(${w/2}px)"></i>` +
+ `<i class="f tp" style="width:${w}px;height:${d}px;top:${(h-d)/2}px;transform:rotateX(90deg) translateZ(${h/2}px)"></i>`;
+
+const box = (w, h, d, x, y, cls, attr = '', c = '') =>
+ `<div class="box ${cls}" ${attr} style="width:${w}px;height:${h}px;left:${-w/2}px;top:${-h-y}px;transform:translate3d(${x}px,0,0);${c ? `--c:${c}` : ''}">${faces(w, h, d)}</div>`;
+
+/* ---------- state ---------- */
+let sessions = [];          // newest first (savedAt desc)
+let curId = null;
+let unsub = null;
+let yaw = -32, pitch = -22;
+let drag = null;
+let L = [];
+const GAP = 120, W = 64, MAXH = 200;
+const cur = () => sessions.find((s) => s.id === curId) || null;
+const chron = () => [...sessions].reverse();
+
+/* ---------- archive scene ---------- */
+function renderScene() {
+ const c = chron();
+ const maxV = Math.max(1, ...c.map((s) => Math.max(spentOf(s), n(s.totals?.spendableIncome))));
+ L = c.map((s, i) => {
+  const T = s.totals || {};
+  const days = n(s.session?.days);
+  return {
+   s, x: i * GAP,
+   h: Math.max(6, spentOf(s) / maxV * MAXH),
+   hi: n(T.spendableIncome) / maxV * MAXH,
+   d: Math.min(150, Math.max(28, (days || 7) * 5)),
+   neg: n(T.trueNetRevenue) < 0
+  };
+ });
+ const span = Math.max(0, (L.length - 1) * GAP);
+ const fw = span + 1400;
+ let h = `<div class="floor" style="width:${fw}px;height:900px;left:${span/2 - fw/2}px;top:-450px"></div>`;
+ L.forEach((o) => {
+  const sel = o.s.id === curId;
+  h += box(W, o.h, o.d, o.x, 0, (o.neg ? 'neg' : 'pos') + (sel ? ' sel' : ''), `data-id="${esc(o.s.id)}"`);
+  if (sel && o.hi > 0) h += box(W + 12, o.hi, o.d + 12, o.x, 0, 'wire');
+  h += `<div class="tag${sel ? ' on' : ''}" style="transform:translate3d(${o.x}px,0,${o.d/2 + 18}px) rotateX(90deg)">${esc(short(o.s.session?.start))}</div>`;
+ });
+ $('world').innerHTML = h;
+ $('count').textContent = `${L.length} ${L.length === 1 ? 'record' : 'records'}`;
+ aim();
+}
+
+function aim() {
+ const o = L.find((o) => o.s.id === curId);
+ const sc = Math.min(1, ($('stage').clientWidth || 640) / 640);
+ $('world').style.transform = `scale3d(${sc},${sc},${sc}) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(${-(o ? o.x : 0)}px,0,0)`;
+}
+
+/* ---------- selected record ---------- */
+const tbl = (title, head, body, foot = '', cls = '') => `
+<div class="card ${cls}"><h3>${title}</h3><div class="scroll"><table>
+<thead><tr>${head.map((h, i) => `<th${i && head[i] === 'Amount' || h === 'Deducted' ? ' class="r"' : ''}>${h}</th>`).join('')}</tr></thead>
+<tbody>${body || `<tr><td class="mut" colspan="${head.length}">None</td></tr>`}</tbody>${foot}</table></div></div>`;
+
+const expTbl = (title, rows) => {
+ rows = list(rows);
+ return tbl(title, ['Date', 'Name', 'Amount', 'Status'],
+  rows.map((r) => `<tr><td>${day(r.date)}</td><td>${esc(r.name)}</td><td class="r">${money(r.amount)}</td><td>${badge(r.status)}</td></tr>`).join(''),
+  `<tfoot><tr><td colspan="2">Σ Total</td><td class="r">${money(sum(rows, (r) => r.amount))}</td><td></td></tr></tfoot>`);
+};
+
+const recTbl = (title, rows, r = {}) => tbl(title, ['Name', 'Deducted'],
+ list(rows).map((x) => `<tr><td>${esc(x.name)}</td><td class="r">${n(x.amount) < 0 ? '+' + money(-n(x.amount)) : '-' + money(x.amount)}</td></tr>`).join(''),
+ `<tfoot><tr><td>Starting balance</td><td class="r">${money(r.startingBalance)}</td></tr>
+ <tr><td>Ending balance <span class="badge ${r.reconciled ? 'ok' : 'no'}">${r.reconciled ? 'RECONCILED' : 'NOT RECONCILED'}</span></td><td class="r">${money(r.endingBalance)}</td></tr></tfoot>`);
+
+function renderRecord(s) {
+ const T = s.totals || {}, E = s.entries || {}, R = s.reconciliation || {}, G = s.goal || {}, se = s.session || {};
+ const income = n(T.spendableIncome), net = n(T.trueNetRevenue), spent = spentOf(s);
+ const exps = [...list(E.outOfPocket), ...list(E.bankInitiated)];
+ const paid = sum(exps.filter((e) => ST(e.status) === 'PAID'), (e) => e.amount);
+ const owed = sum(exps.filter((e) => ST(e.status) !== 'PAID'), (e) => e.amount);
+ const rc = [R.bank, R.grocery].filter((r) => r && r.reconciled).length;
+
+ /* strata: the session split into stacked layers */
+ const parts = [
+  ['Out of pocket', n(T.outOfPocket), '#3b82f6'],
+  ['Bank initiated', n(T.bankInitiated), '#8b5cf6'],
+  ['Gas', n(T.estGas), '#fb923c'],
+  ['Groceries', n(T.estGroceries), '#f472b6'],
+  ['Remaining', Math.max(0, income - spent), '#2dd4bf']
+ ].filter((p) => p[1] > 0);
+ const scale = 190 / Math.max(1, income, spent);
+ let y = 0, layers = '';
+ parts.forEach((p) => { const h = Math.max(3, p[1] * scale); layers += box(110, h, 110, 0, y, '', '', p[2]); y += h + 6; });
+ const strata = parts.length
+  ? `<div class="stage sm" aria-hidden="true"><div class="world"><div class="spin">${layers}</div></div></div>
+     <ul class="leg">${parts.map((p) => `<li><i style="--c:${p[2]}"></i>${p[0]} <b>${money(p[1])}</b></li>`).join('')}</ul>`
+  : '<p class="mut" style="padding:14px">Nothing to chart.</p>';
+
+ const k = (l, v, c = 'g') => `<div class="k"><small>${l}</small><b class="${c}">${esc(v)}</b></div>`;
+
+ const fills = list(E.fillUps);
+ const pct = n(G.target) > 0 ? Math.min(n(G.current) / n(G.target), 1) * 100 : 0;
+
+ $('rec').innerHTML = `
+ <div class="rhead">
+  <div><h2>${esc(label(s))}</h2><p>${n(se.days) ? n(se.days) + (n(se.days) === 1 ? ' day' : ' days') + ' · ' : ''}Last saved ${saved(s)} · re-sending these dates in FINTECH replaces this record</p></div>
+  <span class="lock">🔒 DELETION-LOCKED</span>
+ </div>
+
+ <div class="grid2">
+  <div class="card"><h3>Σ Strata</h3>${strata}</div>
+  <div class="card"><h3>Σ Position</h3><div class="kpis">
+   ${k('Spendable income', money(income))}
+   ${k('True net revenue', money(net), net < 0 ? 'neg' : 'g')}
+   ${k('Actual revenue', money(T.actualRevenue), n(T.actualRevenue) < 0 ? 'neg' : 'g')}
+   ${k('Spent of income', income > 0 ? Math.round(spent / income * 100) + '%' : '—')}
+   ${k('Burn / day', T.burnPerDay == null ? '—' : money(T.burnPerDay))}
+   ${k('Transactions', exps.length)}
+   ${k('Paid', money(paid))}
+   ${k('Still owed', money(owed), owed > 0 ? 'neg' : 'g')}
+   ${k('Reconciled', rc + '/2', rc < 2 ? 'neg' : 'g')}
+   ${k('Est. gas + groceries', money(n(T.estGas) + n(T.estGroceries)))}
+  </div></div>
+ </div>
+
+ <div class="cards">
+  ${expTbl('Out of Pocket Expenses', E.outOfPocket)}
+  ${expTbl('Bank Initiated Expenses', E.bankInitiated)}
+  ${recTbl('Bank Reconciliation', E.bankReconciliation, R.bank)}
+  ${recTbl('Grocery Budget', E.groceryBudget, R.grocery)}
+  ${tbl('Fill Ups', ['Date', 'Name', 'Status'], fills.map((r) => `<tr><td>${day(r.date)}</td><td>${esc(r.name)}</td><td>${badge(r.status)}</td></tr>`).join(''))}
+  ${s.split ? `<div class="card"><h3>Safe to Spend Split (50/30/20)</h3><div class="kpis">${k('Savings', money(s.split.savings))}${k('Fun', money(s.split.fun))}${k('Invest', money(s.split.invest))}${k('Schema', s.schema || '—', '')}</div></div>` : ''}
+  ${n(G.target) > 0 || G.name ? `<div class="card"><h3>Σ ${esc(G.name || 'Goal')}</h3><div class="rl"><span>${money(G.current)}</span><b>of ${money(G.target)}</b></div><div class="bar"><i class="fill" style="width:${pct}%"></i></div></div>` : ''}
+  ${s.scratchpad ? `<div class="card full"><h3>Pending / Uncleared Scratchpad</h3><pre>${esc(s.scratchpad)}</pre></div>` : ''}
+ </div>`;
+}
+
+function paint() {
+ const s = cur();
+ if (!s) return;
+ $('pick').value = curId;
+ const c = chron(), i = c.findIndex((x) => x.id === curId);
+ $('prev').disabled = i <= 0;
+ $('next').disabled = i >= c.length - 1;
+ renderScene();
+ renderRecord(s);
+}
+
+function step(dir) {
+ const c = chron(), i = c.findIndex((x) => x.id === curId), t = c[i + dir];
+ if (t) { curId = t.id; paint(); }
+}
+
+/* ---------- interaction ---------- */
+const stage = $('stage');
+stage.addEventListener('pointerdown', (e) => {
+ if (e.button) return;
+ drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false };
+ try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+ stage.classList.add('dragging');
+});
+stage.addEventListener('pointermove', (e) => {
+ if (!drag) return;
+ const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+ if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
+ yaw = drag.yaw + dx * 0.35;
+ pitch = Math.max(-70, Math.min(-4, drag.pitch - dy * 0.25));
+ aim();
+});
+stage.addEventListener('pointerup', (e) => {
+ if (!drag) return;
+ const moved = drag.moved;
+ drag = null;
+ stage.classList.remove('dragging');
+ if (!moved) {
+  const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-id]');
+  if (hit && hit.dataset.id !== curId) { curId = hit.dataset.id; paint(); }
+ }
+});
+stage.addEventListener('pointercancel', () => { drag = null; stage.classList.remove('dragging'); });
+stage.addEventListener('keydown', (e) => {
+ if (e.key === 'ArrowLeft') step(-1);
+ else if (e.key === 'ArrowRight') step(1);
+ else if (e.key === 'ArrowUp') { pitch = Math.max(-70, pitch - 5); aim(); }
+ else if (e.key === 'ArrowDown') { pitch = Math.min(-4, pitch + 5); aim(); }
+ else return;
+ e.preventDefault();
+});
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('pick').addEventListener('change', (e) => { curId = e.target.value; paint(); });
+window.addEventListener('resize', aim);
+
+/* ---------- auth ---------- */
+$('in').addEventListener('click', async () => {
+ $('err').textContent = '';
+ try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+ catch (err) { console.error(err); $('err').textContent = 'Sign-in failed.'; }
+});
+$('out').addEventListener('click', () => { signOut(auth).catch((err) => console.error('Sign-out failed:', err)); });
+
+/* ---------- live Firestore retrieval (unchanged) ---------- */
+onAuthStateChanged(auth, (u) => {
+ if (unsub) { unsub(); unsub = null; }
+ sessions = []; curId = null;
+ $('signin').hidden = !!u;
+ $('who').hidden = !u;
+ $('main').hidden = true;
+ $('msg').textContent = u ? 'Loading your sessions…' : '';
+ if (!u) return;
+ $('email').textContent = u.email || '';
+
+ const sessionsQuery = query(collection(db, 'users', u.uid, 'sessions'), orderBy('savedAt', 'desc'));
+ unsub = onSnapshot(sessionsQuery, (snap) => {
+  sessions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  if (!sessions.some((s) => s.id === curId)) curId = sessions[0]?.id ?? null;
+  $('msg').textContent = sessions.length ? '' : 'No sessions yet. Tap Σ SUM in FINTECH to send one.';
+  $('main').hidden = !sessions.length;
+  $('pick').innerHTML = sessions.map((s) => `<option value="${esc(s.id)}"${s.id === curId ? ' selected' : ''}>${esc(label(s))}</option>`).join('');
+  paint();
+ }, (err) => {
+  console.error('Firestore read error:', err);
+  $('main').hidden = true;
+  $('msg').textContent = "Couldn't load your sessions. Check your connection and sign in again.";
+ });
+});
+</script>
+</body>
+</html>
