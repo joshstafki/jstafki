@@ -4,7 +4,7 @@
 <head>
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self' 'sha256-tr4FZ4euJU7ccL2679A66JsjRGwqVnF42eCThEB4vYg=' 'sha256-dNIuFSy/bp2uC7lIqYOOWSVjYU20u1I6BlktZpwqpqw=' 'sha256-oYykZwlw+1jOoUdIjhRU77CsgbMLfBLpaybyUoUuJ4I=' 'sha256-/34KTq+Jpvn0CUv6a3Q7JPI2nbxVkJCvYrsKgJofeKg=' 'sha256-JZvBCvAhrZCl8Ks9sqU8WWXqFsnC316tLbU289Zk7+0=' 'sha256-2Eq7cKkke0G5AzXqrVeM5+t8OMbvAU1nwr/gUC67RSc=' 'sha256-YsKUG7jPyEvoqPmi+COvVQzxXOjlPWpArLZjYtNeEac=' https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://www.gstatic.com/firebasejs/12.15.0/ https://apis.google.com;
+               script-src 'self' 'sha256-tr4FZ4euJU7ccL2679A66JsjRGwqVnF42eCThEB4vYg=' 'sha256-dNIuFSy/bp2uC7lIqYOOWSVjYU20u1I6BlktZpwqpqw=' 'sha256-oYykZwlw+1jOoUdIjhRU77CsgbMLfBLpaybyUoUuJ4I=' 'sha256-/34KTq+Jpvn0CUv6a3Q7JPI2nbxVkJCvYrsKgJofeKg=' 'sha256-pOlFvUvrD36MhZhrNkTEv0PwzgIKnCkwBKfComlUv9w=' 'sha256-2Eq7cKkke0G5AzXqrVeM5+t8OMbvAU1nwr/gUC67RSc=' 'sha256-YsKUG7jPyEvoqPmi+COvVQzxXOjlPWpArLZjYtNeEac=' https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com;
                style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
                font-src 'self' data: https://fonts.gstatic.com;
                img-src 'self' https://www.jstafki.com;
@@ -1109,9 +1109,9 @@
 
     <!-- Application Logic -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-        import { getFirestore, collection, doc, addDoc, deleteDoc, setDoc, onSnapshot, getDocs, writeBatch, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getFirestore, collection, doc, addDoc, deleteDoc, setDoc, onSnapshot, getDocs, writeBatch, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
         /* --- 1. UTILITIES --- */
         const debounce = (func, delay) => {
