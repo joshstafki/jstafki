@@ -2,391 +2,3441 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-21RfUNwyJu/DDwmPBTIbXrarekZjlFYBiJCePebaAks=' https://www.gstatic.com/firebasejs/12.15.0/ https://apis.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com https://cloudflareinsights.com; frame-src 'self' https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Zn5HaX0pSA96OX+gsdulewqIbGQsqFJog2pnHGBc90U=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; frame-src 'self' https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070b16">
-<meta name="color-scheme" content="dark">
-<title>Σ AGG · Session Archive</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Σ AGG · Session Recall</title>
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'%3EΣ%3C/text%3E%3C/svg%3E">
+
 <style>
-:root{--bg:#070b16;--card:#0e1424;--line:rgba(255,255,255,.09);--txt:#e5e7eb;--mut:#94a3b8;--violet:#8b5cf6;--blue:#3b82f6;--teal:#2dd4bf;--red:#f87171}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 10% 0%,rgba(124,58,237,.22),transparent 60%),radial-gradient(80% 60% at 100% 100%,rgba(45,212,191,.12),transparent 60%),var(--bg)}
-.wrap{max-width:980px;margin:0 auto}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 10px}
-.mark{display:flex;align-items:baseline;gap:.18em;font-weight:800;font-size:1.9rem;letter-spacing:.04em;line-height:1;background:linear-gradient(90deg,#c4b5fd,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.who{display:flex;align-items:center;gap:10px;min-width:0;font-size:.8rem;color:var(--mut)}
-.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.link{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-weight:600;color:var(--txt);cursor:pointer}
-#signin{text-align:center;padding:16vh 0 0}
-#signin .mark{justify-content:center;font-size:4.5rem}
-#signin p{margin:14px auto 26px;max-width:300px;color:var(--mut)}
-.go{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#fff;color:#0b0f1a;font:inherit;font-weight:700;cursor:pointer}
-#err,#msg{margin-top:16px;text-align:center;color:var(--mut)}
-button:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+:root {
+  --ink:#0b0f1a;
+  --mut:#6b7280;
+  --line:#e5e7eb;
+  --blue:#3b82f6;
+  --violet:#8b5cf6;
+  --mint:#2dd4bf;
+  --orange:#fb923c;
+  --pink:#f472b6;
+}
 
-/* 3D archive */
-.stage{position:relative;height:400px;perspective:1100px;perspective-origin:50% 28%;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 80% at 50% 0%,rgba(59,130,246,.18),transparent 60%),#0a0f1e;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.stage.dragging{cursor:grabbing}
-.world{position:absolute;left:50%;top:72%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.stage.dragging .world{transition:none}
-.box{position:absolute;transform-style:preserve-3d;cursor:pointer}
-.f{position:absolute;left:0;top:0;background-color:var(--c);border:1px solid rgba(255,255,255,.16);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.sd{background-image:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.32))}
-.bk{background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5))}
-.tp{background-image:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.24))}
-.pos{--c:#0d9488}.neg{--c:#dc2626}.sel{--c:#7c3aed}
-.sel .f{border-color:rgba(255,255,255,.55);box-shadow:0 0 26px rgba(139,92,246,.75)}
-.wire{pointer-events:none}
-.wire .f{background:transparent;border:1px dashed rgba(94,234,212,.75);backface-visibility:visible;-webkit-backface-visibility:visible}
-.floor{position:absolute;transform:rotateX(90deg);pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%)}
-.tag{position:absolute;left:-60px;top:-9px;width:120px;text-align:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.65);white-space:nowrap;pointer-events:none}
-.tag.on{color:#fff}
-.hud{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);pointer-events:none}
-.nav{display:flex;align-items:center;gap:8px;margin-top:12px}
-.nav select{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);font:inherit}
-.nb{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);font:inherit;font-size:1.1rem;cursor:pointer}
-.nb:disabled{opacity:.35;cursor:default}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-/* record */
-.rhead{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.rhead h2{font-size:1.35rem;font-weight:800}
-.rhead p{color:var(--mut);font-size:.85rem;margin-top:4px}
-.lock{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(45,212,191,.4);border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:#5eead4;background:rgba(45,212,191,.08)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}.stage{height:340px}}
-.card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
-.grid2>.card,.cards>.card{min-width:0}
-.card h3{padding:12px 14px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.stage.sm{height:290px;border:0;border-radius:0;cursor:default;touch-action:auto}
-.stage.sm .world{top:80%;transition:none}
-.spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:spin 22s linear infinite}
-@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
-.leg{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;list-style:none;font-size:.82rem;color:rgba(255,255,255,.75);border-top:1px solid var(--line)}
-.leg i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.leg b{color:#fff}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
-.k{padding:14px;background:var(--card)}
-.k small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.k b{display:block;margin-top:4px;font-size:1.25rem;font-variant-numeric:tabular-nums}
-.k b.g{background:linear-gradient(90deg,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.k b.neg{color:var(--red)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
-@media (max-width:720px){.cards{grid-template-columns:1fr}}
-.scroll{overflow-x:auto}
-table{width:100%;min-width:280px;border-collapse:collapse}
-th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
-th{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-tbody tr:last-child td{border-bottom:0}
-tfoot td{background:rgba(255,255,255,.03);font-weight:700}
-.r{text-align:right;font-variant-numeric:tabular-nums}
-.mut{color:var(--mut)}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:700}
-.ok{background:rgba(16,185,129,.18);color:#34d399}
-.no{background:rgba(239,68,68,.18);color:#f87171}
-.bar{height:10px;margin:0 14px 14px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
-.fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--teal))}
-.rl{display:flex;justify-content:space-between;gap:12px;padding:12px 14px 8px;font-size:.9rem}
-pre{padding:14px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.9rem}
-.full{grid-column:1/-1}
-@media (prefers-reduced-motion:reduce){.world{transition:none}.spin{animation:none;transform:rotateX(-20deg) rotateY(-35deg)}}
+body {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:#fff;
+  color:var(--ink);
+  padding:env(safe-area-inset-top) 16px calc(48px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width:720px;
+  margin:0 auto;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:16px 0 6px;
+}
+
+.mark {
+  display:flex;
+  align-items:baseline;
+  gap:.18em;
+  font-weight:800;
+  font-size:2rem;
+  letter-spacing:.04em;
+  line-height:1;
+}
+
+.who {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  font-size:.8rem;
+  color:var(--mut);
+}
+
+.who span {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.link {
+  min-height:44px;
+  padding:0 6px;
+  border:0;
+  background:none;
+  font:inherit;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+#signin {
+  text-align:center;
+  padding:18vh 0 0;
+}
+
+#signin .mark {
+  justify-content:center;
+  font-size:4.5rem;
+}
+
+#signin p {
+  margin:14px auto 26px;
+  max-width:300px;
+  color:var(--mut);
+}
+
+.go {
+  min-height:48px;
+  padding:0 24px;
+  border:0;
+  border-radius:12px;
+  background:var(--ink);
+  color:#fff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#err,#msg {
+  margin-top:16px;
+  text-align:center;
+  color:var(--mut);
+}
+
+.pick {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:6px;
+}
+
+.pick label {
+  font-size:1.6rem;
+  font-weight:800;
+  line-height:1;
+}
+
+.pick select {
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+}
+
+.tabs {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin-top:10px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+
+.tabs button {
+  min-height:48px;
+  border:0;
+  border-bottom:3px solid transparent;
+  background:none;
+  font:inherit;
+  font-weight:700;
+  color:var(--mut);
+  cursor:pointer;
+}
+
+.tabs button[aria-selected=true] {
+  color:var(--ink);
+  border-bottom-color:var(--ink);
+}
+
+.card {
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.card h3 {
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  background:#f9fafb;
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  font-size:.92rem;
+}
+
+.row:last-child {
+  border-bottom:0;
+}
+
+.neg {
+  color:#dc2626;
+}
+
+.scroll {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  min-width:300px;
+  border-collapse:collapse;
+}
+
+th,td {
+  padding:10px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  font-size:.92rem;
+}
+
+th {
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+
+tbody tr:last-child td {
+  border-bottom:0;
+}
+
+tfoot td {
+  background:#f9fafb;
+  font-weight:700;
+}
+
+tfoot tr:last-child td {
+  border-bottom:0;
+}
+
+.r {
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.mut {
+  color:var(--mut);
+}
+
+.badge {
+  display:inline-block;
+  padding:2px 9px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:700;
+}
+
+.ok {
+  background:#d1fae5;
+  color:#065f46;
+}
+
+.no {
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+pre {
+  padding:14px;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font:inherit;
+  font-size:.92rem;
+}
+
+.dk {
+  margin-top:14px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  color:#fff;
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(59,130,246,.24),transparent 55%),
+    radial-gradient(100% 80% at 100% 100%,rgba(45,212,191,.16),transparent 55%),
+    #0b1020;
+  box-shadow:0 12px 40px -14px rgba(59,130,246,.6);
+}
+
+.dk h3 {
+  margin-bottom:14px;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+}
+
+.ring {
+  display:block;
+  width:min(270px,72vw);
+  margin:0 auto;
+  overflow:visible;
+}
+
+#arc {
+  transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.cap {
+  margin-top:12px;
+  text-align:center;
+  font-size:.88rem;
+  color:rgba(255,255,255,.7);
+}
+
+.kpis {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.k small {
+  display:block;
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+
+.k b {
+  display:block;
+  margin-top:4px;
+  font-size:1.6rem;
+  background:linear-gradient(90deg,#93c5fd,#5eead4);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 8px rgba(94,234,212,.4));
+}
+
+.stack {
+  display:flex;
+  gap:3px;
+  height:22px;
+}
+
+.seg {
+  display:block;
+  width:0;
+  min-width:0;
+  border-radius:11px;
+  background-color:var(--c);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));
+  box-shadow:0 0 14px var(--c);
+  transition:width 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.leg {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin-top:14px;
+  list-style:none;
+  font-size:.82rem;
+  color:rgba(255,255,255,.75);
+}
+
+.leg i {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--c);
+  box-shadow:0 0 8px var(--c);
+}
+
+.leg b {
+  color:#fff;
+}
+
+.rw+.rw {
+  margin-top:14px;
+}
+
+.rl {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:6px;
+  font-size:.88rem;
+}
+
+.rl span {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.bar {
+  height:10px;
+  border-radius:5px;
+  background:rgba(255,255,255,.08);
+}
+
+.fill {
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--mint));
+  box-shadow:0 0 12px rgba(45,212,191,.6);
+  transition:width 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.area {
+  display:block;
+  width:100%;
+  overflow:visible;
+}
+
+.axis {
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  font-size:.75rem;
+  color:rgba(255,255,255,.6);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #arc,.seg,.fill {
+    transition:none;
+  }
+}
+
+/* =====================================================================
+   Σ AGGREGATE — cross-session layer
+   Editorial rules: ink on white, hairlines, one accent (#dc2626, the
+   file's existing negative red), tabular figures, no shadows or gradients.
+   ===================================================================== */
+.views {
+  display:flex;
+  margin-top:10px;
+  border-bottom:1px solid var(--line);
+}
+.views button {
+  min-height:44px;
+  margin-right:22px;
+  padding:0;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:none;
+  font:inherit;
+  font-weight:600;
+  color:var(--mut);
+  cursor:pointer;
+}
+.views button[aria-selected=true] {
+  color:var(--ink);
+  border-bottom-color:var(--ink);
+}
+.rangebar {
+  position:sticky;
+  top:0;
+  z-index:6;
+  padding:10px 0 9px;
+  background:#fff;
+  border-bottom:1px solid var(--ink);
+}
+.segs {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border:1px solid var(--ink);
+}
+.segs button {
+  min-height:44px;
+  padding:0 4px;
+  border:0;
+  border-left:1px solid var(--ink);
+  background:#fff;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+}
+.segs button:first-child {
+  border-left:0;
+}
+.segs button[aria-pressed=true] {
+  background:var(--ink);
+  color:#fff;
+}
+.custom {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:8px;
+}
+.custom label {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:4px;
+  min-width:130px;
+}
+.custom input,
+.tools input,
+.tools select {
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:.9rem;
+}
+.rline {
+  margin-top:8px;
+  font-size:.8rem;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.rerr {
+  margin-top:6px;
+  font-size:.8rem;
+  color:#dc2626;
+}
+.sc {
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.hero {
+  padding:24px 0 18px;
+  border-bottom:1px solid var(--line);
+}
+.hero .v {
+  margin-top:10px;
+  font-size:clamp(2.6rem,12vw,4.2rem);
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.hero .b {
+  margin-top:10px;
+  font-size:.8rem;
+  color:var(--mut);
+}
+.hero .b strong {
+  color:var(--ink);
+}
+.cells {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:20px;
+}
+@media (min-width:600px) {
+  .cells {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+.cell {
+  min-width:0;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.cell .v {
+  margin:7px 0 5px;
+  font-size:1.3rem;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.cell .b {
+  font-size:.72rem;
+  line-height:1.35;
+  color:var(--mut);
+}
+.acc {
+  color:#dc2626;
+}
+.warn {
+  margin-top:14px;
+  padding-top:8px;
+  border-top:1px solid #dc2626;
+  font-size:.8rem;
+  line-height:1.45;
+}
+.warn li {
+  margin-left:16px;
+}
+.fig {
+  margin-top:36px;
+  padding-top:12px;
+  border-top:1px solid var(--ink);
+}
+.fig h3 {
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.fig .basis {
+  margin-top:3px;
+  font-size:.76rem;
+  line-height:1.4;
+  color:var(--mut);
+}
+.fig .note {
+  margin-top:6px;
+  font-size:.8rem;
+  font-variant-numeric:tabular-nums;
+}
+.key {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 16px;
+  margin-top:8px;
+  font-size:.75rem;
+  color:var(--mut);
+}
+.key i {
+  display:inline-block;
+  width:10px;
+  height:10px;
+  margin-right:6px;
+  vertical-align:-1px;
+}
+.tgl {
+  display:flex;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.tgl + .tgl {
+  margin-top:6px;
+}
+.tgl button {
+  min-height:44px;
+  margin:0 -1px 0 0;
+  padding:0 12px;
+  border:1px solid var(--line);
+  background:#fff;
+  font:inherit;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--mut);
+  cursor:pointer;
+}
+.tgl button[aria-pressed=true] {
+  position:relative;
+  border-color:var(--ink);
+  color:var(--ink);
+  box-shadow:inset 0 -2px 0 var(--ink);
+}
+.plot {
+  position:relative;
+  height:280px;
+  margin-top:12px;
+}
+.plot.tall {
+  height:340px;
+}
+.plot svg text {
+  font-variant-numeric:tabular-nums;
+}
+.plot canvas {
+  display:block;
+  width:100%;
+  height:100%;
+}
+.plot canvas.rot {
+  cursor:grab;
+  touch-action:pan-y;
+}
+.plot canvas:focus-visible {
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+.tip {
+  position:absolute;
+  z-index:2;
+  padding:5px 8px;
+  border:1px solid var(--ink);
+  background:#fff;
+  font-size:.78rem;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.empty {
+  margin-top:12px;
+  padding:30px 8px;
+  border-top:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);
+  text-align:center;
+  font-size:.86rem;
+  color:var(--mut);
+}
+.empty strong {
+  display:block;
+  margin-bottom:4px;
+  color:var(--ink);
+}
+details.tbl {
+  margin-top:6px;
+}
+details.tbl summary {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mut);
+  cursor:pointer;
+}
+details.tbl td,
+details.tbl th {
+  padding:7px 10px 7px 0;
+  font-size:.82rem;
+  font-variant-numeric:tabular-nums;
+}
+.trio {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:20px;
+  margin-top:10px;
+}
+@media (max-width:520px) {
+  .trio {
+    grid-template-columns:1fr;
+  }
+}
+.trio button {
+  min-width:0;
+  min-height:44px;
+  padding:12px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:none;
+  font:inherit;
+  text-align:left;
+  color:var(--ink);
+  cursor:pointer;
+}
+.trio .v {
+  display:block;
+  margin:6px 0 4px;
+  font-size:1.3rem;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.trio .d {
+  display:block;
+  font-size:.75rem;
+  color:var(--mut);
+}
+.trio .o {
+  display:block;
+  margin-top:6px;
+  font-size:.75rem;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.tools {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  margin-top:14px;
+}
+.exports {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+.btn {
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid var(--ink);
+  background:#fff;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+}
+.scount {
+  margin-top:12px;
+  font-size:.76rem;
+  font-variant-numeric:tabular-nums;
+  color:var(--mut);
+}
+.slist {
+  max-height:430px;
+  margin-top:6px;
+  overflow-y:auto;
+  list-style:none;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.slist li {
+  display:flex;
+  align-items:stretch;
+  border-bottom:1px solid var(--line);
+}
+.slist li:last-child {
+  border-bottom:0;
+}
+.sopen {
+  display:grid;
+  flex:1;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:2px 12px;
+  min-width:0;
+  min-height:54px;
+  padding:8px 0;
+  border:0;
+  background:none;
+  font:inherit;
+  text-align:left;
+  color:var(--ink);
+  cursor:pointer;
+}
+.sopen[aria-current=true] .sl-d {
+  font-weight:700;
+}
+.sopen[aria-current=true] .sl-d::before {
+  content:'Σ ';
+}
+.sl-n {
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+}
+.sl-m {
+  grid-column:1/-1;
+  font-size:.74rem;
+  color:var(--mut);
+}
+.sdel {
+  min-width:72px;
+  min-height:44px;
+  border:0;
+  background:none;
+  font:inherit;
+  font-size:.78rem;
+  color:var(--mut);
+  cursor:pointer;
+}
+.sdel:hover {
+  color:#dc2626;
+}
+.snote {
+  min-height:1.2em;
+  margin-top:8px;
+  font-size:.8rem;
+  color:var(--mut);
+}
+.views button:focus-visible,
+.segs button:focus-visible,
+.tgl button:focus-visible,
+.trio button:focus-visible,
+.btn:focus-visible,
+.sopen:focus-visible,
+.sdel:focus-visible,
+details.tbl summary:focus-visible {
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+.reveal {
+  animation:aggIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes aggIn {
+  from {
+    opacity:0;
+    transform:translateY(4px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reveal {
+    animation:none;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3b82f6"/>
+    <stop offset=".55" stop-color="#8b5cf6"/>
+    <stop offset="1" stop-color="#2dd4bf"/>
+  </linearGradient>
+
+  <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+  </linearGradient>
+
+  <filter id="gl" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge>
+      <feMergeNode in="b"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+</svg>
+
 <div class="wrap">
+
 <header class="top">
- <div class="mark" aria-label="Sigma AGG"><span>Σ</span><span>AGG</span></div>
- <div class="who" id="who" hidden><span id="email"></span><button type="button" class="link" id="out">Sign out</button></div>
+  <div class="mark" aria-label="Sigma AGG">
+    <span>Σ</span><span>AGG</span>
+  </div>
+
+  <div class="who" id="who" hidden>
+    <span id="email"></span>
+    <button type="button" class="link" id="out">Sign out</button>
+  </div>
 </header>
 
 <section id="signin" hidden>
- <div class="mark" aria-hidden="true"><span>Σ</span><span>AGG</span></div>
- <p>Sign in with the Google account you use for FINTECH.</p>
- <button type="button" class="go" id="in">Sign in with Google</button>
- <div id="err" role="alert"></div>
+  <div class="mark" aria-hidden="true">
+    <span>Σ</span><span>AGG</span>
+  </div>
+
+  <p>Sign in with the Google account you use for FINTECH.</p>
+
+  <button type="button" class="go" id="in">
+    Sign in with Google
+  </button>
+
+  <div id="err" role="alert"></div>
 </section>
 
 <div id="msg" role="status"></div>
 
 <main id="main" hidden>
- <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="3D session archive" aria-label="Session archive. Left and right arrows change session; up and down tilt the view; drag to orbit.">
-  <div class="hud" aria-hidden="true"><span>Archive · height = spent · depth = days</span><span id="count"></span></div>
-  <div class="world" id="world"></div>
- </div>
- <div class="nav">
-  <button type="button" class="nb" id="prev" aria-label="Older session">‹</button>
-  <label for="pick" class="sr">Session</label>
-  <select id="pick"></select>
-  <button type="button" class="nb" id="next" aria-label="Newer session">›</button>
- </div>
- <div id="rec" aria-live="polite"></div>
+  <div class="views" role="tablist" aria-label="Aggregate views">
+    <button type="button" role="tab" id="v-agg-t" aria-selected="true" aria-controls="v-agg">Σ Aggregate</button>
+    <button type="button" role="tab" id="v-ses-t" aria-selected="false" aria-controls="v-ses" tabindex="-1">Sessions</button>
+  </div>
+  <section id="v-agg" role="tabpanel" aria-labelledby="v-agg-t"></section>
+  <section id="v-ses" role="tabpanel" aria-labelledby="v-ses-t" hidden>
+  <div id="ses-tools"></div>
+
+  <div class="pick">
+    <label for="pick">
+      <span aria-hidden="true">Σ</span>
+      <span class="sr">Session</span>
+    </label>
+    <select id="pick"></select>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Session views">
+    <button
+      type="button"
+      role="tab"
+      id="t-data"
+      aria-selected="true"
+      aria-controls="p-data">
+      Session Data
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      id="t-ana"
+      aria-selected="false"
+      aria-controls="p-ana"
+      tabindex="-1">
+      Analysis
+    </button>
+  </div>
+
+  <section id="p-data" role="tabpanel" aria-labelledby="t-data"></section>
+  <section id="p-ana" role="tabpanel" aria-labelledby="t-ana" hidden></section>
+
+  </section>
 </main>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+/* ---------- Firebase imports ---------- */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+  doc,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
+/* ---------- Firebase configuration ---------- */
 
 const app = initializeApp({
- apiKey: "AIzaSyCy-TtJUv-lqhNd_aiadEoiLSveYSTatVA",
- authDomain: "fintech-dashboard-ff65f.firebaseapp.com",
- projectId: "fintech-dashboard-ff65f",
- storageBucket: "fintech-dashboard-ff65f.firebasestorage.app",
- messagingSenderId: "447875559759",
- appId: "1:447875559759:web:93cd3a61024ed62336953a"
+  apiKey: "AIzaSyCy-TtJUv-lqhNd_aiadEoiLSveYSTatVA",
+  authDomain: "fintech-dashboard-ff65f.firebaseapp.com",
+  projectId: "fintech-dashboard-ff65f",
+  storageBucket: "fintech-dashboard-ff65f.firebasestorage.app",
+  messagingSenderId: "447875559759",
+  appId: "1:447875559759:web:93cd3a61024ed62336953a"
 });
+
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-/* ---------- helpers ---------- */
+
+/* ---------- Helpers ---------- */
+
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+
 const n = (v) => Number.isFinite(+v) ? +v : 0;
-const money = (v) => (n(v) < 0 ? '-' : '') + '$' + Math.abs(n(v)).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const fmt = (d, o = {month:'short', day:'numeric', year:'numeric'}) => d.toLocaleDateString('en-US', o);
-const toDate = (s) => new Date(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
-const day = (s) => DAY.test(s) ? fmt(toDate(s)) : '—';
-const short = (s) => DAY.test(s) ? fmt(toDate(s), {month:'short', day:'numeric'}) : '—';
-const list = (a) => Array.isArray(a) ? a : [];
-const sum = (a, f = (x) => x) => a.reduce((t, x) => t + n(f(x)), 0);
-const ST = (s) => String(s || '').toUpperCase();
-const badge = (s) => s ? `<span class="badge ${ST(s) === 'PAID' ? 'ok' : 'no'}">${esc(s)}</span>` : '';
-const saved = (s) => s.savedAt?.toDate ? fmt(s.savedAt.toDate()) : '—';
-const label = (s) => DAY.test(s.session?.start) && DAY.test(s.session?.end) ? `${day(s.session.start)} – ${day(s.session.end)}` : `Undated · saved ${saved(s)}`;
-const spentOf = (s) => { const T = s.totals || {}; return n(T.totalExpenses) + n(T.estGas) + n(T.estGroceries); };
 
-/* ---------- 3D primitives (CSS 3D, no libraries) ---------- */
-const faces = (w, h, d) =>
- `<i class="f fr" style="width:${w}px;height:${h}px;transform:translateZ(${d/2}px)"></i>` +
- `<i class="f bk" style="width:${w}px;height:${h}px;transform:rotateY(180deg) translateZ(${d/2}px)"></i>` +
- `<i class="f sd" style="width:${d}px;height:${h}px;left:${(w-d)/2}px;transform:rotateY(90deg) translateZ(${w/2}px)"></i>` +
- `<i class="f sd" style="width:${d}px;height:${h}px;left:${(w-d)/2}px;transform:rotateY(-90deg) translateZ(${w/2}px)"></i>` +
- `<i class="f tp" style="width:${w}px;height:${d}px;top:${(h-d)/2}px;transform:rotateX(90deg) translateZ(${h/2}px)"></i>`;
-
-const box = (w, h, d, x, y, cls, attr = '', c = '') =>
- `<div class="box ${cls}" ${attr} style="width:${w}px;height:${h}px;left:${-w/2}px;top:${-h-y}px;transform:translate3d(${x}px,0,0);${c ? `--c:${c}` : ''}">${faces(w, h, d)}</div>`;
-
-/* ---------- state ---------- */
-let sessions = [];          // newest first (savedAt desc)
-let curId = null;
-let unsub = null;
-let yaw = -32, pitch = -22;
-let drag = null;
-let L = [];
-const GAP = 120, W = 64, MAXH = 200;
-const cur = () => sessions.find((s) => s.id === curId) || null;
-const chron = () => [...sessions].reverse();
-
-/* ---------- archive scene ---------- */
-function renderScene() {
- const c = chron();
- const maxV = Math.max(1, ...c.map((s) => Math.max(spentOf(s), n(s.totals?.spendableIncome))));
- L = c.map((s, i) => {
-  const T = s.totals || {};
-  const days = n(s.session?.days);
-  return {
-   s, x: i * GAP,
-   h: Math.max(6, spentOf(s) / maxV * MAXH),
-   hi: n(T.spendableIncome) / maxV * MAXH,
-   d: Math.min(150, Math.max(28, (days || 7) * 5)),
-   neg: n(T.trueNetRevenue) < 0
-  };
- });
- const span = Math.max(0, (L.length - 1) * GAP);
- const fw = span + 1400;
- let h = `<div class="floor" style="width:${fw}px;height:900px;left:${span/2 - fw/2}px;top:-450px"></div>`;
- L.forEach((o) => {
-  const sel = o.s.id === curId;
-  h += box(W, o.h, o.d, o.x, 0, (o.neg ? 'neg' : 'pos') + (sel ? ' sel' : ''), `data-id="${esc(o.s.id)}"`);
-  if (sel && o.hi > 0) h += box(W + 12, o.hi, o.d + 12, o.x, 0, 'wire');
-  h += `<div class="tag${sel ? ' on' : ''}" style="transform:translate3d(${o.x}px,0,${o.d/2 + 18}px) rotateX(90deg)">${esc(short(o.s.session?.start))}</div>`;
- });
- $('world').innerHTML = h;
- $('count').textContent = `${L.length} ${L.length === 1 ? 'record' : 'records'}`;
- aim();
-}
-
-function aim() {
- const o = L.find((o) => o.s.id === curId);
- const sc = Math.min(1, ($('stage').clientWidth || 640) / 640);
- $('world').style.transform = `scale3d(${sc},${sc},${sc}) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(${-(o ? o.x : 0)}px,0,0)`;
-}
-
-/* ---------- selected record ---------- */
-const tbl = (title, head, body, foot = '', cls = '') => `
-<div class="card ${cls}"><h3>${title}</h3><div class="scroll"><table>
-<thead><tr>${head.map((h, i) => `<th${i && head[i] === 'Amount' || h === 'Deducted' ? ' class="r"' : ''}>${h}</th>`).join('')}</tr></thead>
-<tbody>${body || `<tr><td class="mut" colspan="${head.length}">None</td></tr>`}</tbody>${foot}</table></div></div>`;
-
-const expTbl = (title, rows) => {
- rows = list(rows);
- return tbl(title, ['Date', 'Name', 'Amount', 'Status'],
-  rows.map((r) => `<tr><td>${day(r.date)}</td><td>${esc(r.name)}</td><td class="r">${money(r.amount)}</td><td>${badge(r.status)}</td></tr>`).join(''),
-  `<tfoot><tr><td colspan="2">Σ Total</td><td class="r">${money(sum(rows, (r) => r.amount))}</td><td></td></tr></tfoot>`);
+const money = (v) => {
+  const c = Math.round(n(v) * 100) / 100;
+  return (c < 0 ? '-' : '') +
+    '$' +
+    Math.abs(c).toLocaleString('en-US', {
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
 };
 
-const recTbl = (title, rows, r = {}) => tbl(title, ['Name', 'Deducted'],
- list(rows).map((x) => `<tr><td>${esc(x.name)}</td><td class="r">${n(x.amount) < 0 ? '+' + money(-n(x.amount)) : '-' + money(x.amount)}</td></tr>`).join(''),
- `<tfoot><tr><td>Starting balance</td><td class="r">${money(r.startingBalance)}</td></tr>
- <tr><td>Ending balance <span class="badge ${r.reconciled ? 'ok' : 'no'}">${r.reconciled ? 'RECONCILED' : 'NOT RECONCILED'}</span></td><td class="r">${money(r.endingBalance)}</td></tr></tfoot>`);
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-function renderRecord(s) {
- const T = s.totals || {}, E = s.entries || {}, R = s.reconciliation || {}, G = s.goal || {}, se = s.session || {};
- const income = n(T.spendableIncome), net = n(T.trueNetRevenue), spent = spentOf(s);
- const exps = [...list(E.outOfPocket), ...list(E.bankInitiated)];
- const paid = sum(exps.filter((e) => ST(e.status) === 'PAID'), (e) => e.amount);
- const owed = sum(exps.filter((e) => ST(e.status) !== 'PAID'), (e) => e.amount);
- const rc = [R.bank, R.grocery].filter((r) => r && r.reconciled).length;
+const fmt = (d) =>
+  d.toLocaleDateString('en-US', {
+    month:'short',
+    day:'numeric',
+    year:'numeric'
+  });
 
- /* strata: the session split into stacked layers */
- const parts = [
-  ['Out of pocket', n(T.outOfPocket), '#3b82f6'],
-  ['Bank initiated', n(T.bankInitiated), '#8b5cf6'],
-  ['Gas', n(T.estGas), '#fb923c'],
-  ['Groceries', n(T.estGroceries), '#f472b6'],
-  ['Remaining', Math.max(0, income - spent), '#2dd4bf']
- ].filter((p) => p[1] > 0);
- const scale = 190 / Math.max(1, income, spent);
- let y = 0, layers = '';
- parts.forEach((p) => { const h = Math.max(3, p[1] * scale); layers += box(110, h, 110, 0, y, '', '', p[2]); y += h + 6; });
- const strata = parts.length
-  ? `<div class="stage sm" aria-hidden="true"><div class="world"><div class="spin">${layers}</div></div></div>
-     <ul class="leg">${parts.map((p) => `<li><i style="--c:${p[2]}"></i>${p[0]} <b>${money(p[1])}</b></li>`).join('')}</ul>`
-  : '<p class="mut" style="padding:14px">Nothing to chart.</p>';
+const day = (s) =>
+  DAY.test(s)
+    ? fmt(new Date(
+        +s.slice(0,4),
+        +s.slice(5,7)-1,
+        +s.slice(8,10)
+      ))
+    : '—';
 
- const k = (l, v, c = 'g') => `<div class="k"><small>${l}</small><b class="${c}">${esc(v)}</b></div>`;
+const list = (a) => Array.isArray(a) ? a : [];
 
- const fills = list(E.fillUps);
- const pct = n(G.target) > 0 ? Math.min(n(G.current) / n(G.target), 1) * 100 : 0;
+const sum = (a, f = (x) => x) =>
+  a.reduce((t,x) => t + n(f(x)), 0);
 
- $('rec').innerHTML = `
- <div class="rhead">
-  <div><h2>${esc(label(s))}</h2><p>${n(se.days) ? n(se.days) + (n(se.days) === 1 ? ' day' : ' days') + ' · ' : ''}Last saved ${saved(s)} · re-sending these dates in FINTECH replaces this record</p></div>
-  <span class="lock">🔒 DELETION-LOCKED</span>
- </div>
+const badge = (s) =>
+  s
+    ? `<span class="badge ${s === 'PAID' ? 'ok' : 'no'}">${esc(s)}</span>`
+    : '';
 
- <div class="grid2">
-  <div class="card"><h3>Σ Strata</h3>${strata}</div>
-  <div class="card"><h3>Σ Position</h3><div class="kpis">
-   ${k('Spendable income', money(income))}
-   ${k('True net revenue', money(net), net < 0 ? 'neg' : 'g')}
-   ${k('Actual revenue', money(T.actualRevenue), n(T.actualRevenue) < 0 ? 'neg' : 'g')}
-   ${k('Spent of income', income > 0 ? Math.round(spent / income * 100) + '%' : '—')}
-   ${k('Burn / day', T.burnPerDay == null ? '—' : money(T.burnPerDay))}
-   ${k('Transactions', exps.length)}
-   ${k('Paid', money(paid))}
-   ${k('Still owed', money(owed), owed > 0 ? 'neg' : 'g')}
-   ${k('Reconciled', rc + '/2', rc < 2 ? 'neg' : 'g')}
-   ${k('Est. gas + groceries', money(n(T.estGas) + n(T.estGroceries)))}
-  </div></div>
- </div>
+const saved = (s) =>
+  s.savedAt?.toDate
+    ? fmt(s.savedAt.toDate())
+    : '—';
 
- <div class="cards">
-  ${expTbl('Out of Pocket Expenses', E.outOfPocket)}
-  ${expTbl('Bank Initiated Expenses', E.bankInitiated)}
-  ${recTbl('Bank Reconciliation', E.bankReconciliation, R.bank)}
-  ${recTbl('Grocery Budget', E.groceryBudget, R.grocery)}
-  ${tbl('Fill Ups', ['Date', 'Name', 'Status'], fills.map((r) => `<tr><td>${day(r.date)}</td><td>${esc(r.name)}</td><td>${badge(r.status)}</td></tr>`).join(''))}
-  ${s.split ? `<div class="card"><h3>Safe to Spend Split (50/30/20)</h3><div class="kpis">${k('Savings', money(s.split.savings))}${k('Fun', money(s.split.fun))}${k('Invest', money(s.split.invest))}${k('Schema', s.schema || '—', '')}</div></div>` : ''}
-  ${n(G.target) > 0 || G.name ? `<div class="card"><h3>Σ ${esc(G.name || 'Goal')}</h3><div class="rl"><span>${money(G.current)}</span><b>of ${money(G.target)}</b></div><div class="bar"><i class="fill" style="width:${pct}%"></i></div></div>` : ''}
-  ${s.scratchpad ? `<div class="card full"><h3>Pending / Uncleared Scratchpad</h3><pre>${esc(s.scratchpad)}</pre></div>` : ''}
- </div>`;
+const label = (s) =>
+  DAY.test(s.session?.start) && DAY.test(s.session?.end)
+    ? `${day(s.session.start)} – ${day(s.session.end)}`
+    : `Undated · saved ${saved(s)}`;
+
+
+/* ---------- Table helper ---------- */
+
+const tbl = (title, head, body, foot) => `
+<div class="card">
+  <h3>${title}</h3>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>
+      </thead>
+
+      <tbody>
+        ${body || `<tr><td class="mut" colspan="${head.length}">None</td></tr>`}
+      </tbody>
+
+      ${foot || ''}
+    </table>
+  </div>
+</div>`;
+
+
+/* ---------- Session Data tab ---------- */
+
+function renderData(s) {
+
+  const T = s.totals || {};
+  const E = s.entries || {};
+  const R = s.reconciliation || {};
+  const G = s.goal || {};
+  const se = s.session || {};
+
+  const row = (k,v,neg) => `
+    <div class="row">
+      <span>${k}</span>
+      <b${neg && n(v) < 0 ? ' class="neg"' : ''}>${v}</b>
+    </div>`;
+
+  const exp = (title, rows) => {
+
+    rows = list(rows);
+
+    return tbl(
+      title,
+      ['Date','Name','Amount','Status'],
+
+      rows.map((r) => `
+        <tr>
+          <td>${day(r.date)}</td>
+          <td>${esc(r.name)}</td>
+          <td class="r">${money(r.amount)}</td>
+          <td>${badge(r.status)}</td>
+        </tr>
+      `).join(''),
+
+      `<tfoot>
+        <tr>
+          <td colspan="2">Σ Total</td>
+          <td class="r">${money(sum(rows,(r) => r.amount))}</td>
+          <td></td>
+        </tr>
+      </tfoot>`
+    );
+  };
+
+  const rec = (title, rows, r = {}) =>
+    tbl(
+      title,
+      ['Name','Deducted'],
+
+      list(rows).map((x) => `
+        <tr>
+          <td>${esc(x.name)}</td>
+          <td class="r">-${money(Math.abs(n(x.amount)))}</td>
+        </tr>
+      `).join(''),
+
+      `<tfoot>
+        <tr>
+          <td>Starting balance</td>
+          <td class="r">${money(r.startingBalance)}</td>
+        </tr>
+
+        <tr>
+          <td>
+            Ending balance
+            <span class="badge ${r.reconciled ? 'ok' : 'no'}">
+              ${r.reconciled ? 'RECONCILED' : 'NOT RECONCILED'}
+            </span>
+          </td>
+          <td class="r">${money(r.endingBalance)}</td>
+        </tr>
+      </tfoot>`
+    );
+
+  const fills = list(E.fillUps);
+
+  return `
+
+    <div class="card">
+      <h3>Σ Session</h3>
+      ${row('Dates',esc(label(s)))}
+      ${row('Length',n(se.days) ? n(se.days) + (n(se.days) === 1 ? ' day' : ' days') : '—')}
+      ${row('Saved',saved(s))}
+    </div>
+
+    <div class="card">
+      <h3>Summary</h3>
+      ${row('Total Spendable Income',money(T.spendableIncome))}
+      ${row('Out of Pocket',money(T.outOfPocket))}
+      ${row('Bank Initiated',money(T.bankInitiated))}
+      ${row('Est. Gas',money(T.estGas))}
+      ${row('Est. Groceries',money(T.estGroceries))}
+      ${row('Actual Total Revenue',money(T.actualRevenue),1)}
+      ${row('True Net Revenue',money(T.trueNetRevenue),1)}
+      ${row('Burn per Day',T.burnPerDay == null ? '—' : money(T.burnPerDay))}
+    </div>
+
+    ${exp('Out of Pocket Expenses',E.outOfPocket)}
+
+    ${exp('Bank Initiated Expenses',E.bankInitiated)}
+
+    ${tbl(
+      'Fill Ups',
+      ['Date','Name','Status'],
+      fills.map((r) => `
+        <tr>
+          <td>${day(r.date)}</td>
+          <td>${esc(r.name)}</td>
+          <td>${badge(r.status)}</td>
+        </tr>
+      `).join('')
+    )}
+
+    ${rec('Bank Reconciliation',E.bankReconciliation,R.bank)}
+
+    ${rec('Grocery Budget',E.groceryBudget,R.grocery)}
+
+    ${
+      n(G.target) > 0 || G.name
+        ? `
+          <div class="card">
+            <h3>Σ ${esc(G.name || 'Goal')}</h3>
+            ${row('Progress',`${money(G.current)} of ${money(G.target)}`)}
+          </div>
+        `
+        : ''
+    }
+
+    ${
+      s.scratchpad
+        ? `
+          <div class="card">
+            <h3>Pending / Uncleared Scratchpad</h3>
+            <pre>${esc(s.scratchpad)}</pre>
+          </div>
+        `
+        : ''
+    }
+
+  `;
 }
+
+
+/* ---------- Analysis helpers ---------- */
+
+const stack = (parts, denom) => {
+
+  parts = parts.filter((p) => p[1] > 0);
+
+  if (!parts.length) {
+    return '<p class="cap">Nothing to chart.</p>';
+  }
+
+  return `
+    <div class="stack">
+      ${parts.map((p) => `
+        <i
+          class="seg"
+          style="--c:${p[2]}"
+          data-w="${(p[1] / (denom || 1) * 100).toFixed(2)}%">
+        </i>
+      `).join('')}
+    </div>
+
+    <ul class="leg">
+      ${parts.map((p) => `
+        <li>
+          <i style="--c:${p[2]}"></i>
+          ${p[0]} <b>${money(p[1])}</b>
+        </li>
+      `).join('')}
+    </ul>
+  `;
+};
+
+
+/* ---------- Analysis tab ---------- */
+
+function renderAna(s) {
+
+  const T = s.totals || {};
+  const E = s.entries || {};
+  const G = s.goal || {};
+  const R = s.reconciliation || {};
+  const se = s.session || {};
+
+  const exps = [
+    ...list(E.outOfPocket),
+    ...list(E.bankInitiated)
+  ];
+
+  const income = n(T.spendableIncome);
+  const net = n(T.trueNetRevenue);
+
+  const spent =
+    n(T.totalExpenses) +
+    n(T.estGas) +
+    n(T.estGroceries);
+
+  const C = 2 * Math.PI * 78;
+  const share = income > 0 ? spent / income : 0;
+
+
+  /* Net position */
+
+  const hero = `
+    <div class="dk">
+      <h3>Σ Net position</h3>
+
+      <svg
+        class="ring"
+        viewBox="0 0 200 200"
+        role="img"
+        aria-label="True net revenue ${money(net)}; spent ${Math.round(share * 100)} percent of income">
+
+        <circle
+          cx="100"
+          cy="100"
+          r="78"
+          fill="none"
+          stroke="rgba(255,255,255,.08)"
+          stroke-width="16"/>
+
+        <circle
+          id="arc"
+          cx="100"
+          cy="100"
+          r="78"
+          fill="none"
+          stroke="url(#gr)"
+          stroke-width="16"
+          stroke-linecap="round"
+          stroke-dasharray="${C}"
+          stroke-dashoffset="${C}"
+          data-to="${C * (1 - Math.min(share,1))}"
+          transform="rotate(-90 100 100)"
+          filter="url(#gl)"/>
+
+        <text
+          x="100"
+          y="86"
+          text-anchor="middle"
+          font-size="34"
+          fill="#fff"
+          opacity=".9">Σ</text>
+
+        <text
+          x="100"
+          y="118"
+          text-anchor="middle"
+          font-size="22"
+          font-weight="700"
+          fill="${net < 0 ? '#f87171' : '#5eead4'}">
+          ${money(net)}
+        </text>
+
+        <text
+          x="100"
+          y="138"
+          text-anchor="middle"
+          font-size="10"
+          letter-spacing="1"
+          fill="rgba(255,255,255,.6)">
+          TRUE NET REVENUE
+        </text>
+      </svg>
+
+      <p class="cap">
+        Spent ${Math.round(share * 100)}% of ${money(income)} income
+      </p>
+    </div>
+  `;
+
+
+  /* Key performance indicators */
+
+  const rc = [R.bank,R.grocery]
+    .filter((r) => r && r.reconciled).length;
+
+  const kpis = `
+    <div class="dk">
+      <div class="kpis">
+
+        ${[
+          ['Burn / day',T.burnPerDay == null ? '—' : money(T.burnPerDay)],
+          ['Days',se.days ?? '—'],
+          ['Transactions',exps.length],
+          ['Reconciled',rc + '/2']
+        ].map((k) => `
+          <div class="k">
+            <small>${k[0]}</small>
+            <b>${esc(k[1])}</b>
+          </div>
+        `).join('')}
+
+      </div>
+    </div>
+  `;
+
+
+  /* Where it went */
+
+  const parts = [
+    ['Out of pocket',n(T.outOfPocket),'#3b82f6'],
+    ['Bank initiated',n(T.bankInitiated),'#8b5cf6'],
+    ['Gas',n(T.estGas),'#fb923c'],
+    ['Groceries',n(T.estGroceries),'#f472b6'],
+    ['Remaining',Math.max(0,income-spent),'#2dd4bf']
+  ];
+
+  const where = `
+    <div class="dk">
+      <h3>Where it went</h3>
+      ${stack(parts,Math.max(income,spent))}
+    </div>
+  `;
+
+
+  /* Biggest expenses */
+
+  const top = exps
+    .filter((e) => n(e.amount) > 0)
+    .sort((a,b) => n(b.amount)-n(a.amount))
+    .slice(0,5);
+
+  const mx = n(top[0]?.amount) || 1;
+
+  const biggest = `
+    <div class="dk">
+      <h3>Biggest expenses</h3>
+
+      ${
+        top.length
+          ? top.map((e) => `
+              <div class="rw">
+                <div class="rl">
+                  <span>${esc(e.name)}</span>
+                  <b>${money(e.amount)}</b>
+                </div>
+
+                <div class="bar">
+                  <i
+                    class="fill"
+                    data-w="${(n(e.amount)/mx*100).toFixed(1)}%">
+                  </i>
+                </div>
+              </div>
+            `).join('')
+          : '<p class="cap">No expenses logged.</p>'
+      }
+    </div>
+  `;
+
+
+  /* Spending over time */
+
+  const byDay = {};
+
+  exps.forEach((e) => {
+    if (DAY.test(e.date)) {
+      byDay[e.date] =
+        (byDay[e.date] || 0) + n(e.amount);
+    }
+  });
+
+  const days = Object.keys(byDay).sort();
+
+  let run = 0;
+
+  const pts = days.map((d) => (
+    run += byDay[d]
+  ));
+
+  let trend = `
+    <p class="cap">
+      ${pts.length ? 'All spending was logged on one day.' : 'No dated expenses.'}
+    </p>
+  `;
+
+  if (pts.length > 1 && run > 0) {
+
+    const xy = pts.map((v,i) => [
+      12 + i * 296 / (pts.length - 1),
+      122 - v / run * 104
+    ]);
+
+    const line = xy.map((p,i) =>
+      (i ? 'L' : 'M') +
+      p[0].toFixed(1) + ' ' +
+      p[1].toFixed(1)
+    ).join(' ');
+
+    const last = xy[xy.length-1];
+
+    trend = `
+      <svg
+        class="area"
+        viewBox="0 0 320 140"
+        role="img"
+        aria-label="Cumulative spending over the session">
+
+        <path
+          d="${line} L${last[0].toFixed(1)} 122 L12 122 Z"
+          fill="url(#ga)"/>
+
+        <path
+          d="${line}"
+          fill="none"
+          stroke="url(#gr)"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#gl)"/>
+
+        <circle
+          cx="${last[0].toFixed(1)}"
+          cy="${last[1].toFixed(1)}"
+          r="5"
+          fill="#fff"
+          filter="url(#gl)"/>
+      </svg>
+
+      <div class="axis">
+        <span>${day(days[0])}</span>
+        <span>${money(run)}</span>
+        <span>${day(days[days.length-1])}</span>
+      </div>
+    `;
+  }
+
+  const trendCard = `
+    <div class="dk">
+      <h3>Spending over time</h3>
+      ${trend}
+    </div>
+  `;
+
+
+  /* Paid vs owed */
+
+  const paid = sum(
+    exps.filter((e) => e.status === 'PAID'),
+    (e) => e.amount
+  );
+
+  const owed = sum(
+    exps.filter((e) => e.status === 'UNPAID'),
+    (e) => e.amount
+  );
+
+  const status = `
+    <div class="dk">
+      <h3>Paid vs still owed</h3>
+      ${stack([
+        ['Paid',paid,'#2dd4bf'],
+        ['Still owed',owed,'#fb923c']
+      ],paid+owed)}
+    </div>
+  `;
+
+
+  /* Goal progress */
+
+  const goal = n(G.target) > 0
+    ? `
+      <div class="dk">
+        <h3>Σ ${esc(G.name || 'Goal')}</h3>
+
+        <div class="rl">
+          <span>${money(G.current)}</span>
+          <b>of ${money(G.target)}</b>
+        </div>
+
+        <div class="bar">
+          <i
+            class="fill"
+            data-w="${Math.min(n(G.current)/n(G.target),1)*100}%">
+          </i>
+        </div>
+      </div>
+    `
+    : '';
+
+
+  /* Render analysis */
+
+  const root = $('p-ana');
+
+  root.innerHTML =
+    hero +
+    kpis +
+    where +
+    biggest +
+    trendCard +
+    status +
+    goal;
+
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+
+      root.querySelectorAll('[data-w]').forEach((el) => {
+        el.style.width = el.dataset.w;
+      });
+
+      const a = $('arc');
+
+      if (a) {
+        a.style.strokeDashoffset = a.dataset.to;
+      }
+    })
+  );
+}
+
+
+/* ---------- Application state ---------- */
+
+let sessions = [];
+let curId = null;
+let tab = 'data';
+let unsub = null;
+
+const cur = () =>
+  sessions.find((s) => s.id === curId) || null;
+
 
 function paint() {
- const s = cur();
- if (!s) return;
- $('pick').value = curId;
- const c = chron(), i = c.findIndex((x) => x.id === curId);
- $('prev').disabled = i <= 0;
- $('next').disabled = i >= c.length - 1;
- renderScene();
- renderRecord(s);
+
+  const s = cur();
+
+  if (!s) return;
+
+  if (tab === 'data') {
+    $('p-data').innerHTML = renderData(s);
+  } else {
+    renderAna(s);
+  }
 }
 
-function step(dir) {
- const c = chron(), i = c.findIndex((x) => x.id === curId), t = c[i + dir];
- if (t) { curId = t.id; paint(); }
-}
 
-/* ---------- interaction ---------- */
-const stage = $('stage');
-stage.addEventListener('pointerdown', (e) => {
- if (e.button) return;
- drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false };
- try { stage.setPointerCapture(e.pointerId); } catch (_) {}
- stage.classList.add('dragging');
-});
-stage.addEventListener('pointermove', (e) => {
- if (!drag) return;
- const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
- if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
- yaw = drag.yaw + dx * 0.35;
- pitch = Math.max(-70, Math.min(-4, drag.pitch - dy * 0.25));
- aim();
-});
-stage.addEventListener('pointerup', (e) => {
- if (!drag) return;
- const moved = drag.moved;
- drag = null;
- stage.classList.remove('dragging');
- if (!moved) {
-  const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-id]');
-  if (hit && hit.dataset.id !== curId) { curId = hit.dataset.id; paint(); }
- }
-});
-stage.addEventListener('pointercancel', () => { drag = null; stage.classList.remove('dragging'); });
-stage.addEventListener('keydown', (e) => {
- if (e.key === 'ArrowLeft') step(-1);
- else if (e.key === 'ArrowRight') step(1);
- else if (e.key === 'ArrowUp') { pitch = Math.max(-70, pitch - 5); aim(); }
- else if (e.key === 'ArrowDown') { pitch = Math.min(-4, pitch + 5); aim(); }
- else return;
- e.preventDefault();
-});
-$('prev').addEventListener('click', () => step(-1));
-$('next').addEventListener('click', () => step(1));
-$('pick').addEventListener('change', (e) => { curId = e.target.value; paint(); });
-window.addEventListener('resize', aim);
+function show(t) {
 
-/* ---------- auth ---------- */
-$('in').addEventListener('click', async () => {
- $('err').textContent = '';
- try { await signInWithPopup(auth, new GoogleAuthProvider()); }
- catch (err) { console.error(err); $('err').textContent = 'Sign-in failed.'; }
-});
-$('out').addEventListener('click', () => { signOut(auth).catch((err) => console.error('Sign-out failed:', err)); });
+  tab = t;
 
-/* ---------- live Firestore retrieval (unchanged) ---------- */
-onAuthStateChanged(auth, (u) => {
- if (unsub) { unsub(); unsub = null; }
- sessions = []; curId = null;
- $('signin').hidden = !!u;
- $('who').hidden = !u;
- $('main').hidden = true;
- $('msg').textContent = u ? 'Loading your sessions…' : '';
- if (!u) return;
- $('email').textContent = u.email || '';
+  ['data','ana'].forEach((k) => {
 
- const sessionsQuery = query(collection(db, 'users', u.uid, 'sessions'), orderBy('savedAt', 'desc'));
- unsub = onSnapshot(sessionsQuery, (snap) => {
-  sessions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  if (!sessions.some((s) => s.id === curId)) curId = sessions[0]?.id ?? null;
-  $('msg').textContent = sessions.length ? '' : 'No sessions yet. Tap Σ SUM in FINTECH to send one.';
-  $('main').hidden = !sessions.length;
-  $('pick').innerHTML = sessions.map((s) => `<option value="${esc(s.id)}"${s.id === curId ? ' selected' : ''}>${esc(label(s))}</option>`).join('');
+    $('t-' + k).setAttribute(
+      'aria-selected',
+      String(k === t)
+    );
+
+    $('t-' + k).tabIndex =
+      k === t ? 0 : -1;
+
+    $('p-' + k).hidden =
+      k !== t;
+  });
+
   paint();
- }, (err) => {
-  console.error('Firestore read error:', err);
-  $('main').hidden = true;
-  $('msg').textContent = "Couldn't load your sessions. Check your connection and sign in again.";
- });
+}
+
+
+/* ---------- Tab interactions ---------- */
+
+$('t-data').addEventListener('click',() => show('data'));
+
+$('t-ana').addEventListener('click',() => show('ana'));
+
+document.querySelector('.tabs').addEventListener('keydown',(e) => {
+
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+    return;
+  }
+
+  const t = tab === 'data' ? 'ana' : 'data';
+
+  show(t);
+
+  $('t-' + t).focus();
 });
+
+
+/* ---------- Session selector ---------- */
+
+$('pick').addEventListener('change',(e) => {
+
+  curId = e.target.value;
+
+  paint();
+});
+
+
+/* ---------- Google authentication ---------- */
+
+$('in').addEventListener('click',async () => {
+
+  $('err').textContent = '';
+
+  try {
+
+    await signInWithPopup(
+      auth,
+      new GoogleAuthProvider()
+    );
+
+  } catch (err) {
+
+    console.error(err);
+
+    $('err').textContent = 'Sign-in failed.';
+  }
+});
+
+
+$('out').addEventListener('click',() => {
+
+  signOut(auth).catch((err) => {
+    console.error('Sign-out failed:',err);
+  });
+
+});
+
+
+/* ---------- Firebase authentication state ---------- */
+
+onAuthStateChanged(auth,(u) => {
+
+  /* Stop previous listener */
+
+  if (unsub) {
+    unsub();
+    unsub = null;
+  }
+
+  /* Reset session state */
+
+  sessions = [];
+  curId = null;
+  aggReset();
+
+  $('signin').hidden = !!u;
+  $('who').hidden = !u;
+  $('main').hidden = true;
+
+  $('msg').textContent =
+    u ? 'Loading your sessions…' : '';
+
+  if (!u) return;
+
+  $('email').textContent = u.email || '';
+
+
+  /* ---------- Live Firestore session retrieval ---------- */
+
+  const sessionsRef = collection(
+    db,
+    'users',
+    u.uid,
+    'sessions'
+  );
+
+  const sessionsQuery = query(
+    sessionsRef,
+    orderBy('savedAt','desc')
+  );
+
+
+  /* Subscribe to live updates */
+
+  unsub = onSnapshot(
+    sessionsQuery,
+
+    (snap) => {
+
+      sessions = snap.docs.map((d) => ({
+        id:d.id,
+        ...d.data()
+      }));
+
+      /* Preserve selected session when possible */
+
+      if (!sessions.some((s) => s.id === curId)) {
+        curId = sessions[0]?.id ?? null;
+      }
+
+      /* Empty-state message */
+
+      $('msg').textContent = sessions.length
+        ? ''
+        : 'No sessions yet. Tap Σ SUM in FINTECH to send one.';
+
+      $('main').hidden = !sessions.length;
+
+
+      /* Populate session selector */
+
+      $('pick').innerHTML = sessions.map((s) => `
+        <option
+          value="${esc(s.id)}"
+          ${s.id === curId ? 'selected' : ''}>
+          ${esc(label(s))}
+        </option>
+      `).join('');
+
+
+      /* Render selected session */
+
+      paint();
+
+      /* Σ Aggregate: rebuild cross-session layer from this snapshot */
+
+      aggOnSessions();
+
+    },
+
+    (err) => {
+
+      console.error('Firestore read error:',err);
+
+      $('main').hidden = true;
+
+      $('msg').textContent =
+        "Couldn't load your sessions. Check your connection and sign in again.";
+
+    }
+  );
+
+});
+
+
+/* =====================================================================
+   Σ AGGREGATE — cross-session analysis layer
+   Reads only what Fintech's Σ SUM already writes to users/{uid}/sessions.
+   No schema change. All aggregation is client-side from the snapshot.
+   Session data reaches the DOM only through textContent (helper h()).
+   ===================================================================== */
+
+const ECHARTS_SRC = 'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.common.min.js';
+const ECHARTS_SRI = 'sha384-Eocxm0VcwHzkU/WL/hiZUvWxg2ISrOO+xcgznp2yXB0nAUIgQUk+GcTHQ+v62nj9';
+
+const INK = '#0b0f1a';
+const ACC = '#dc2626';
+const MUT = '#6b7280';
+const RULE = '#e5e7eb';
+const GRID = '#eef0f2';
+const PALE = '#cfd3d9';
+const FONT = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const MS_DAY = 864e5;
+const MONTH_DAYS = 30.4375;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* The four spending buckets Fintech saves in totals. Gas and groceries are estimates. */
+const CATS = [
+  { key:'outOfPocket',   label:'Out of pocket' },
+  { key:'bankInitiated', label:'Bank initiated' },
+  { key:'estGas',        label:'Gas (est.)' },
+  { key:'estGroceries',  label:'Groceries (est.)' }
+];
+const CAT_SHADE = ['#0b0f1a','#4b5563','#9ca3af','#d1d5db'];
+
+/* ---------- DOM + formatting helpers ---------- */
+
+/* Builds elements. Strings become text nodes, never HTML. */
+const h = (tag, props, ...kids) => {
+  const el = document.createElement(tag);
+  if (props) {
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : String(c));
+  }
+  return el;
+};
+const cents = (v) => Math.round(n(v) * 100) / 100;
+const usd = (v, d) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits:d, maximumFractionDigits:d });
+/* +$1,234.56 / -$1,234.56 / $0.00 — never a double sign. */
+const signed = (v) => {
+  const c = cents(v);
+  return (c > 0 ? '+' : c < 0 ? '-' : '') + '$' + usd(c, 2);
+};
+/* Axis ticks: whole dollars, same sign rule. */
+const money0 = (v) => {
+  const c = Math.round(n(v));
+  return (c < 0 ? '-' : '') + '$' + usd(c, 0);
+};
+const pct = (v) => (Number.isFinite(v) ? (Math.round(v * 1000) / 10).toFixed(1) + '%' : '—');
+const plural = (k, one, many) => `${k.toLocaleString('en-US')} ${k === 1 ? one : many}`;
+const parseDay = (s) =>
+  DAY.test(s || '') ? new Date(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)) : null;
+const isoDay = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayDiff = (a, b) => Math.round((b - a) / MS_DAY);
+const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}`;
+const monthLabel = (k) => `${MON[+k.slice(5,7) - 1]} ${k.slice(0,4)}`;
+const shortDay = (d) => `${MON[d.getMonth()]} ${d.getDate()}`;
+const median = (arr) => {
+  if (!arr.length) return null;
+  const a = arr.slice().sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+};
+/* Theil–Sen: median of all pairwise slopes. Robust to a single outlier session. */
+const theilSen = (y) => {
+  if (y.length < 4) return null;
+  const s = [];
+  for (let i = 0; i < y.length; i++) {
+    for (let j = i + 1; j < y.length; j++) s.push((y[j] - y[i]) / (j - i));
+  }
+  return median(s);
+};
+const niceStep = (raw) => {
+  if (!(raw > 0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+};
+
+/* ---------- Per-session derivation (once per snapshot) ---------- */
+
+function derive(s) {
+  const T = s.totals || {};
+  const se = s.session || {};
+  const start = parseDay(se.start);
+  const end = parseDay(se.end);
+  const dated = !!(start && end && end >= start);
+  const cats = CATS.map((c) => n(T[c.key]));
+  const income = n(T.spendableIncome);
+  const spent = cats.reduce((a, b) => a + b, 0);
+  const storedNet = T.trueNetRevenue != null && Number.isFinite(+T.trueNetRevenue);
+  const net = storedNet ? +T.trueNetRevenue : income - spent;
+  /* Calendar coverage counts start and end dates. Fintech's own `days` does not count the end date. */
+  const calDays = dated ? dayDiff(start, end) + 1 : 0;
+  const fDays = n(se.days) > 0 ? n(se.days) : (dated ? (dayDiff(start, end) || 1) : 0);
+  const storedBurn = T.burnPerDay != null && Number.isFinite(+T.burnPerDay);
+  const burn = storedBurn ? +T.burnPerDay : (fDays ? (cats[0] + cats[1]) / fDays : null);
+  const months = [];
+  if (dated) {
+    let cur = new Date(start);
+    while (cur <= end) {
+      const mEnd = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
+      const segEnd = mEnd < end ? mEnd : end;
+      months.push([monthKey(cur), (dayDiff(cur, segEnd) + 1) / calDays]);
+      cur = new Date(segEnd.getFullYear(), segEnd.getMonth(), segEnd.getDate() + 1);
+    }
+  }
+  const E = s.entries && typeof s.entries === 'object' ? s.entries : {};
+  const names = Object.values(E).flatMap((a) => list(a).map((x) => (x && x.name != null ? String(x.name) : '')));
+  const hay = [label(s), ...names, s.goal && s.goal.name, s.scratchpad]
+    .filter((x) => x != null && x !== '')
+    .join('\n')
+    .toLowerCase();
+  const savedMs = s.savedAt && s.savedAt.toDate ? s.savedAt.toDate().getTime() : 0;
+  return {
+    id:s.id, s, dated, start, end, income, cats, spent, net, storedNet,
+    calDays, fDays, burn, months, hay, savedMs, label:label(s),
+    entryCount:names.length
+  };
+}
+
+/* ---------- Aggregate state ---------- */
+
+const AG = {
+  all:[],          // every session, derived
+  dated:[],        // dated sessions, chronological by end date
+  undated:[],
+  cache:new Map(), // range key -> aggregate (cleared on every snapshot)
+  range:{ type:'all' },
+  catScope:'range',
+  surf:{ mode:null, by:'session' },
+  view:'agg',
+  built:false,
+  revealed:false,
+  ec:null,
+  ecState:'idle',  // idle | loading | ready | failed
+  charts:{},
+  figs:{},
+  dirty:true,
+  q:'',
+  sort:'new'
+};
+
+const rangeKey = (r) =>
+  r.type === 'custom' ? `c:${r.from}:${r.to}` : r.type === 'last' ? `n${r.n}` : 'all';
+
+function selectSessions(r) {
+  if (r.type === 'last') return { L:AG.dated.slice(-r.n), U:[] };
+  if (r.type === 'custom') {
+    const a = parseDay(r.from);
+    const b = parseDay(r.to);
+    return { L:AG.dated.filter((x) => x.end >= a && x.end <= b), U:[] };
+  }
+  return { L:AG.dated, U:AG.undated };
+}
+
+function aggregate(r) {
+  const { L, U } = selectSessions(r);
+  const every = L.concat(U);
+  const sum = (arr, f) => arr.reduce((t, x) => t + f(x), 0);
+  const A = { r, L, U, every, n:every.length };
+  A.totalNet = sum(every, (x) => x.net);
+  A.totalIncome = sum(every, (x) => x.income);
+  A.totalSpent = sum(every, (x) => x.spent);
+  A.avgNet = A.n ? A.totalNet / A.n : null;
+  A.calDays = sum(L, (x) => x.calDays);
+  A.perMonth = A.calDays ? sum(L, (x) => x.net) / A.calDays * MONTH_DAYS : null;
+  A.kept = A.totalIncome > 0 ? A.totalNet / A.totalIncome : NaN;
+  A.slope = theilSen(L.map((x) => x.net));
+  if (L.length) {
+    const pos = L[L.length - 1].net >= 0;
+    let k = 0;
+    for (let i = L.length - 1; i >= 0 && (L[i].net >= 0) === pos; i--) k++;
+    A.streak = { pos, k };
+  }
+  A.catTot = CATS.map((c, i) => sum(every, (x) => x.cats[i]));
+  A.catSlope = CATS.map((c, i) => theilSen(L.map((x) => x.cats[i])));
+  let g = -1;
+  A.catSlope.forEach((s, i) => { if (s != null && s > 0 && (g < 0 || s > A.catSlope[g])) g = i; });
+  A.growIdx = g;
+  const byNet = every.slice().sort((a, b) => a.net - b.net);
+  A.best = byNet[byNet.length - 1] || null;
+  A.worst = byNet[0] || null;
+  A.mid = byNet.length ? byNet[(byNet.length - 1) >> 1] : null;
+  A.medianNet = median(every.map((x) => x.net));
+  A.months = buildMonths(L);
+  A.overlaps = findOverlaps(L);
+  A.burnAvg = (() => {
+    const d = sum(L.filter((x) => x.fDays), (x) => x.fDays);
+    return d ? sum(L.filter((x) => x.fDays), (x) => x.cats[0] + x.cats[1]) / d : null;
+  })();
+  return A;
+}
+
+function getAgg() {
+  const k = rangeKey(AG.range);
+  if (!AG.cache.has(k)) AG.cache.set(k, aggregate(AG.range));
+  return AG.cache.get(k);
+}
+
+/* Calendar months from first to last covered month. Uncovered months stay null (unrecorded, not $0). */
+function buildMonths(L) {
+  if (!L.length) return [];
+  let first = L[0].start;
+  let last = L[0].end;
+  L.forEach((x) => { if (x.start < first) first = x.start; if (x.end > last) last = x.end; });
+  const keys = [];
+  for (let d = new Date(first.getFullYear(), first.getMonth(), 1); d <= last; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    keys.push(monthKey(d));
+  }
+  const idx = new Map(keys.map((k, i) => [k, i]));
+  const rows = keys.map((k) => ({ key:k, cats:[0,0,0,0], net:0, cover:0 }));
+  L.forEach((x) => {
+    x.months.forEach(([k, f]) => {
+      const m = rows[idx.get(k)];
+      m.cover += f * x.calDays;
+      m.net += f * x.net;
+      x.cats.forEach((v, i) => { m.cats[i] += f * v; });
+    });
+  });
+  return rows;
+}
+
+function findOverlaps(L) {
+  const s = L.slice().sort((a, b) => a.start - b.start || a.end - b.end);
+  const out = [];
+  let reach = null;
+  s.forEach((x) => {
+    if (reach && x.start <= reach.end) out.push([reach, x]);
+    if (!reach || x.end > reach.end) reach = x;
+  });
+  return out;
+}
+
+/* ---------- Chart library (lazy, pinned, SRI-checked) ---------- */
+
+function loadECharts() {
+  if (AG.ecState !== 'idle') return;
+  AG.ecState = 'loading';
+  const sc = document.createElement('script');
+  sc.src = ECHARTS_SRC;
+  sc.integrity = ECHARTS_SRI;
+  sc.crossOrigin = 'anonymous';
+  sc.referrerPolicy = 'no-referrer';
+  sc.addEventListener('load', () => {
+    AG.ec = window.echarts || null;
+    AG.ecState = AG.ec ? 'ready' : 'failed';
+    AG.dirty = true;
+    renderAgg();
+  });
+  sc.addEventListener('error', () => {
+    AG.ecState = 'failed';
+    console.error('Chart library failed to load or failed its integrity check.');
+    renderAgg();
+  });
+  document.head.appendChild(sc);
+}
+
+/* ---------- Aggregate view: static structure (built once) ---------- */
+
+const EMPTY_HOW = 'Send a session from Fintech with Σ SUM.';
+
+function makeFig(id, title, basis, opt = {}) {
+  const tableHead = h('tr');
+  const tableBody = h('tbody');
+  const fig = h('figure', { class:'fig', id:'f-' + id, 'aria-labelledby':'h-' + id },
+    h('h3', { id:'h-' + id, text:title }),
+    h('p', { class:'basis', text:basis })
+  );
+  const parts = { fig, tableHead, tableBody };
+  if (opt.key) { parts.key = h('div', { class:'key' }); fig.append(parts.key); }
+  if (opt.note) { parts.note = h('p', { class:'note' }); fig.append(parts.note); }
+  if (opt.toggles) opt.toggles.forEach((t) => fig.append(t));
+  if (opt.custom) {
+    parts.custom = opt.custom;
+    fig.append(opt.custom);
+  } else {
+    parts.plot = h('div', { class:'plot' + (opt.tall ? ' tall' : ''), role:'img' });
+    fig.append(parts.plot);
+  }
+  parts.empty = h('div', { class:'empty', hidden:true });
+  fig.append(parts.empty);
+  parts.details = h('details', { class:'tbl' },
+    h('summary', { text:'Data table' }),
+    h('div', { class:'scroll' }, h('table', null, h('thead', null, tableHead), tableBody))
+  );
+  fig.append(parts.details);
+  AG.figs[id] = parts;
+  return fig;
+}
+
+function toggleRow(name, items, onPick) {
+  const row = h('div', { class:'tgl', role:'group', 'aria-label':name });
+  items.forEach(([val, text]) => {
+    const b = h('button', { type:'button', 'data-v':val, 'aria-pressed':'false', text });
+    b.addEventListener('click', () => onPick(val));
+    row.append(b);
+  });
+  return row;
+}
+const setPressed = (row, val) =>
+  row.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === val)));
+
+function buildAgg() {
+  if (AG.built) return;
+  AG.built = true;
+  const root = $('v-agg');
+
+  /* Range bar — always visible (sticky) */
+  const segs = h('div', { class:'segs', role:'group', 'aria-label':'Range' });
+  [['all','All time'],['3','Last 3'],['6','Last 6'],['12','Last 12'],['custom','Custom']].forEach(([v, t]) => {
+    const b = h('button', { type:'button', 'data-r':v, 'aria-pressed':String(v === 'all'), text:t });
+    b.addEventListener('click', () => pickRange(v));
+    segs.append(b);
+  });
+  const from = h('input', { type:'date', id:'r-from' });
+  const to = h('input', { type:'date', id:'r-to' });
+  const custom = h('div', { class:'custom', id:'r-custom', hidden:true },
+    h('label', { class:'sc' }, 'From (session end)', from),
+    h('label', { class:'sc' }, 'To (session end)', to)
+  );
+  const onCustom = () => {
+    const err = $('r-err');
+    err.textContent = '';
+    if (!DAY.test(from.value) || !DAY.test(to.value)) { err.textContent = 'Pick both dates.'; return; }
+    if (from.value > to.value) { err.textContent = 'From must be on or before To.'; return; }
+    AG.range = { type:'custom', from:from.value, to:to.value };
+    AG.dirty = true;
+    renderAgg();
+  };
+  from.addEventListener('change', onCustom);
+  to.addEventListener('change', onCustom);
+  root.append(h('div', { class:'rangebar' },
+    segs, custom,
+    h('p', { class:'rerr', id:'r-err', role:'alert' }),
+    h('p', { class:'rline', id:'r-line', 'aria-live':'polite' })
+  ));
+
+  /* Headline numbers */
+  root.append(h('div', { id:'a-heads' }));
+  root.append(h('div', { id:'a-warn' }));
+
+  /* 1. Signature chart */
+  root.append(makeFig('net', 'True net by session',
+    'Per session, in order of end date. True net = income − all four categories. Bars below zero are red. Click a bar to open that session.',
+    { tall:true }));
+  /* 2 */
+  root.append(makeFig('cum', 'Cumulative true net',
+    'Running total across sessions, in order of end date. Above zero means you are ahead over the range.'));
+  /* 3 */
+  root.append(makeFig('ivs', 'Income vs spending',
+    'Per session. The gap between the bars is true net; red means spending exceeded income.',
+    { key:true }));
+  /* 4 */
+  const scope = toggleRow('Category scope', [['range','Selected range'],['last6','Last 6 sessions'],['12m','Last 12 months']], (v) => {
+    AG.catScope = v;
+    setPressed(scope, v);
+    renderCats(getAgg());
+  });
+  setPressed(scope, 'range');
+  root.append(makeFig('cat', 'Where the money goes',
+    'Category totals with share of spending. Gas and groceries are the estimates entered in Fintech. Scopes apply inside the selected range.',
+    { note:true, toggles:[scope] }));
+  /* 5 */
+  const modeRow = toggleRow('Chart type', [['3d','3D'],['heat','Heatmap']], (v) => { AG.surf.mode = v; renderSurface(getAgg()); });
+  const byRow = toggleRow('Time axis', [['session','By session'],['month','By month']], (v) => { AG.surf.by = v; renderSurface(getAgg()); });
+  const resetBtn = h('button', { type:'button', 'data-v':'reset', 'aria-pressed':'false', text:'Reset view' });
+  modeRow.append(resetBtn);
+  const surfWrap = h('div', { class:'plot tall', id:'surf-wrap' });
+  root.append(makeFig('surf', 'Category × time',
+    'Height and shade = amount spent. One ribbon per category, so you can see which one is rising. Drag to rotate in 3D.',
+    { note:true, toggles:[modeRow, byRow], custom:surfWrap }));
+  AG.figs.surf.modeRow = modeRow;
+  AG.figs.surf.byRow = byRow;
+  AG.figs.surf.reset = resetBtn;
+  /* 6 */
+  root.append(makeFig('stk', 'Spending layers over time',
+    'Per session, stacked by category, in order of end date. The top edge is total spending.',
+    { tall:true, key:true }));
+  /* 7 */
+  root.append(makeFig('burn', 'Burn rate',
+    'Dollars per day, per session, as Fintech computes it: (out of pocket + bank initiated) ÷ session days. Excludes the gas and grocery estimates. Dashed line = range average weighted by days.'));
+  /* 8 */
+  const trio = h('div', { class:'trio', id:'a-trio' });
+  const f8 = h('figure', { class:'fig', 'aria-labelledby':'h-trio' },
+    h('h3', { id:'h-trio', text:'Best, median, worst' }),
+    h('p', { class:'basis', text:'Single sessions ranked by true net. Choose one to open it in Session Data.' }),
+    trio,
+    h('div', { class:'empty', id:'trio-empty', hidden:true })
+  );
+  root.append(f8);
+  /* 9 */
+  root.append(makeFig('hist', 'Distribution of session results',
+    'Number of sessions in each true-net band. If the mean sits far from the median, one or two sessions are pulling the average.',
+    { note:true }));
+
+  initSurface(surfWrap, resetBtn);
+}
+
+/* ---------- Range ---------- */
+
+function pickRange(v) {
+  const custom = $('r-custom');
+  $('r-err').textContent = '';
+  document.querySelectorAll('.segs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === v)));
+  if (v === 'custom') {
+    custom.hidden = false;
+    const f = $('r-from');
+    const t = $('r-to');
+    if (!f.value && AG.dated.length) {
+      f.value = isoDay(AG.dated[0].end);
+      t.value = isoDay(AG.dated[AG.dated.length - 1].end);
+    }
+    if (DAY.test(f.value) && DAY.test(t.value) && f.value <= t.value) {
+      AG.range = { type:'custom', from:f.value, to:t.value };
+    }
+  } else {
+    custom.hidden = true;
+    AG.range = v === 'all' ? { type:'all' } : { type:'last', n:+v };
+  }
+  AG.dirty = true;
+  renderAgg();
+}
+
+function rangeName(r) {
+  if (r.type === 'last') return `Last ${r.n} sessions`;
+  if (r.type === 'custom') return `Custom · ends ${day(r.from)} – ${day(r.to)}`;
+  return 'All time';
+}
+
+function renderRangeLine(A) {
+  let span = '';
+  if (A.L.length) {
+    const a = monthKey(A.L.reduce((m, x) => (x.start < m ? x.start : m), A.L[0].start));
+    const b = monthKey(A.L.reduce((m, x) => (x.end > m ? x.end : m), A.L[0].end));
+    span = a === b ? ` · ${monthLabel(a)}` : ` · ${monthLabel(a)} – ${monthLabel(b)}`;
+  }
+  const und = A.U.length ? ` · ${plural(A.U.length, 'undated session', 'undated sessions')} in totals only` : '';
+  $('r-line').textContent = `${rangeName(A.r)} · ${plural(A.n, 'session', 'sessions')}${span}${und}`;
+}
+
+/* ---------- Headline numbers ---------- */
+
+function cell(lbl, val, basis, cls) {
+  return h('div', { class:'cell' },
+    h('div', { class:'sc', text:lbl }),
+    h('div', { class:'v' + (cls ? ' ' + cls : ''), text:val }),
+    h('div', { class:'b', text:basis })
+  );
+}
+
+function renderHeads(A) {
+  const box = $('a-heads');
+  box.textContent = '';
+  if (!A.n) {
+    box.append(h('div', { class:'empty' },
+      h('strong', { text:'No sessions in this range.' }),
+      'Widen the range, or ' + EMPTY_HOW.charAt(0).toLowerCase() + EMPTY_HOW.slice(1)));
+    return;
+  }
+  const neg = A.totalNet < 0;
+  const scopeWord = A.r.type === 'all' ? 'Lifetime' : 'Range';
+  box.append(h('div', { class:'hero' },
+    h('div', { class:'sc', text:`Σ True net · ${scopeWord.toLowerCase()} total` }),
+    h('div', { class:'v' + (neg ? ' acc' : ''), text:signed(A.totalNet) }),
+    h('p', { class:'b' },
+      h('strong', { text: neg ? 'Net negative' : 'Net positive' }),
+      ` · Sum of ${plural(A.n, 'session', 'sessions')}. True net = spendable income − out of pocket − bank initiated − est. gas − est. groceries.`)
+  ));
+
+  let trendV = '—';
+  let trendB = 'Needs 4 or more dated sessions.';
+  let trendCls = '';
+  if (A.slope != null) {
+    const meanAbs = A.L.reduce((t, x) => t + Math.abs(x.net), 0) / A.L.length;
+    const flat = Math.abs(A.slope) < Math.max(1, meanAbs * 0.02);
+    trendV = flat ? 'Flat' : (A.slope > 0 ? 'Improving' : 'Worsening');
+    trendCls = !flat && A.slope < 0 ? 'acc' : '';
+    trendB = `${signed(A.slope)} per session. Median of pairwise slopes, ${plural(A.L.length, 'session', 'sessions')}.`;
+  }
+  const streakV = A.streak ? `${A.streak.k} ${A.streak.pos ? 'positive' : 'negative'}` : '—';
+  const grow = A.growIdx >= 0
+    ? [CATS[A.growIdx].label, `${signed(A.catSlope[A.growIdx])} per session. Median of pairwise slopes.`]
+    : ['None rising', A.L.length >= 4 ? 'No category has an upward slope in this range.' : 'Needs 4 or more dated sessions.'];
+  const undNote = A.U.length ? ' Dated sessions only.' : '';
+
+  box.append(h('div', { class:'cells' },
+    cell('Per session', signed(A.avgNet), `Mean true net of ${plural(A.n, 'session', 'sessions')}.`, A.avgNet < 0 ? 'acc' : ''),
+    cell('Per month', A.perMonth == null ? '—' : signed(A.perMonth),
+      A.perMonth == null ? 'Needs dated sessions.' : `Normalized to a 30.4-day month from ${plural(A.calDays, 'recorded day', 'recorded days')} (start and end dates inclusive).${undNote}`,
+      A.perMonth < 0 ? 'acc' : ''),
+    cell('Income recorded', '$' + usd(cents(A.totalIncome), 2), 'Spendable income entered in Fintech, total.'),
+    cell('Spent', '$' + usd(cents(A.totalSpent), 2), 'All four categories, including estimates, total.'),
+    cell('Share kept', pct(A.kept), 'True net ÷ income recorded, total.', A.kept < 0 ? 'acc' : ''),
+    cell('Trend', trendV, trendB, trendCls),
+    cell('Streak', streakV, A.streak ? 'Most recent sessions in a row, by end date.' : 'Needs dated sessions.', A.streak && !A.streak.pos ? 'acc' : ''),
+    cell('Rising fastest', grow[0], grow[1])
+  ));
+}
+
+function renderWarnings(A) {
+  const box = $('a-warn');
+  box.textContent = '';
+  const items = [];
+  if (A.overlaps.length) {
+    A.overlaps.slice(0, 5).forEach(([a, b]) => {
+      items.push(`${a.label} and ${b.label} overlap. Days in both are counted twice in per-month figures and sums.`);
+    });
+    if (A.overlaps.length > 5) items.push(`${A.overlaps.length - 5} more overlapping pairs.`);
+  }
+  const missing = A.every.filter((x) => !x.storedNet).length;
+  if (missing) items.push(`${plural(missing, 'session has', 'sessions have')} no saved true net; it was derived as income − all four categories.`);
+  if (!items.length) return;
+  box.append(h('div', { class:'warn', role:'note' },
+    h('div', { class:'sc acc', text:'Check' }),
+    h('ul', null, items.map((t) => h('li', { text:t })))
+  ));
+}
+
+/* ---------- Shared chart plumbing ---------- */
+
+function setTable(id, head, rows) {
+  const f = AG.figs[id];
+  f.tableHead.textContent = '';
+  head.forEach((t, i) => f.tableHead.append(h('th', { class:i ? 'r' : null, text:t })));
+  f.tableBody.textContent = '';
+  rows.forEach((r) => f.tableBody.append(h('tr', null, r.map((c, i) => h('td', { class:i ? 'r' : null, text:c })))));
+  f.details.hidden = !rows.length;
+}
+
+function setEmpty(id, show, title, howto) {
+  const f = AG.figs[id];
+  f.empty.textContent = '';
+  f.empty.hidden = !show;
+  if (show) f.empty.append(h('strong', { text:title }), howto || EMPTY_HOW);
+  const area = f.plot || f.custom;
+  if (area) area.hidden = show;
+  if (show) f.details.hidden = true;
+}
+
+function chartFor(id) {
+  if (AG.ecState !== 'ready') return null;
+  if (!AG.charts[id]) {
+    const el = AG.figs[id].plot;
+    const c = AG.ec.init(el, null, { renderer:'svg' });
+    AG.charts[id] = c;
+    new ResizeObserver(() => c.resize()).observe(el);
+  }
+  return AG.charts[id];
+}
+
+function libNote(id) {
+  const f = AG.figs[id];
+  if (AG.ecState === 'failed') {
+    f.plot.hidden = true;
+    f.empty.hidden = false;
+    f.empty.textContent = '';
+    f.empty.append(h('strong', { text:'Chart library did not load.' }), 'Every value is in the data table below.');
+    f.details.open = true;
+    return true;
+  }
+  return AG.ecState !== 'ready';
+}
+
+function baseOption(desc) {
+  const animate = !AG.revealed && !reduceMotion.matches;
+  return {
+    animation:animate,
+    animationDuration:550,
+    animationDurationUpdate:0,
+    aria:{ enabled:true, label:{ description:desc } },
+    textStyle:{ fontFamily:FONT, color:MUT, fontSize:11 },
+    grid:{ left:6, right:96, top:28, bottom:34, containLabel:true },
+    tooltip:{
+      trigger:'axis',
+      renderMode:'richText',
+      confine:true,
+      backgroundColor:'#ffffff',
+      borderColor:INK,
+      borderWidth:1,
+      borderRadius:0,
+      shadowBlur:0,
+      shadowColor:'transparent',
+      padding:[6, 8],
+      textStyle:{ color:INK, fontSize:12, fontFamily:FONT },
+      axisPointer:{ type:'line', lineStyle:{ color:MUT, width:1 } }
+    }
+  };
+}
+
+const sessAxisLabels = (L) => L.map((x, i) => {
+  const s = shortDay(x.end);
+  return (i === 0 || x.end.getFullYear() !== L[i - 1].end.getFullYear()) ? `${s}\n${x.end.getFullYear()}` : s;
+});
+
+const xSessions = (L) => ({
+  type:'category',
+  data:sessAxisLabels(L),
+  name:'Session end date',
+  nameLocation:'middle',
+  nameGap:36,
+  nameTextStyle:{ color:MUT, fontSize:11 },
+  axisTick:{ show:false },
+  axisLine:{ lineStyle:{ color:PALE } },
+  axisLabel:{ color:MUT, hideOverlap:true, lineHeight:14 }
+});
+
+const yMoney = (name, extra) => Object.assign({
+  type:'value',
+  name,
+  nameLocation:'end',
+  nameGap:12,
+  nameTextStyle:{ color:MUT, fontSize:11, align:'left' },
+  splitLine:{ lineStyle:{ color:GRID } },
+  axisLine:{ show:false },
+  axisTick:{ show:false },
+  axisLabel:{ color:MUT, formatter:(v) => money0(v) }
+}, extra || {});
+
+const zeroLine = () => ({ yAxis:0, lineStyle:{ color:INK, width:1.5, type:'solid' }, label:{ show:false } });
+
+/* ---------- 1. True net by session ---------- */
+
+function renderNet(A) {
+  const L = A.L;
+  if (!L.length) { setEmpty('net', true, 'No dated sessions in this range.'); return; }
+  setEmpty('net', false);
+  setTable('net', ['Session','Income','Spent','True net'],
+    L.map((x) => [x.label, '$' + usd(cents(x.income), 2), '$' + usd(cents(x.spent), 2), signed(x.net)]));
+  if (libNote('net')) return;
+  const mean = L.reduce((t, x) => t + x.net, 0) / L.length;
+  const neg = L.filter((x) => x.net < 0).length;
+  const c = chartFor('net');
+  c.setOption(Object.assign(baseOption(
+    `True net for ${plural(L.length, 'session', 'sessions')}. ${neg} below zero. Mean ${signed(mean)}. Latest ${signed(L[L.length - 1].net)}.`), {
+    xAxis:xSessions(L),
+    yAxis:yMoney('$ true net'),
+    series:[{
+      type:'bar',
+      name:'True net',
+      barMaxWidth:26,
+      data:L.map((x) => ({ value:cents(x.net), itemStyle:{ color:x.net < 0 ? ACC : INK } })),
+      markLine:{
+        silent:true,
+        symbol:'none',
+        data:[
+          zeroLine(),
+          { yAxis:cents(mean), lineStyle:{ color:MUT, width:1, type:[4, 3] },
+            label:{ show:true, position:'end', color:MUT, fontSize:11, formatter:`Mean\n${signed(mean)}` } }
+        ]
+      }
+    }],
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => {
+        const x = L[p[0].dataIndex];
+        return `${x.label}\nTrue net ${signed(x.net)}\nIncome $${usd(cents(x.income), 2)} · Spent $${usd(cents(x.spent), 2)}`;
+      }
+    })
+  }), true);
+  c.off('click');
+  c.on('click', (p) => { const x = L[p.dataIndex]; if (x) openSession(x.id); });
+}
+
+/* ---------- 2. Cumulative ---------- */
+
+function renderCum(A) {
+  const L = A.L;
+  if (!L.length) { setEmpty('cum', true, 'No dated sessions in this range.'); return; }
+  setEmpty('cum', false);
+  let run = 0;
+  const pts = L.map((x) => (run += x.net));
+  setTable('cum', ['Session','True net','Running total'], L.map((x, i) => [x.label, signed(x.net), signed(pts[i])]));
+  if (libNote('cum')) return;
+  const last = pts[pts.length - 1];
+  const c = chartFor('cum');
+  c.setOption(Object.assign(baseOption(
+    `Running total of true net across ${plural(L.length, 'session', 'sessions')}, ending at ${signed(last)}.`), {
+    grid:{ left:6, right:96, top:28, bottom:34, containLabel:true },
+    xAxis:Object.assign(xSessions(L), { boundaryGap:false }),
+    yAxis:yMoney('$ running total'),
+    series:[{
+      type:'line',
+      name:'Running total',
+      data:pts.map(cents),
+      symbol:'circle',
+      symbolSize:4,
+      showSymbol:L.length <= 40,
+      lineStyle:{ color:last < 0 ? ACC : INK, width:2 },
+      itemStyle:{ color:last < 0 ? ACC : INK },
+      endLabel:{ show:true, color:last < 0 ? ACC : INK, fontWeight:600, formatter:() => signed(last) },
+      markLine:{ silent:true, symbol:'none', data:[zeroLine()] }
+    }],
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => {
+        const i = p[0].dataIndex;
+        return `${L[i].label}\nRunning total ${signed(pts[i])}\nThis session ${signed(L[i].net)}`;
+      }
+    })
+  }), true);
+}
+
+/* ---------- 3. Income vs spending ---------- */
+
+function renderIvs(A) {
+  const L = A.L;
+  const f = AG.figs.ivs;
+  f.key.textContent = '';
+  if (!L.length) { setEmpty('ivs', true, 'No dated sessions in this range.'); return; }
+  setEmpty('ivs', false);
+  f.key.append(
+    h('span', null, h('i', { class:'k-pale' }), 'Income'),
+    h('span', null, h('i', { class:'k-ink' }), 'Spending'),
+    h('span', null, h('i', { class:'k-acc' }), 'Spending above income')
+  );
+  f.key.querySelector('.k-pale').style.background = PALE;
+  f.key.querySelector('.k-ink').style.background = INK;
+  f.key.querySelector('.k-acc').style.background = ACC;
+  setTable('ivs', ['Session','Income','Spent','Gap (true net)'],
+    L.map((x) => [x.label, '$' + usd(cents(x.income), 2), '$' + usd(cents(x.spent), 2), signed(x.net)]));
+  if (libNote('ivs')) return;
+  const over = L.filter((x) => x.spent > x.income).length;
+  const c = chartFor('ivs');
+  c.setOption(Object.assign(baseOption(
+    `Income and spending for ${plural(L.length, 'session', 'sessions')}. Spending exceeded income in ${over}.`), {
+    xAxis:xSessions(L),
+    yAxis:yMoney('$ per session'),
+    series:[
+      { type:'bar', name:'Income', barMaxWidth:30, barGap:'-100%', z:1,
+        itemStyle:{ color:PALE }, data:L.map((x) => cents(x.income)) },
+      { type:'bar', name:'Spending', barMaxWidth:30, barWidth:'38%', z:2,
+        data:L.map((x) => ({ value:cents(x.spent), itemStyle:{ color:x.spent > x.income ? ACC : INK } })) }
+    ],
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => {
+        const x = L[p[0].dataIndex];
+        return `${x.label}\nIncome $${usd(cents(x.income), 2)}\nSpent $${usd(cents(x.spent), 2)}\nGap ${signed(x.net)}`;
+      }
+    })
+  }), true);
+}
+
+/* ---------- 4. Category totals ---------- */
+
+function catScopeSessions(A) {
+  if (AG.catScope === 'last6') return { S:A.L.slice(-6), name:'Last 6 sessions in range' };
+  if (AG.catScope === '12m') {
+    const now = new Date();
+    const cut = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+    return { S:A.L.filter((x) => x.end >= cut), name:`Sessions ending since ${fmt(cut)}` };
+  }
+  return { S:A.every, name:'Selected range' };
+}
+
+function renderCats(A) {
+  const f = AG.figs.cat;
+  const { S, name } = catScopeSessions(A);
+  const tot = CATS.map((c, i) => S.reduce((t, x) => t + x.cats[i], 0));
+  const all = tot.reduce((a, b) => a + b, 0);
+  f.note.textContent = '';
+  if (!S.length || all <= 0) {
+    setEmpty('cat', true, S.length ? 'No spending recorded in this scope.' : 'No sessions in this scope.');
+    return;
+  }
+  setEmpty('cat', false);
+  const order = CATS.map((c, i) => i).sort((a, b) => tot[a] - tot[b]);
+  f.note.append(
+    h('span', { text:`${name} · ${plural(S.length, 'session', 'sessions')} · total $${usd(cents(all), 2)}` }),
+    A.growIdx >= 0 ? h('span', { class:'acc', text:` · Rising fastest: ${CATS[A.growIdx].label}, ${signed(A.catSlope[A.growIdx])} per session (selected range)` }) : null
+  );
+  setTable('cat', ['Category','Total','Share of spending'],
+    order.slice().reverse().map((i) => [CATS[i].label, '$' + usd(cents(tot[i]), 2), pct(tot[i] / all)]));
+  if (libNote('cat')) return;
+  const c = chartFor('cat');
+  c.setOption(Object.assign(baseOption(
+    `Spending by category, ${name.toLowerCase()}. ` + order.slice().reverse().map((i) => `${CATS[i].label} ${pct(tot[i] / all)}`).join(', ') + '.'), {
+    grid:{ left:6, right:120, top:8, bottom:34, containLabel:true },
+    xAxis:Object.assign(yMoney(''), { name:'$ total', nameLocation:'middle', nameGap:26, splitLine:{ lineStyle:{ color:GRID } } }),
+    yAxis:{ type:'category', data:order.map((i) => CATS[i].label), axisTick:{ show:false },
+      axisLine:{ lineStyle:{ color:INK } }, axisLabel:{ color:INK, fontSize:12 } },
+    series:[{
+      type:'bar',
+      barWidth:18,
+      data:order.map((i) => ({ value:cents(tot[i]), itemStyle:{ color:i === A.growIdx ? ACC : INK } })),
+      label:{ show:true, position:'right', color:INK, fontSize:11,
+        formatter:(p) => `$${usd(p.value, 2)}  ${pct(p.value / all)}` }
+    }],
+    tooltip:Object.assign(baseOption().tooltip, {
+      trigger:'item',
+      formatter:(p) => `${p.name}\n$${usd(p.value, 2)} · ${pct(p.value / all)} of spending`
+    })
+  }), true);
+}
+
+/* ---------- 6. Stacked layers ---------- */
+
+function renderStack(A) {
+  const L = A.L;
+  const fk = AG.figs.stk.key;
+  fk.textContent = '';
+  CATS.slice().reverse().forEach((cat) => {
+    const sw = h('i');
+    sw.style.background = CAT_SHADE[CATS.indexOf(cat)];
+    fk.append(h('span', null, sw, cat.label));
+  });
+  if (L.length < 2) { setEmpty('stk', true, L.length ? 'Needs at least 2 dated sessions.' : 'No dated sessions in this range.', 'Send another session from Fintech with Σ SUM.'); return; }
+  setEmpty('stk', false);
+  setTable('stk', ['Session', ...CATS.map((c) => c.label), 'Total'],
+    L.map((x) => [x.label, ...x.cats.map((v) => '$' + usd(cents(v), 2)), '$' + usd(cents(x.spent), 2)]));
+  if (libNote('stk')) return;
+  const c = chartFor('stk');
+  c.setOption(Object.assign(baseOption(
+    `Spending by category across ${plural(L.length, 'session', 'sessions')}, stacked. Latest total $${usd(cents(L[L.length - 1].spent), 2)}.`), {
+    grid:{ left:6, right:18, top:28, bottom:34, containLabel:true },
+    xAxis:Object.assign(xSessions(L), { boundaryGap:false }),
+    yAxis:yMoney('$ spent per session'),
+    series:CATS.map((cat, i) => ({
+      type:'line',
+      name:cat.label,
+      stack:'spend',
+      symbol:'none',
+      smooth:false,
+      lineStyle:{ width:1, color:'#ffffff' },
+      areaStyle:{ color:CAT_SHADE[i], opacity:1 },
+      itemStyle:{ color:CAT_SHADE[i] },
+      emphasis:{ disabled:true },
+      data:L.map((x) => cents(x.cats[i])),
+    })),
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => {
+        const x = L[p[0].dataIndex];
+        return [x.label, ...CATS.map((cat, i) => `${cat.label} $${usd(cents(x.cats[i]), 2)}`), `Total $${usd(cents(x.spent), 2)}`].join('\n');
+      }
+    })
+  }), true);
+}
+
+/* ---------- 7. Burn rate ---------- */
+
+function renderBurn(A) {
+  const L = A.L.filter((x) => x.burn != null);
+  if (!L.length) { setEmpty('burn', true, 'No dated sessions in this range.'); return; }
+  setEmpty('burn', false);
+  setTable('burn', ['Session','Days (Fintech)','Per day'],
+    L.map((x) => [x.label, String(x.fDays), signed(x.burn).replace('+', '')]));
+  if (libNote('burn')) return;
+  const avg = A.burnAvg;
+  const c = chartFor('burn');
+  c.setOption(Object.assign(baseOption(
+    `Burn per day for ${plural(L.length, 'session', 'sessions')}. Range average ${avg == null ? 'not available' : '$' + usd(cents(avg), 2) + ' per day'}.`), {
+    xAxis:Object.assign(xSessions(L), { boundaryGap:L.length < 2 }),
+    yAxis:yMoney('$ per day', { min:0 }),
+    series:[{
+      type:'line',
+      name:'Per day',
+      data:L.map((x) => cents(x.burn)),
+      symbol:'circle',
+      symbolSize:5,
+      showSymbol:L.length <= 40,
+      lineStyle:{ color:INK, width:2 },
+      itemStyle:{ color:INK },
+      markLine:avg == null ? undefined : {
+        silent:true, symbol:'none',
+        data:[{ yAxis:cents(avg), lineStyle:{ color:MUT, width:1, type:[4, 3] },
+          label:{ show:true, position:'end', color:MUT, fontSize:11, formatter:`Avg\n$${usd(cents(avg), 2)}/day` } }]
+      }
+    }],
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => {
+        const x = L[p[0].dataIndex];
+        return `${x.label}\n$${usd(cents(x.burn), 2)} per day\nover ${plural(x.fDays, 'day', 'days')} (Fintech count)`;
+      }
+    })
+  }), true);
+}
+
+/* ---------- 8. Best / median / worst ---------- */
+
+function renderTrio(A) {
+  const box = $('a-trio');
+  const emp = $('trio-empty');
+  box.textContent = '';
+  emp.textContent = '';
+  emp.hidden = !!A.n;
+  if (!A.n) { emp.append(h('strong', { text:'No sessions in this range.' }), EMPTY_HOW); return; }
+  [['Best', A.best], ['Median', A.mid], ['Worst', A.worst]].forEach(([t, x]) => {
+    const b = h('button', { type:'button', 'aria-label':`Open ${t.toLowerCase()} session, ${x.label}, true net ${signed(x.net)}` },
+      h('span', { class:'sc', text:t }),
+      h('span', { class:'v' + (x.net < 0 ? ' acc' : ''), text:signed(x.net) }),
+      h('span', { class:'d', text:x.label + (t === 'Median' && A.n > 1 && A.n % 2 === 0 ? ` · lower middle of ${A.n}` : '') }),
+      h('span', { class:'o', text:'Open session' })
+    );
+    b.addEventListener('click', () => openSession(x.id));
+    box.append(b);
+  });
+}
+
+/* ---------- 9. Distribution ---------- */
+
+function renderHist(A) {
+  const f = AG.figs.hist;
+  const vals = A.every.map((x) => x.net);
+  f.note.textContent = '';
+  if (vals.length < 2) {
+    setEmpty('hist', true, vals.length ? 'Needs at least 2 sessions.' : 'No sessions in this range.', 'Send another session from Fintech with Σ SUM.');
+    return;
+  }
+  setEmpty('hist', false);
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const med = A.medianNet;
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  if (hi === lo) { lo -= 50; hi += 50; }
+  const bins = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(vals.length))));
+  const w = niceStep((hi - lo) / bins);
+  const b0 = Math.floor(lo / w) * w;
+  const nb = Math.max(1, Math.ceil((hi - b0) / w + 1e-9));
+  const counts = new Array(nb).fill(0);
+  vals.forEach((v) => { counts[Math.min(nb - 1, Math.floor((v - b0) / w))]++; });
+  const edges = counts.map((_, i) => [b0 + i * w, b0 + (i + 1) * w]);
+  const lbl = (e) => `${money0(e[0])} to ${money0(e[1])}`;
+  f.note.append(
+    h('span', { text:`Mean ${signed(mean)} · Median ${signed(med)}` }),
+    h('span', { class:'basis', text:` · Bands of $${usd(w, w % 1 ? 2 : 0)} · ${plural(vals.length, 'session', 'sessions')}` })
+  );
+  setTable('hist', ['True net band','Sessions'], edges.map((e, i) => [lbl(e), String(counts[i])]));
+  if (libNote('hist')) return;
+  const c = chartFor('hist');
+  c.setOption(Object.assign(baseOption(
+    `Histogram of true net across ${plural(vals.length, 'session', 'sessions')}. Mean ${signed(mean)}, median ${signed(med)}.`), {
+    xAxis:{ type:'category', data:edges.map((e) => money0(e[0])), name:'True net band (lower bound, $)',
+      nameLocation:'middle', nameGap:30, nameTextStyle:{ color:MUT },
+      axisTick:{ show:false }, axisLine:{ lineStyle:{ color:PALE } }, axisLabel:{ color:MUT, hideOverlap:true } },
+    yAxis:{ type:'value', name:'Sessions', minInterval:1, nameTextStyle:{ color:MUT, align:'left' },
+      splitLine:{ lineStyle:{ color:GRID } }, axisLabel:{ color:MUT } },
+    series:[{
+      type:'bar',
+      barCategoryGap:'8%',
+      data:counts.map((k, i) => ({ value:k, itemStyle:{ color:edges[i][1] <= 0 ? ACC : INK } }))
+    }],
+    tooltip:Object.assign(baseOption().tooltip, {
+      formatter:(p) => `${lbl(edges[p[0].dataIndex])}\n${plural(p[0].value, 'session', 'sessions')}`
+    })
+  }), true);
+}
+
+/* ---------- 5. Category × time: 3D ribbons / heatmap (own canvas code, no WebGL, no eval) ---------- */
+
+const SURF = { wrap:null, canvas:null, tip:null, ctx:null, yaw:-0.32, pitch:0.5, vy:0, vp:0, raf:0,
+  drag:null, data:null, hits:[], dpr:1, w:0, h:0, inited:false };
+
+function initSurface(wrap, resetBtn) {
+  SURF.wrap = wrap;
+  SURF.canvas = h('canvas', { tabindex:'0', role:'img' });
+  SURF.tip = h('div', { class:'tip', hidden:true, 'aria-hidden':'true' });
+  wrap.append(SURF.canvas, SURF.tip);
+  SURF.ctx = SURF.canvas.getContext('2d');
+  const c = SURF.canvas;
+  c.addEventListener('pointerdown', (e) => {
+    if (SURF.mode !== '3d' || (e.button && e.button !== 0)) return;
+    cancelAnimationFrame(SURF.raf);
+    SURF.drag = { x:e.clientX, y:e.clientY, t:performance.now(), moved:false };
+    try { c.setPointerCapture(e.pointerId); } catch (x) { /* no capture */ }
+  });
+  c.addEventListener('pointermove', (e) => {
+    const d = SURF.drag;
+    if (d) {
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+      const now = performance.now();
+      const dt = Math.max(1, now - d.t);
+      SURF.vy = dx * 0.005 / dt * 16;
+      SURF.vp = (e.pointerType === 'mouse' ? dy : 0) * 0.004 / dt * 16;
+      rotate(dx * 0.005, (e.pointerType === 'mouse' ? dy : 0) * 0.004);
+      d.x = e.clientX; d.y = e.clientY; d.t = now;
+      SURF.tip.hidden = true;
+    } else {
+      hoverAt(e);
+    }
+  });
+  const end = (e) => {
+    const d = SURF.drag;
+    SURF.drag = null;
+    if (!d) return;
+    if (!d.moved) { hoverAt(e); return; }
+    if (!reduceMotion.matches) settle();
+  };
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+  c.addEventListener('pointerleave', () => { if (!SURF.drag) SURF.tip.hidden = true; });
+  c.addEventListener('click', (e) => { if (SURF.mode === 'heat') hoverAt(e); });
+  c.addEventListener('keydown', (e) => {
+    if (SURF.mode !== '3d') return;
+    const k = { ArrowLeft:[-0.09, 0], ArrowRight:[0.09, 0], ArrowUp:[0, -0.06], ArrowDown:[0, 0.06] }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    rotate(k[0], k[1]);
+  });
+  resetBtn.addEventListener('click', () => {
+    cancelAnimationFrame(SURF.raf);
+    SURF.yaw = -0.32; SURF.pitch = 0.5;
+    drawSurface();
+  });
+  new ResizeObserver(() => { if (SURF.data) drawSurface(); }).observe(wrap);
+}
+
+function rotate(dy, dp) {
+  SURF.yaw = Math.max(-1.25, Math.min(1.25, SURF.yaw + dy));
+  SURF.pitch = Math.max(0.08, Math.min(1.05, SURF.pitch + dp));
+  drawSurface();
+}
+
+/* Inertia after a drag: eases to a stop. Never spins on its own. */
+function settle() {
+  const step = () => {
+    SURF.vy *= 0.9;
+    SURF.vp *= 0.9;
+    if (Math.abs(SURF.vy) < 0.0006 && Math.abs(SURF.vp) < 0.0006) return;
+    rotate(SURF.vy, SURF.vp);
+    SURF.raf = requestAnimationFrame(step);
+  };
+  SURF.raf = requestAnimationFrame(step);
+}
+
+function surfaceData(A) {
+  if (AG.surf.by === 'month') {
+    const M = A.months;
+    return {
+      cols:M.map((m) => monthLabel(m.key)),
+      full:M.map((m) => monthLabel(m.key) + (m.cover ? '' : ' (no session)')),
+      vals:CATS.map((c, i) => M.map((m) => (m.cover ? m.cats[i] : null))),
+      unit:'month'
+    };
+  }
+  return {
+    cols:A.L.map((x) => shortDay(x.end)),
+    full:A.L.map((x) => x.label),
+    vals:CATS.map((c, i) => A.L.map((x) => x.cats[i])),
+    unit:'session'
+  };
+}
+
+function renderSurface(A) {
+  const f = AG.figs.surf;
+  const narrow = SURF.wrap.clientWidth < 560;
+  if (!AG.surf.mode) AG.surf.mode = (narrow || reduceMotion.matches) ? 'heat' : '3d';
+  SURF.mode = AG.surf.mode;
+  setPressed(f.modeRow, SURF.mode);
+  setPressed(f.byRow, AG.surf.by);
+  f.reset.hidden = SURF.mode !== '3d';
+  const D = surfaceData(A);
+  const filled = D.vals[0].filter((v) => v != null).length;
+  f.note.textContent = '';
+  if (filled < 2) {
+    SURF.data = null;
+    setEmpty('surf', true,
+      D.cols.length ? `Needs at least 2 ${D.unit}s with data.` : 'No dated sessions in this range.',
+      D.cols.length ? 'Send another session from Fintech with Σ SUM.' : EMPTY_HOW);
+    return;
+  }
+  setEmpty('surf', false);
+  let max = 0;
+  D.vals.forEach((r) => r.forEach((v) => { if (v != null && v > max) max = v; }));
+  D.max = max || 1;
+  D.tot = D.vals.map((row) => row.reduce((t, v) => t + (v || 0), 0));
+  D.grow = A.growIdx;
+  SURF.data = D;
+  SURF.canvas.className = SURF.mode === '3d' ? 'rot' : '';
+  const per = AG.surf.by === 'month' ? 'Monthly amounts are each session\'s totals split by the days it covers in each month.' : 'Per session, in order of end date.';
+  f.note.append(
+    h('span', { text:`${per} Peak $${usd(cents(D.max), 2)}.` }),
+    D.grow >= 0 ? h('span', { class:'acc', text:` Red = rising fastest (${CATS[D.grow].label}).` }) : null
+  );
+  SURF.canvas.setAttribute('aria-label',
+    `${SURF.mode === '3d' ? '3D ribbons' : 'Heatmap'} of spending by category and ${D.unit}, ${D.cols.length} ${D.unit}s. ` +
+    (D.grow >= 0 ? `Rising fastest: ${CATS[D.grow].label}.` : 'No category rising.') + ' Full values are in the data table.');
+  setTable('surf', [D.unit === 'month' ? 'Month' : 'Session', ...CATS.map((c) => c.label)],
+    D.cols.map((_, j) => [D.full[j], ...D.vals.map((r) => (r[j] == null ? '—' : '$' + usd(cents(r[j]), 2)))]));
+  drawSurface();
+}
+
+function sizeCanvas() {
+  const r = SURF.wrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = Math.max(1, Math.round(r.width));
+  const H = Math.max(1, Math.round(r.height));
+  if (SURF.w !== W || SURF.h !== H || SURF.dpr !== dpr) {
+    SURF.canvas.width = W * dpr;
+    SURF.canvas.height = H * dpr;
+    SURF.w = W; SURF.h = H; SURF.dpr = dpr;
+  }
+  SURF.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  SURF.ctx.clearRect(0, 0, W, H);
+}
+
+function drawSurface() {
+  if (!SURF.data || SURF.wrap.hidden) return;
+  sizeCanvas();
+  if (SURF.mode === 'heat') drawHeat(); else draw3D();
+}
+
+function drawHeat() {
+  const D = SURF.data;
+  const g = SURF.ctx;
+  const W = SURF.w;
+  const H = SURF.h;
+  const left = Math.min(118, W * 0.32);
+  const top = 6;
+  const bottom = 34;
+  const cols = D.cols.length;
+  const cw = (W - left - 4) / cols;
+  const rh = (H - top - bottom) / CATS.length;
+  SURF.hits = [];
+  g.font = `11px ${FONT}`;
+  g.textBaseline = 'middle';
+  CATS.forEach((cat, i) => {
+    g.fillStyle = i === D.grow ? ACC : INK;
+    g.textAlign = 'left';
+    g.fillText(cat.label, 0, top + rh * i + rh / 2);
+    for (let j = 0; j < cols; j++) {
+      const v = D.vals[i][j];
+      const x = left + j * cw;
+      const y = top + rh * i;
+      if (v == null) {
+        g.fillStyle = '#f6f7f8';
+        g.fillRect(x, y, cw - 1, rh - 1);
+      } else {
+        const t = v / D.max;
+        const c = Math.round(255 - t * (255 - 11));
+        g.fillStyle = `rgb(${c},${Math.round(255 - t * (255 - 15))},${Math.round(255 - t * (255 - 26))})`;
+        g.fillRect(x, y, cw - 1, rh - 1);
+        if (cw >= 52) {
+          g.fillStyle = t > 0.5 ? '#ffffff' : INK;
+          g.textAlign = 'center';
+          g.fillText(money0(v), x + cw / 2, y + rh / 2);
+        }
+      }
+      if (i === D.grow) {
+        g.fillStyle = ACC;
+        g.fillRect(x, y + rh - 3, cw - 1, 2);
+      }
+      SURF.hits.push({ x:x + cw / 2, y:y + rh / 2, w:cw / 2, h:rh / 2, i, j });
+    }
+  });
+  g.fillStyle = MUT;
+  g.textAlign = 'left';
+  const ticks = cols <= 6 ? D.cols.map((_, j) => j) : [0, Math.floor((cols - 1) / 2), cols - 1];
+  ticks.forEach((j, k) => {
+    g.textAlign = k === 0 && ticks.length > 1 ? 'left' : (j === cols - 1 && ticks.length > 1 ? 'right' : 'center');
+    const x = g.textAlign === 'left' ? left + j * cw : g.textAlign === 'right' ? left + (j + 1) * cw : left + j * cw + cw / 2;
+    g.fillText(D.cols[j], x, H - bottom + 14);
+  });
+  g.textAlign = 'right';
+  g.fillText(D.unit === 'month' ? 'Month →' : 'Session end date →', W - 4, H - 6);
+}
+
+function draw3D() {
+  const D = SURF.data;
+  const g = SURF.ctx;
+  const W = SURF.w;
+  const H = SURF.h;
+  const cols = D.cols.length;
+  const rows = CATS.length;
+  const cy = Math.cos(SURF.yaw), sy = Math.sin(SURF.yaw);
+  const cp = Math.cos(SURF.pitch), sp = Math.sin(SURF.pitch);
+  const DEPTH = 0.62;
+  const HEIGHT = 1.05;
+  /* World: x across time [-1,1], z across categories [-DEPTH,DEPTH], y up [0,HEIGHT].
+     Project once at unit scale, then fit the whole box inside the frame so nothing clips at any angle. */
+  const Q = (x, y, z) => {
+    const rx = x * cy - z * sy;
+    const rz = x * sy + z * cy;
+    const ry = y * cp + rz * sp;
+    const dz = rz * cp - y * sp;
+    const f = 3.4 / (3.4 + dz);
+    return [rx * f, -ry * f, dz];
+  };
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  [-1, 1].forEach((x) => [0, HEIGHT].forEach((y) => [-DEPTH, DEPTH].forEach((z) => {
+    const q = Q(x, y, z);
+    x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+  })));
+  const padL = Math.min(112, W * 0.3), padR = 54, padT = 8, padB = 26;
+  const scale = Math.min((W - padL - padR) / (x1 - x0), (H - padT - padB) / (y1 - y0));
+  const ox = padL - x0 * scale + ((W - padL - padR) - (x1 - x0) * scale) / 2;
+  const oy = padT - y0 * scale + ((H - padT - padB) - (y1 - y0) * scale) / 2;
+  const P = (x, y, z) => { const q = Q(x, y, z); return [ox + q[0] * scale, oy + q[1] * scale, q[2]]; };
+  const X = (j) => (cols === 1 ? 0 : -1 + 2 * j / (cols - 1));
+  /* Largest category sits at the back so smaller ribbons in front never hide it. */
+  const rank = CATS.map((c, i) => i).sort((a, b) => D.tot[b] - D.tot[a]);
+  const zOf = [];
+  rank.forEach((ci, k) => { zOf[ci] = DEPTH - 2 * DEPTH * k / (rows - 1); });
+  const Z = (i) => zOf[i];
+  const Y = (v) => v / D.max * HEIGHT;
+
+  /* Floor */
+  g.lineWidth = 1;
+  g.strokeStyle = RULE;
+  g.beginPath();
+  [[-1, -DEPTH], [1, -DEPTH], [1, DEPTH], [-1, DEPTH]].forEach(([x, z], k) => {
+    const p = P(x, 0, z);
+    if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  });
+  g.closePath();
+  g.stroke();
+
+  /* Vertical scale on the back-left edge */
+  const step = niceStep(D.max / 4);
+  const back = P(-1, 0, -DEPTH)[2] > P(-1, 0, DEPTH)[2] ? -DEPTH : DEPTH;
+  g.font = `10px ${FONT}`;
+  g.fillStyle = MUT;
+  g.textBaseline = 'middle';
+  for (let v = step; v <= D.max * 1.0001; v += step) {
+    const a = P(-1, Y(v), back);
+    const b = P(1, Y(v), back);
+    g.strokeStyle = GRID;
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.textAlign = 'left';
+    const rp = a[0] > b[0] ? a : b;
+    g.fillText(money0(v), rp[0] + 4, rp[1]);
+  }
+
+  /* Ribbons, far to near */
+  const order = CATS.map((c, i) => i).sort((a, b) => P(0, 0, Z(b))[2] - P(0, 0, Z(a))[2]);
+  SURF.hits = [];
+  order.forEach((i) => {
+    const z = Z(i);
+    const vals = D.vals[i];
+    const color = i === D.grow ? ACC : CAT_SHADE[i];
+    let seg = [];
+    const flush = () => {
+      if (!seg.length) return;
+      if (seg.length === 1) {
+        const j = seg[0];
+        const a = P(X(j), 0, z), b = P(X(j), Y(vals[j]), z);
+        g.strokeStyle = color; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+      } else {
+        g.beginPath();
+        seg.forEach((j, k) => { const p = P(X(j), Y(vals[j]), z); if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+        for (let k = seg.length - 1; k >= 0; k--) { const p = P(X(seg[k]), 0, z); g.lineTo(p[0], p[1]); }
+        g.closePath();
+        g.globalAlpha = 0.82;
+        g.fillStyle = color === '#d1d5db' ? '#c4c8ce' : color;
+        g.fill();
+        g.globalAlpha = 1;
+        g.strokeStyle = i === D.grow ? ACC : INK;
+        g.lineWidth = 1.4;
+        g.beginPath();
+        seg.forEach((j, k) => { const p = P(X(j), Y(vals[j]), z); if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+        g.stroke();
+      }
+      seg = [];
+    };
+    for (let j = 0; j < cols; j++) {
+      if (vals[j] == null) flush();
+      else {
+        seg.push(j);
+        const p = P(X(j), Y(vals[j]), z);
+        SURF.hits.push({ x:p[0], y:p[1], w:14, h:14, i, j });
+      }
+    }
+    flush();
+  });
+
+  /* Direct labels at the left end of each ribbon, drawn last so no ribbon covers them */
+  g.font = `11px ${FONT}`;
+  g.textBaseline = 'middle';
+  g.textAlign = 'right';
+  CATS.forEach((cat, i) => {
+    const lp = P(-1, 0, Z(i));
+    g.lineWidth = 3;
+    g.strokeStyle = '#ffffff';
+    g.strokeText(cat.label, lp[0] - 6, lp[1]);
+    g.fillStyle = i === D.grow ? ACC : INK;
+    g.fillText(cat.label, lp[0] - 6, lp[1]);
+  });
+
+  /* Time labels along the front edge */
+  const front = back === -DEPTH ? DEPTH : -DEPTH;
+  g.fillStyle = MUT;
+  g.font = `10px ${FONT}`;
+  g.textAlign = 'center';
+  g.textBaseline = 'top';
+  const ticks = cols <= 4 ? D.cols.map((_, j) => j) : [0, Math.floor((cols - 1) / 2), cols - 1];
+  ticks.forEach((j) => { const p = P(X(j), 0, front); g.fillText(D.cols[j], p[0], p[1] + 6); });
+}
+
+function hoverAt(e) {
+  const D = SURF.data;
+  if (!D) return;
+  const r = SURF.canvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  let best = null;
+  let bd = Infinity;
+  SURF.hits.forEach((t) => {
+    const dx = Math.abs(x - t.x);
+    const dy = Math.abs(y - t.y);
+    if (dx <= t.w + 6 && dy <= t.h + 6) {
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = t; }
+    }
+  });
+  const tip = SURF.tip;
+  if (!best) { tip.hidden = true; return; }
+  const v = D.vals[best.i][best.j];
+  tip.textContent = `${CATS[best.i].label} · ${D.full[best.j]} · ${v == null ? 'no session' : '$' + usd(cents(v), 2)}`;
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(SURF.w - tw, best.x - tw / 2)) + 'px';
+  tip.style.top = Math.max(0, best.y - 38) + 'px';
+}
+
+/* ---------- Render orchestration ---------- */
+
+function renderAgg() {
+  if (AG.view !== 'agg' || $('main').hidden || !AG.built) return;
+  const A = getAgg();
+  renderRangeLine(A);
+  renderHeads(A);
+  renderWarnings(A);
+  renderNet(A);
+  renderCum(A);
+  renderIvs(A);
+  renderCats(A);
+  renderSurface(A);
+  renderStack(A);
+  renderBurn(A);
+  renderTrio(A);
+  renderHist(A);
+  if (AG.ecState === 'ready' && !AG.revealed) AG.revealed = true;
+  if (!AG.revealedDom) {
+    AG.revealedDom = true;
+    $('v-agg').classList.add('reveal');
+  }
+  AG.dirty = false;
+}
+
+/* ---------- Views ---------- */
+
+function showView(v) {
+  AG.view = v;
+  ['agg', 'ses'].forEach((k) => {
+    const t = $('v-' + k + '-t');
+    t.setAttribute('aria-selected', String(k === v));
+    t.tabIndex = k === v ? 0 : -1;
+    $('v-' + k).hidden = k !== v;
+  });
+  if (v === 'agg') {
+    renderAgg();
+    Object.values(AG.charts).forEach((c) => c.resize());
+  } else {
+    renderSesList();
+  }
+}
+
+function openSession(id) {
+  if (!sessions.some((s) => s.id === id)) return;
+  curId = id;
+  $('pick').value = id;
+  showView('ses');
+  show('data');
+  $('pick').scrollIntoView({ block:'start', behavior:reduceMotion.matches ? 'auto' : 'smooth' });
+  $('t-data').focus({ preventScroll:true });
+}
+
+/* ---------- Sessions view: list, search, sort, export, delete ---------- */
+
+function buildSesTools() {
+  const box = $('ses-tools');
+  if (box.dataset.built) return;
+  box.dataset.built = '1';
+  const q = h('input', { type:'search', id:'s-q', placeholder:'Search dates, names, goal, notes', 'aria-label':'Search sessions', maxlength:'100' });
+  const sort = h('select', { id:'s-sort', 'aria-label':'Sort sessions' },
+    h('option', { value:'new', text:'Newest first' }),
+    h('option', { value:'old', text:'Oldest first' }),
+    h('option', { value:'hi', text:'True net, high to low' }),
+    h('option', { value:'lo', text:'True net, low to high' })
+  );
+  q.addEventListener('input', debounceAgg(() => { AG.q = q.value.trim().toLowerCase(); renderSesList(); }, 120));
+  sort.addEventListener('change', () => { AG.sort = sort.value; renderSesList(); });
+  const bJson = h('button', { type:'button', class:'btn', id:'x-json', text:'Export JSON' });
+  const bCsv = h('button', { type:'button', class:'btn', id:'x-csv', text:'Export CSV (sessions)' });
+  const bCsvE = h('button', { type:'button', class:'btn', id:'x-csve', text:'Export CSV (entries)' });
+  bJson.addEventListener('click', exportJSON);
+  bCsv.addEventListener('click', exportSessionsCSV);
+  bCsvE.addEventListener('click', exportEntriesCSV);
+  box.append(
+    h('div', { class:'tools' }, q, sort),
+    h('div', { class:'exports', role:'group', 'aria-label':'Export every saved session' }, bJson, bCsv, bCsvE),
+    h('p', { class:'scount', id:'s-count', 'aria-live':'polite' }),
+    h('ul', { class:'slist', id:'s-list' }),
+    h('p', { class:'snote', id:'s-note', role:'status' })
+  );
+}
+
+function debounceAgg(fn, ms) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+function renderSesList() {
+  const ul = $('s-list');
+  if (!ul) return;
+  const qq = AG.q;
+  let L = AG.all.filter((x) => !qq || x.hay.includes(qq));
+  const key = (x) => (x.dated ? x.end.getTime() : x.savedMs);
+  if (AG.sort === 'new') L.sort((a, b) => key(b) - key(a));
+  else if (AG.sort === 'old') L.sort((a, b) => key(a) - key(b));
+  else if (AG.sort === 'hi') L.sort((a, b) => b.net - a.net);
+  else L.sort((a, b) => a.net - b.net);
+  $('s-count').textContent = qq
+    ? `${L.length} of ${plural(AG.all.length, 'session', 'sessions')} match`
+    : plural(AG.all.length, 'session', 'sessions') + ' saved';
+  ul.textContent = '';
+  L.forEach((x) => {
+    const open = h('button', { type:'button', class:'sopen', 'aria-current':String(x.id === curId) },
+      h('span', { class:'sl-d', text:x.label }),
+      h('span', { class:'sl-n' + (x.net < 0 ? ' acc' : ''), text:signed(x.net) }),
+      h('span', { class:'sl-m', text:`${x.dated ? plural(x.calDays, 'day', 'days') + ' · ' : ''}${plural(x.entryCount, 'entry', 'entries')} · saved ${saved(x.s)}` })
+    );
+    open.addEventListener('click', () => openSession(x.id));
+    const del = h('button', { type:'button', class:'sdel', text:'Delete', 'aria-label':`Delete session ${x.label}` });
+    del.addEventListener('click', () => deleteSession(x));
+    ul.append(h('li', null, open, del));
+  });
+}
+
+async function deleteSession(x) {
+  const u = auth.currentUser;
+  if (!u) return;
+  if (!confirm(`Delete the session ${x.label}?\n\nIt will be removed from Aggregate permanently.`)) return;
+  if (!confirm(`This cannot be undone. Delete ${x.label} forever?\n\nSending these dates from Fintech again counts as a new session (one new session per day).`)) return;
+  const note = $('s-note');
+  try {
+    await deleteDoc(doc(db, 'users', u.uid, 'sessions', x.id));
+    note.textContent = `Deleted ${x.label}.`;
+  } catch (err) {
+    console.error('Delete failed:', err);
+    note.textContent = "Couldn't delete. You may be offline, or your Firestore rules don't allow deletes. Nothing was removed.";
+  }
+}
+
+/* Firestore Timestamps -> ISO strings so the export is plain, portable JSON. */
+function plainData(v) {
+  if (v && typeof v.toDate === 'function') return v.toDate().toISOString();
+  if (Array.isArray(v)) return v.map(plainData);
+  if (v && typeof v === 'object') {
+    const o = {};
+    Object.keys(v).forEach((k) => { o[k] = plainData(v[k]); });
+    return o;
+  }
+  return v;
+}
+
+const CSV_TRIGGER = /^[=+\-@\t\r]/;
+const csvText = (v) => {
+  let s = v == null ? '' : String(v);
+  if (CSV_TRIGGER.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+const csvNum = (v) => (v == null || v === '' || !Number.isFinite(+v) ? '' : cents(v).toFixed(2));
+
+function download(name, mime, text) {
+  const url = URL.createObjectURL(new Blob([text], { type:mime }));
+  const a = h('a', { href:url, download:name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('s-note').textContent = `Saved ${name}.`;
+}
+
+const stamp = () => isoDay(new Date());
+
+function exportJSON() {
+  const data = {
+    schema:'sigma.aggregate.export.v1',
+    exportedAt:new Date().toISOString(),
+    account:auth.currentUser ? auth.currentUser.email || null : null,
+    sessionSchema:'fintech.session.v1 (as written by Fintech Σ SUM)',
+    count:sessions.length,
+    sessions:sessions.map((s) => plainData(s))
+  };
+  download(`Sigma Aggregate sessions ${stamp()}.json`, 'application/json', JSON.stringify(data, null, 2));
+}
+
+function exportSessionsCSV() {
+  const head = ['session_id','start','end','days_fintech','days_calendar','saved_at','spendable_income','out_of_pocket',
+    'bank_initiated','est_gas','est_groceries','total_spent','true_net','burn_per_day','entries'];
+  const rows = AG.all.slice().sort((a, b) => (a.dated ? a.end : 0) - (b.dated ? b.end : 0)).map((x) => [
+    csvText(x.id), x.dated ? isoDay(x.start) : '', x.dated ? isoDay(x.end) : '', x.fDays || '', x.calDays || '',
+    x.savedMs ? new Date(x.savedMs).toISOString() : '',
+    csvNum(x.income), ...x.cats.map(csvNum), csvNum(x.spent), csvNum(x.net), csvNum(x.burn), String(x.entryCount)
+  ].join(','));
+  download(`Sigma Aggregate sessions ${stamp()}.csv`, 'text/csv;charset=utf-8', [head.join(','), ...rows].join('\n') + '\n');
+}
+
+function exportEntriesCSV() {
+  const lists = [['outOfPocket','out_of_pocket'],['bankInitiated','bank_initiated'],['fillUps','fill_ups'],
+    ['bankReconciliation','bank_reconciliation'],['groceryBudget','grocery_budget']];
+  const out = ['session_id,session_start,session_end,list,entry_id,date,name,amount,status'];
+  AG.all.forEach((x) => {
+    const E = x.s.entries || {};
+    lists.forEach(([k, name]) => {
+      list(E[k]).forEach((e) => {
+        if (!e) return;
+        out.push([csvText(x.id), x.dated ? isoDay(x.start) : '', x.dated ? isoDay(x.end) : '', name,
+          csvText(e.id), DAY.test(e.date || '') ? e.date : '', csvText(e.name), csvNum(e.amount), csvText(e.status)].join(','));
+      });
+    });
+  });
+  download(`Sigma Aggregate entries ${stamp()}.csv`, 'text/csv;charset=utf-8', out.join('\n') + '\n');
+}
+
+/* ---------- Hooks called from the existing auth + snapshot code ---------- */
+
+function aggOnSessions() {
+  AG.all = sessions.map(derive);
+  AG.dated = AG.all.filter((x) => x.dated).sort((a, b) => a.end - b.end || a.start - b.start || (a.id < b.id ? -1 : 1));
+  AG.undated = AG.all.filter((x) => !x.dated);
+  AG.cache.clear();
+  AG.dirty = true;
+  if (!sessions.length) return;
+  buildAgg();
+  buildSesTools();
+  loadECharts();
+  if (AG.view === 'agg') renderAgg(); else renderSesList();
+}
+
+function aggReset() {
+  AG.all = []; AG.dated = []; AG.undated = [];
+  AG.cache.clear();
+  AG.q = '';
+  const q = $('s-q');
+  if (q) q.value = '';
+  showViewQuiet('agg');
+}
+
+function showViewQuiet(v) {
+  AG.view = v;
+  ['agg', 'ses'].forEach((k) => {
+    const t = $('v-' + k + '-t');
+    t.setAttribute('aria-selected', String(k === v));
+    t.tabIndex = k === v ? 0 : -1;
+    $('v-' + k).hidden = k !== v;
+  });
+}
+
+$('v-agg-t').addEventListener('click', () => showView('agg'));
+$('v-ses-t').addEventListener('click', () => showView('ses'));
+document.querySelector('.views').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const v = AG.view === 'agg' ? 'ses' : 'agg';
+  showView(v);
+  $('v-' + v + '-t').focus();
+});
+$('pick').addEventListener('change', () => renderSesList());
 </script>
+
 </body>
 </html>
