@@ -3,9 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jaWun5z5FBcwOjFsZ/VM/ODx7KarZtrJwhLYLRytd+U=' https://www.gstatic.com https://apis.google.com; style-src 'sha256-bLOkIHx9+hF1sxM6rdKbIVQyblFT+sSKG+ywSY3Z++4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://www.jstafki.com data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://training-jstafki.firebaseapp.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Today's Split</title>
-<link rel="icon" type="image/png" href="https://www.jstafki.com/assets/pec.png">
-<link rel="apple-touch-icon" href="https://www.jstafki.com/assets/pec.png">
+<meta name="description" content="Set your weekly training split, see what you're training today, and log your lifts for each day. Sign in with Google to save and sync.">
+<link rel="canonical" href="https://www.jstafki.com/training/">
+<meta name="theme-color" content="#EFEDE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181511" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="48x48" href="https://www.jstafki.com/training/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.jstafki.com/training/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jstafki.com">
+<meta property="og:title" content="Today's Split">
+<meta property="og:description" content="Set your weekly training split, see what you're training today, and log your lifts for each day. Sign in with Google to save and sync.">
+<meta property="og:url" content="https://www.jstafki.com/training/">
+<meta property="og:image" content="https://www.jstafki.com/training/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Today's Split: a weekly training split with day tabs and a lift log.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Today's Split">
+<meta name="twitter:description" content="Set your weekly training split, see what you're training today, and log your lifts for each day. Sign in with Google to save and sync.">
+<meta name="twitter:image" content="https://www.jstafki.com/training/og.png">
+<meta name="twitter:image:alt" content="Today's Split: a weekly training split with day tabs and a lift log.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{
@@ -13,6 +33,7 @@
   --bg:#EFEDE7; --surface:#E6E2D8; --text:#211E1A; --text-muted:#5C554A; --border:#D9D3C6;
   --accent:#B8402A; --accent-small:#93321F; --accent-contrast:#FFFFFF; --accent-soft:rgba(184,64,42,.12);
   --rest:#4C6771; --rest-small:#374D55; --rest-contrast:#FFFFFF; --rest-soft:rgba(76,103,113,.12);
+  --toast-accent:#E37A4C;
   --font-display:'Bebas Neue','Oswald',Impact,sans-serif;
   --font-body:'Archivo','Helvetica Neue',Arial,sans-serif;
   --font-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
@@ -22,12 +43,14 @@
     --bg:#181511; --surface:#221D17; --text:#F3EEE6; --text-muted:#A79E92; --border:#3A3126;
     --accent:#E37A4C; --accent-small:#E37A4C; --accent-contrast:#1B0F08; --accent-soft:rgba(227,122,76,.16);
     --rest:#86A9B6; --rest-small:#86A9B6; --rest-contrast:#12191C; --rest-soft:rgba(134,169,182,.16);
+    --toast-accent:#93321F;
   }
 }
 :root[data-theme="dark"]{
   --bg:#181511; --surface:#221D17; --text:#F3EEE6; --text-muted:#A79E92; --border:#3A3126;
   --accent:#E37A4C; --accent-small:#E37A4C; --accent-contrast:#1B0F08; --accent-soft:rgba(227,122,76,.16);
   --rest:#86A9B6; --rest-small:#86A9B6; --rest-contrast:#12191C; --rest-soft:rgba(134,169,182,.16);
+  --toast-accent:#93321F;
 }
 *{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
@@ -126,6 +149,26 @@ button:active{ transform:scale(.97); }
 .err{ margin:10px 0 0; font-size:14px; color:var(--accent-small); }
 .err:empty{ display:none; }
 
+/* sync status, backup, undo toast */
+.sync{ margin:-14px 0 0; font:600 11px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.sync:empty{ display:none; }
+.sync[data-state="offline"]{ color:var(--rest-small); }
+.backup{ border-top:1px solid var(--border); padding-top:18px; }
+.backup[hidden]{ display:none; }
+.backup .log-title{ margin-bottom:6px; }
+.backup-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+body:has(.toast:not([hidden])) .page{ padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)); }
+.toast{ position:fixed; z-index:30; left:max(16px,env(safe-area-inset-left,0px)); right:max(16px,env(safe-area-inset-right,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); max-width:448px; margin-inline:auto; display:flex; align-items:center; gap:12px; background:var(--text); color:var(--bg); border-radius:10px; padding:4px 4px 4px 16px; box-shadow:0 10px 24px -12px rgba(0,0,0,.6); overflow:hidden; }
+.toast[hidden]{ display:none; }
+.toast-text{ flex:1; min-width:0; font:600 14px/1.3 var(--font-body); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.toast-btn{ appearance:none; border:0; background:transparent; color:var(--toast-accent); font:700 13px var(--font-body); letter-spacing:.1em; text-transform:uppercase; min-height:44px; min-width:72px; padding:0 14px; border-radius:8px; cursor:pointer; }
+.toast-btn[hidden]{ display:none; }
+.toast-btn:focus-visible{ outline:2px solid var(--toast-accent); outline-offset:-2px; }
+.toast-clock{ position:absolute; left:0; bottom:0; width:100%; height:3px; background:var(--toast-accent); transform-origin:left; }
+@media (prefers-reduced-motion:no-preference){
+  .toast.run .toast-clock{ animation:clock var(--toast-ms,8000ms) linear forwards; }
+  @keyframes clock{ to{ transform:scaleX(0); } }
+}
 @media (max-width:360px){ .row{ grid-template-columns:1fr 72px 40px; gap:6px; } .opts{ grid-template-columns:1fr; } }
 @media (min-width:640px){
   .page{ max-width:640px; gap:26px; padding-top:calc(36px + env(safe-area-inset-top,0px)); }
@@ -152,14 +195,26 @@ button:active{ transform:scale(.97); }
     </div>
   </header>
   <p class="msg" id="msg" role="status"></p>
+  <p class="sync" id="sync" role="status"></p>
 
   <nav class="day-tabs" id="tabs" role="tablist" aria-label="Choose a day"></nav>
   <main class="panels" id="panels"></main>
+  <section class="backup" id="backup" aria-labelledby="backup-title" hidden>
+    <h2 class="log-title" id="backup-title">Backup</h2>
+    <p class="hint">Save a copy of your split and lifts. Importing a JSON backup replaces what's here, and you can undo it.</p>
+    <div class="backup-actions">
+      <button type="button" class="gate-btn ghost" id="export-json">Export JSON</button>
+      <button type="button" class="gate-btn ghost" id="export-csv">Export CSV</button>
+      <button type="button" class="gate-btn ghost" id="import">Import JSON</button>
+    </div>
+  </section>
 </div>
 
 <div class="wrap" id="ob" hidden>
   <div class="sheet" id="ob-sheet" role="dialog" aria-modal="true" aria-labelledby="ob-title"></div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="toast-text" id="toast-text"></span><button type="button" class="toast-btn" id="toast-undo">Undo</button><span class="toast-clock" aria-hidden="true"></span></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
 
 <script type="module">
 /* ---- Firebase: paste your project's web config here ---- */
@@ -174,7 +229,7 @@ const firebaseConfig = {
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
 const setMsg = t => { $('#msg').textContent = t; };
 const two = n => String(n).padStart(2, '0');
@@ -216,7 +271,7 @@ function renderWeek() {
   const train = W.filter(d => plan.days[d]);
   let n = 0;
   const c = plan.cardio || {};
-  const cardio = c.on ? `<div class="console"><div class="console-label"><span class="console-eyebrow">Cardio Finisher</span><span class="console-name">${esc(c.name)}</span></div>${c.min ? `<span class="console-time">${two(c.min)}:00</span>` : ''}</div>` : '';
+  const cardio = c.on ? `<div class="console"><div class="console-label"><span class="console-eyebrow">Cardio Finisher</span><span class="console-name">${esc(c.name)}</span></div>${c.min ? `<span class="console-time">${esc(two(c.min))}:00</span>` : ''}</div>` : '';
   $('#tabs').innerHTML = W.map(d => {
     const rest = !plan.days[d];
     return `<button type="button" class="tab${d === todayIndex ? ' is-today' : ''}" id="tab-${d}" data-day="${d}" data-kind="${rest ? 'rest' : 'train'}" role="tab" aria-selected="false" aria-controls="panel-${d}">${ABBR[d]}</button>`;
@@ -237,8 +292,11 @@ $('#tabs').addEventListener('click', e => {
 
 /* ---- Lift log: { "1": [{id, n, w}], ... } ---- */
 let user = null, ready = false, loaded = false, log = {}, timer = null, fb = null, auth = null, db = null, unsub = null;
+let pending = false, lastSig = null, wasOffline = !navigator.onLine, toastTimer = null, toastUndo = null;
+const UNDO_MS = 8000;
 
 function renderRows() {
+  $('#backup').hidden = !(user && loaded);
   $$('.log').forEach(box => {
     const ul = $('.rows', box), items = log[box.dataset.day] || [];
     $('.add', box).hidden = !(user && loaded);
@@ -249,25 +307,158 @@ function renderRows() {
       return;
     }
     ul.innerHTML = items.length
-      ? items.map(x => `<li class="row" data-id="${x.id}"><input class="f f-name" data-k="n" value="${esc(x.n)}" placeholder="Exercise" aria-label="Exercise name" autocomplete="off"><input class="f f-wt" data-k="w" value="${esc(x.w)}" placeholder="lb" inputmode="decimal" aria-label="Weight in pounds" autocomplete="off"><button type="button" class="del" data-act="del" aria-label="Delete exercise">&times;</button></li>`).join('')
+      ? items.map(x => `<li class="row" data-id="${esc(x.id)}"><input class="f f-name" data-k="n" value="${esc(x.n)}" placeholder="Exercise" aria-label="Exercise name" autocomplete="off"><input class="f f-wt" data-k="w" value="${esc(x.w)}" placeholder="lb" inputmode="decimal" aria-label="Weight in pounds" autocomplete="off"><button type="button" class="del" data-act="del" aria-label="Delete exercise">&times;</button></li>`).join('')
       : `<li><p class="hint">Nothing logged yet. Tap + to add a lift.</p></li>`;
   });
 }
 
+/* ---- Save: debounced whole-doc write, flushed when the page is hidden ---- */
+const payload = () => clone({ days: log, plan: onboarded ? plan : null });
+function write() {
+  clearTimeout(timer);
+  timer = null;
+  if (!user || !db || !loaded) return;
+  const data = payload();
+  lastSig = JSON.stringify(data);
+  fb.setDoc(fb.doc(db, 'users', user.uid, 'split', 'log'), data)
+    .then(() => setMsg(''), () => setMsg('Could not save your log. Check your connection and Firestore rules.'));
+  renderSync();
+}
 function save() {
   if (!user || !db || !loaded) return;
   clearTimeout(timer);
-  timer = setTimeout(async () => {
-    timer = null;
-    try {
-      await fb.setDoc(fb.doc(db, 'users', user.uid, 'split', 'log'), { days: log, plan: onboarded ? plan : null });
-      setMsg('');
-    } catch (e) {
-      setMsg('Could not save your log. Check your connection and Firestore rules.');
-    }
-  }, 500);
+  timer = setTimeout(write, 500);
 }
-
+function flush() { if (timer) write(); }
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+/* ---- Sync status (offline writes queue in the local cache) ---- */
+function renderSync() {
+  const el = $('#sync');
+  if (!user || !loaded) { el.textContent = ''; return; }
+  if (!navigator.onLine) {
+    el.dataset.state = 'offline';
+    el.textContent = 'Offline \u00b7 lifts save on this device';
+    return;
+  }
+  el.dataset.state = '';
+  if (wasOffline && !pending && !timer) wasOffline = false;
+  el.textContent = wasOffline ? 'Back online \u00b7 syncing' : '';
+}
+addEventListener('offline', () => { wasOffline = true; renderSync(); });
+addEventListener('online', renderSync);
+/* ---- Undo toast ---- */
+function showToast(text, undo) {
+  const t = $('#toast');
+  clearTimeout(toastTimer);
+  toastUndo = undo || null;
+  $('#toast-text').textContent = text;
+  $('#toast-undo').hidden = !undo;
+  t.style.setProperty('--toast-ms', UNDO_MS + 'ms');
+  t.hidden = false;
+  t.classList.remove('run');
+  void t.offsetWidth;
+  t.classList.add('run');
+  toastTimer = setTimeout(hideToast, UNDO_MS);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  toastTimer = null;
+  toastUndo = null;
+  $('#toast').hidden = true;
+}
+$('#toast-undo').addEventListener('click', () => { const u = toastUndo; hideToast(); if (u) u(); });
+$('#toast').addEventListener('focusin', () => clearTimeout(toastTimer));
+$('#toast').addEventListener('focusout', () => { if (!$('#toast').hidden) toastTimer = setTimeout(hideToast, 3000); });
+/* ---- Backup: JSON export/import (lossless), CSV export ---- */
+const stamp = () => { const t = new Date(); return `${t.getFullYear()}-${two(t.getMonth() + 1)}-${two(t.getDate())}`; };
+function download(name, type, text) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportJSON() {
+  if (!user || !loaded) return;
+  const { days, plan: p } = payload();
+  download(`todays-split-${stamp()}.json`, 'application/json',
+    JSON.stringify({ app: 'todays-split', schema: 1, exportedAt: new Date().toISOString(), days, plan: p }, null, 2));
+}
+function exportCSV() {
+  if (!user || !loaded) return;
+  const cell = v => {
+    let t = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  };
+  const rows = [['Day', 'Focus', 'Exercise', 'Weight (lb)']];
+  W.forEach(d => (log[d] || []).forEach(x => rows.push([FULL[d], onboarded ? (plan.days[d] || 'Rest') : '', x.n, x.w])));
+  download(`todays-split-${stamp()}.csv`, 'text/csv', '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n') + '\r\n');
+}
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const str = (v, max) => {
+  if (v == null) return '';
+  if (typeof v !== 'string' && typeof v !== 'number') throw new Error('a field has an unexpected type');
+  return String(v).slice(0, max);
+};
+function parseBackup(o) {
+  if (!isObj(o)) throw new Error('the file is not a backup object');
+  if (o.app !== undefined && o.app !== 'todays-split') throw new Error('this backup is from a different app');
+  if (o.schema !== undefined && o.schema !== 1) throw new Error('this backup uses a newer format than this page');
+  if (!isObj(o.days)) throw new Error('the lift log is missing');
+  const days = {};
+  for (const [k, list] of Object.entries(o.days)) {
+    if (!/^[0-6]$/.test(k)) throw new Error('the lift log has an unknown day');
+    if (!Array.isArray(list)) throw new Error('a lift list is malformed');
+    const seen = new Set();
+    days[k] = list.slice(0, 500).map(x => {
+      if (!isObj(x)) throw new Error('a lift entry is malformed');
+      const id = typeof x.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x.id) && !seen.has(x.id) ? x.id : uid();
+      seen.add(id);
+      return { id, n: str(x.n, 1000), w: str(x.w, 100) };
+    });
+  }
+  let p = null;
+  if (o.plan != null) {
+    if (!isObj(o.plan) || !isObj(o.plan.days)) throw new Error('the split is malformed');
+    const c = isObj(o.plan.cardio) ? o.plan.cardio : {};
+    const m = c.min === '' || c.min == null ? '' : Math.min(180, Math.max(1, parseInt(c.min, 10) || 1));
+    p = { days: Object.fromEntries(W.map(d => [d, str(o.plan.days[d], 100)])), cardio: { on: c.on === true, name: str(c.name, 100), min: m } };
+  }
+  return { days, plan: p };
+}
+function applyState(st) {
+  log = st.log; plan = st.plan; onboarded = st.onboarded;
+  $('#edit').hidden = !onboarded;
+  closeOb();
+  renderWeek();
+  write();
+  if (!onboarded) openOb(false);
+}
+async function importFile(file) {
+  if (!user || !loaded) return setMsg('Sign in before importing a backup.');
+  if (file.size > 2e6) return setMsg('Import failed: that file is too large to be a Today\'s Split backup.');
+  let data;
+  try { data = parseBackup(JSON.parse(await file.text())); }
+  catch (e) { return setMsg('Import failed: ' + (e instanceof SyntaxError ? 'the file is not valid JSON' : e.message) + '.'); }
+  const prev = { log: clone(log), plan: clone(plan), onboarded }, owner = user.uid;
+  setMsg('');
+  applyState({ log: data.days, plan: data.plan || mk(TPL.classic[2]), onboarded: !!data.plan });
+  showToast('Backup restored', () => { if (user && user.uid === owner) applyState(prev); });
+}
+function pickImport() {
+  if (!user || !loaded) return setMsg('Sign in before importing a backup.');
+  $('#import-file').click();
+}
+$('#import-file').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (f) importFile(f);
+});
+$('#export-json').addEventListener('click', exportJSON);
+$('#export-csv').addEventListener('click', exportCSV);
+$('#import').addEventListener('click', pickImport);
 async function signIn() {
   if (!fb) return setMsg('Firebase has not loaded yet.');
   try {
@@ -293,8 +484,21 @@ document.addEventListener('click', e => {
     if (last) last.focus();
   } else if (b.dataset.act === 'del') {
     const id = b.closest('.row').dataset.id;
-    log[d] = log[d].filter(x => x.id !== id);
+    const i = log[d].findIndex(x => x.id === id);
+    if (i < 0) return;
+    const [item] = log[d].splice(i, 1);
     renderRows(); save();
+    if (!String(item.n ?? '').trim() && !String(item.w ?? '').trim()) return;
+    const owner = user.uid;
+    showToast('Removed ' + (String(item.n ?? '').trim() || 'lift'), () => {
+      if (!user || user.uid !== owner) return;
+      const arr = log[d] = log[d] || [];
+      if (arr.some(x => x.id === item.id)) return;
+      arr.splice(Math.min(i, arr.length), 0, item);
+      renderRows(); save();
+      const back = $$('.row', box).find(r => r.dataset.id === item.id);
+      if (back) $('.del', back).focus();
+    });
   }
 });
 
@@ -322,7 +526,7 @@ function renderOb() {
   if (ob.step === 0) {
     sheet.innerHTML = dots + `<h2 class="ob-h" id="ob-title">What are you training?</h2><p class="hint">Pick the split you follow. You can change any day on the next step.</p>
       <div class="opts" role="radiogroup" aria-label="Training split">${Object.entries(TPL).map(([k, [n, d]]) => `<label class="opt"><input type="radio" name="tpl" value="${k}"${ob.tpl === k ? ' checked' : ''}><b>${n}</b><span>${d}</span></label>`).join('')}</div>
-      <div class="ob-actions"><button type="button" class="gate-btn" data-ob="next">Continue</button></div>`;
+      <div class="ob-actions"><button type="button" class="gate-btn ghost" data-ob="restore">Restore backup</button><button type="button" class="gate-btn" data-ob="next">Continue</button></div>`;
   } else {
     const dr = ob.draft, c = dr.cardio;
     sheet.innerHTML = dots + `<h2 class="ob-h" id="ob-title">Set your week</h2><p class="hint">Name what you train each day. Leave a day empty or tap Rest to take it off.</p>
@@ -363,6 +567,7 @@ sheet.addEventListener('click', e => {
   if (a === 'next') { ob.step = 1; renderOb(); }
   else if (a === 'back') { ob.step = 0; ob.tpl = ob.tpl || 'classic'; renderOb(); }
   else if (a === 'close') closeOb();
+  else if (a === 'restore') pickImport();
   else if (a === 'rest') {
     ob.draft.days[b.dataset.d] = '';
     const inp = $(`.f[data-d="${b.dataset.d}"]`, sheet); inp.value = '';
@@ -381,11 +586,16 @@ $('#ob').addEventListener('click', e => { if (e.target.id === 'ob' && ob.edit) c
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ob').hidden && ob.edit) closeOb(); });
 
 $('#edit').addEventListener('click', () => openOb(true));
-$('#auth').addEventListener('click', () => (user ? fb.signOut(auth) : signIn()));
+$('#auth').addEventListener('click', () => {
+  if (!user) return signIn();
+  flush();
+  fb.signOut(auth).catch(e => setMsg('Sign-out did not finish (' + (e.code || e.message) + '). Close other tabs of this site and try again.'));
+});
 renderWeek();
 
 /* ---- Firebase load (UI above keeps working if this fails) ---- */
-const G = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const FIREBASE_VERSION = '13.5.1';
+const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 try {
   const [app, au, fs] = await Promise.all([
     import(G + 'firebase-app.js'), import(G + 'firebase-auth.js'), import(G + 'firebase-firestore.js')
@@ -393,10 +603,17 @@ try {
   fb = Object.assign({}, app, au, fs);
   const fapp = fb.initializeApp(firebaseConfig);
   auth = fb.getAuth(fapp);
-  db = fb.getFirestore(fapp);
+  try {
+    db = fb.initializeFirestore(fapp, { localCache: fb.persistentLocalCache({ tabManager: fb.persistentMultipleTabManager() }) });
+  } catch (e) {
+    db = fb.getFirestore(fapp);
+  }
 
   fb.onAuthStateChanged(auth, u => {
+    clearTimeout(timer); timer = null;
     user = u; ready = true; loaded = false; onboarded = false; log = {};
+    pending = false; lastSig = null;
+    hideToast(); renderSync();
     plan = mk(TPL.classic[2]);
     if (unsub) { unsub(); unsub = null; }
     closeOb();
@@ -404,17 +621,23 @@ try {
     $('#edit').hidden = true;
     renderWeek();
     if (!u) return;
-    unsub = fb.onSnapshot(fb.doc(db, 'users', u.uid, 'split', 'log'), snap => {
+    unsub = fb.onSnapshot(fb.doc(db, 'users', u.uid, 'split', 'log'), { includeMetadataChanges: true }, snap => {
+      pending = snap.metadata.hasPendingWrites;
+      renderSync();
       if (snap.metadata.hasPendingWrites || timer) return;
       if (!snap.exists() && snap.metadata.fromCache) return;
       const data = snap.exists() ? snap.data() : {};
       const first = !loaded;
+      const sig = JSON.stringify({ days: data.days || {}, plan: data.plan || null });
+      if (!first && sig === lastSig) return;
       if (!first && document.activeElement && document.activeElement.closest('.row')) return;
+      lastSig = sig;
       log = data.days || {};
       loaded = true;
       if (data.plan && data.plan.days) { plan = data.plan; onboarded = true; }
       $('#edit').hidden = !onboarded;
       renderWeek();
+      renderSync();
       if (first && !onboarded) openOb(false);
     }, () => setMsg('Could not load your log. Check your Firestore rules.'));
   });
