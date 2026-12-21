@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UIjxyHJy6ydZvE2jyyyJ0tQ2LIe5PGv/WDqsDS3mCFU=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-1PFyUOhmD2TkrLNGxYb0lWMc7guXobks/fkeYFeFfNU='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aSAzpmZu5Ddppzm03IL0PUqfjQs/URTthlrYWGSJe+c=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-lfW1JYsKOZ5lRCt/F36GHx6B82d/wg/qwD6vMSSeTYc='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -65,6 +65,16 @@ button,input{font:inherit;color:inherit;border-radius:0}
 .qh h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
 .lead{font-size:clamp(44px,8vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.02}
 .verdict{font-size:17px;margin-top:10px}
+.cents{color:#9333ea;background:linear-gradient(90deg,#7c3aed,#a855f7 50%,#d946ef);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tip{position:relative;display:inline-block;vertical-align:baseline}
+.tip-b{min-width:32px;min-height:32px;padding:0 4px;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--ink2)}
+.tip-b:hover,.tip.on .tip-b{color:#000}
+.tip-p{display:none;position:absolute;left:0;top:100%;z-index:5;width:min(320px,calc(100vw - 40px));padding:10px 12px;border:1px solid #000;background:#fff;font-size:13px;line-height:1.45;color:var(--ink2);text-transform:none;letter-spacing:normal;font-weight:400}
+.tip-p .tl{display:block}
+.tip-p .tl+.tl{margin-top:6px}
+.tip:hover .tip-p,.tip.on .tip-p{display:block}
+.qi{margin:-6px 0 8px}
+.arch-h h2{display:flex;align-items:center;gap:6px}
 .figs{border-top:1px solid #000}
 .figs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
 .figs dt{grid-column:1}
@@ -73,7 +83,7 @@ button,input{font:inherit;color:inherit;border-radius:0}
 .sent{font-size:17px;line-height:1.45;max-width:44ch}
 .chart{margin-top:14px;min-height:140px}
 svg.ch{display:block}
-.ln{fill:none;stroke:#000;stroke-width:2;stroke-linejoin:miter}
+.ln{fill:none;stroke:url(#ln-grad);stroke-width:2;stroke-linejoin:miter}
 .zl{stroke:#000;stroke-opacity:.22;stroke-width:1}
 .tx{font-family:var(--f);font-size:11px;fill:#4d4d4d}
 .tv{font-family:var(--f);font-size:12px;font-weight:600;fill:#000}
@@ -170,19 +180,18 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
   </section>
   <div id="v-app" hidden>
     <div class="answers">
-      <section class="q q1" id="q1" aria-labelledby="h-q1"></section>
-      <section class="q q2" id="q2" aria-labelledby="h-q2"></section>
-      <section class="q q3" id="q3" aria-labelledby="h-q3"></section>
+      <section class="q q1" id="q1" aria-label="Lifetime true net"></section>
+      <section class="q q2" id="q2" aria-label="Direction of true net"></section>
+      <section class="q q3" id="q3" aria-label="Where the money goes"></section>
     </div>
     <section class="arch" aria-labelledby="h-arch">
       <div class="arch-h">
-        <div><h2 id="h-arch">The record</h2><p class="basis" id="arch-count"></p></div>
+        <div><h2 id="h-arch">The record <span class="tip"><button type="button" class="tip-b" aria-expanded="false" aria-controls="tip-arch" aria-label="About the record">🛈</button><span class="tip-p" id="tip-arch" role="note"><span class="tl" id="arch-count"></span><span class="tl">Newest first. Open a session to see it as Fintech sent it.</span><span class="tl">Exports always hold every session and every stored field, whatever the search shows.</span></span></span></h2></div>
         <div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
       </div>
-      <p class="basis">Exports always hold every session and every stored field, whatever the search shows.</p>
-      <div class="find">
+            <div class="find">
         <label class="lbl" for="q">Search the record</label>
-        <input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Date, name, amount, note">
+        <input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Month and year, e.g. Mar 2026" inputmode="text">
         <p class="basis" id="arch-shown" aria-live="polite"></p>
       </div>
       <div class="cols lbl" aria-hidden="true"><span>Dates</span><span class="r">Days</span><span class="r">Income</span><span class="r">Spent</span><span class="r">True net</span></div>
@@ -191,7 +200,7 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
     </section>
   </div>
 </main>
-<footer class="foot">Σ Aggregate · Firebase <span id="foot-v"></span> · reads users/{uid}/sessions · every figure computed in this browser · no tracking</footer>
+<footer class="foot">powered by Firebase <span id="foot-v"></span>, developed by Josh Stafki - aggregate solutions for FINTECH | no tracking, ad-free software</footer>
 </div>
 <dialog id="dlg" aria-labelledby="dlg-t">
   <h2 id="dlg-t">Delete this session permanently?</h2>
@@ -228,6 +237,20 @@ function el(tag, attrs, ...kids) {
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
 function sv(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, String(attrs[k])); return add(n, kids); }
+let tipN = 0;
+function tip(label, ...lines) {
+  const id = `tip-${++tipN}`;
+  return el('span', { class: 'tip' }, el('button', { type: 'button', class: 'tip-b', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': label }, '\u{1F6C8}'),
+    el('span', { class: 'tip-p', id, role: 'note' }, lines.map((t) => el('span', { class: 'tl' }, t))));
+}
+function closeTips(except) { for (const t of document.querySelectorAll('.tip.on')) if (t !== except) { t.classList.remove('on'); t.querySelector('.tip-b').setAttribute('aria-expanded', 'false'); } }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('.tip-b'), t = b ? b.parentElement : null;
+  if (!e.target.closest?.('.tip')) closeTips(null);
+  if (!t) return;
+  closeTips(t); const on = t.classList.toggle('on'); b.setAttribute('aria-expanded', String(on));
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTips(null); });
 const btn = (label, fn) => { const b = el('button', { type: 'button', class: 'btn' }, label); b.addEventListener('click', fn); return b; };
 
 /* ---------- formatting ---------- */
@@ -279,14 +302,6 @@ const BUCKETS = [
   { k: 'gas', f: 'estGas', label: 'Gas', est: true },
   { k: 'groc', f: 'estGroceries', label: 'Groceries', est: true }
 ];
-function hay(v, out, depth) {
-  if (v == null || depth > 6) return;
-  if (typeof v === 'string') { out.push(v); return; }
-  if (typeof v === 'number') { out.push(String(v), money(v)); return; }
-  if (isTs(v)) { const ms = tsMs(v); if (ms != null) out.push(stamp(ms)); return; }
-  if (Array.isArray(v)) { for (const x of v) hay(x, out, depth + 1); return; }
-  if (typeof v === 'object') for (const k of Object.keys(v)) hay(v[k], out, depth + 1);
-}
 function norm(id, raw) {
   raw = plainObj(raw) ? raw : {};
   const S = obj(raw.session), T = obj(raw.totals);
@@ -300,8 +315,8 @@ function norm(id, raw) {
   };
   s.order = dated ? end : savedMs != null ? localDay(savedMs) : null;
   s.label = dated ? fmtSpan(start, end) : savedMs != null ? `Undated · sent ${fmtDay(localDay(savedMs))}` : 'Undated · no send date';
-  const bits = [s.label, id]; hay(raw, bits, 0);
-  s.hay = bits.join('\n').toLowerCase();
+  s.lo = dated ? start : savedMs != null ? localDay(savedMs) : null;
+  s.hi = dated ? end : s.lo;
   return s;
 }
 
@@ -338,13 +353,13 @@ function compute(sorted) {
 }
 
 /* ---------- rendering the answers ---------- */
-const qhead = (n, t, id) => el('header', { class: 'qh' }, el('span', { class: 'qn' }, n), el('h2', { id }, t));
 function renderQ1(A) {
-  const k = [qhead('I', 'Am I ahead?', 'h-q1')], L = el('div');
+  const k = [], L = el('div');
   k.push(L);
   if (!A.nNet) L.append(el('p', { class: 'sent' }, 'No session in the record carries a true net.'));
   else {
-    L.append(el('p', { class: 'lead' }, signed(A.net)));
+    const lt = signed(A.net), dp = lt.lastIndexOf('.');
+      L.append(el('p', { class: 'lead' }, lt.slice(0, dp + 1), el('span', { class: 'cents' }, lt.slice(dp + 1))));
     L.append(el('p', { class: 'verdict' }, `${A.net > 0.004 ? 'Ahead' : A.net < -0.004 ? 'Behind' : 'Even'}. Lifetime true net.`));
   }
   L.append(el('p', { class: 'basis' }, [plural(A.n, 'session'), A.first != null ? monthSpan(A.first, A.last) : 'no dated sessions'].join(' · ')));
@@ -362,7 +377,7 @@ function renderQ1(A) {
   $('q1').replaceChildren(...k);
 }
 function renderQ2(A) {
-  const k = [qhead('II', 'Which way is it going?', 'h-q2')];
+  const k = [];
   if (A.cmp) {
     const { last, prior } = A.cmp, d = last - prior;
     k.push(el('p', { class: 'sent' }, `The last 3 sessions averaged ${signed(last)} true net; the 3 before them averaged ${signed(prior)}. ` +
@@ -391,6 +406,8 @@ function drawChart() {
   const r1 = (v) => Math.round(v * 10) / 10;
   const svg = sv('svg', { class: 'ch', width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}` });
   svg.append(sv('title', null, `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}`));
+  svg.append(sv('defs', null, sv('linearGradient', { id: 'ln-grad', gradientUnits: 'userSpaceOnUse', x1: pad.l, y1: 0, x2: W - pad.r, y2: 0 },
+    sv('stop', { offset: 0, 'stop-color': '#7c3aed' }), sv('stop', { offset: 0.5, 'stop-color': '#a855f7' }), sv('stop', { offset: 1, 'stop-color': '#d946ef' }))));
   const y0 = r1(Y(0));
   svg.append(sv('line', { x1: 0, x2: W - pad.r + 4, y1: y0, y2: y0, class: 'zl' }));
   svg.append(sv('path', { d: pts.map((v, i) => `${i ? 'L' : 'M'}${r1(X(i))},${r1(Y(v))}`).join(''), class: 'ln' }));
@@ -406,7 +423,8 @@ function drawChart() {
   st.chartW = slot.clientWidth;
 }
 function renderQ3(A) {
-  const k = [qhead('III', 'Where does it go?', 'h-q3')];
+  const k = [el('div', { class: 'qi' }, tip('About this section', 'Lifetime totals, ranked. Share of all spending, recorded and estimated. Gas and groceries are Fintech estimates.',
+    A.riseReady ? `Rising: the last 3 sessions averaged at least ${Math.round((RISE_RATIO - 1) * 100)}% and $${RISE_FLOOR} more than the 3 before.` : 'Rising marks begin at 6 sessions.'))];
   if (!(A.catSum > 0)) k.push(el('p', { class: 'sent' }, 'No spending is recorded yet.'));
   else {
     const ns = new Set(A.cats.map((c) => c.n)), same = ns.size === 1;
@@ -418,8 +436,6 @@ function renderQ3(A) {
       el('span', { class: 'sh' }, pct(c.total / A.catSum, 0))))));
     if (same && A.cats[0].n < A.n) k.push(el('p', { class: 'note' }, `From ${NF0.format(A.cats[0].n)} of ${plural(A.n, 'session')}; the rest carry no category totals.`));
   }
-  k.push(el('p', { class: 'basis' }, 'Lifetime totals, ranked. Share of all spending, recorded and estimated. Gas and groceries are Fintech estimates.'));
-  k.push(el('p', { class: 'basis' }, A.riseReady ? `Rising: the last 3 sessions averaged at least ${Math.round((RISE_RATIO - 1) * 100)}% and $${RISE_FLOOR} more than the 3 before.` : 'Rising marks begin at 6 sessions.'));
   $('q3').replaceChildren(...k);
 }
 
@@ -521,11 +537,27 @@ function renderArchive() {
   $('arch-count').textContent = `${plural(st.sorted.length, 'session')} on permanent record. Days as Fintech counted them.`;
   applyFilter();
 }
+const MONTH_FULL = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+/* Month and year in any common form: "March 2026", "mar 2026", "2026 mar", "3/2026", "03-2026", "2026-03". Month index 0-11. */
+function parseMonth(q) {
+  q = q.trim().toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ');
+  let m = null, y = null, r;
+  if ((r = /^(\d{4})\s?[-/. ]\s?(\d{1,2})$/.exec(q))) { y = +r[1]; m = +r[2] - 1; }
+  else if ((r = /^(\d{1,2})\s?[-/. ]\s?(\d{4})$/.exec(q))) { m = +r[1] - 1; y = +r[2]; }
+  else if ((r = /^([a-z]+)\.? ?(\d{4})$/.exec(q)) || (r = /^(\d{4}) ?([a-z]+)\.?$/.exec(q))) {
+    const w = /^\d/.test(r[1]) ? r[2] : r[1]; y = +(/^\d/.test(r[1]) ? r[1] : r[2]);
+    if (w.length < 3) return null;
+    m = MONTH_FULL.findIndex((n) => n.startsWith(w) || (w === 'sept' && n === 'september'));
+  } else return null;
+  if (!(m >= 0 && m <= 11) || y < 1900 || y > 2999) return null;
+  return { m, y, lo: Date.UTC(y, m, 1) / DAY_MS, hi: Date.UTC(y, m + 1, 1) / DAY_MS - 1, label: `${MON[m]} ${y}` };
+}
 function applyFilter() {
-  const terms = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const q = $('q').value.trim(), M = q ? parseMonth(q) : null;
   let shown = 0;
-  for (const it of st.items) { const ok = terms.every((t) => it.s.hay.includes(t)); it.node.hidden = !ok; if (ok) shown++; }
-  $('arch-shown').textContent = terms.length ? `${shown} of ${plural(st.items.length, 'session')} match.` : 'Newest first. Open a session to see it as Fintech sent it.';
+  for (const it of st.items) { const s = it.s, ok = !M || (s.lo != null && s.lo <= M.hi && s.hi >= M.lo); it.node.hidden = !ok; if (ok) shown++; }
+  $('arch-shown').textContent = !q ? '' : M ? `${shown} of ${plural(st.items.length, 'session')} in ${M.label}.` : 'Type a month and year, e.g. Mar 2026.';
+  $('arch-none').textContent = M ? `No session falls in ${M.label}.` : 'No session matches.';
   $('arch-none').hidden = shown > 0 || !st.items.length;
 }
 
