@@ -1,231 +1,210 @@
 <!DOCTYPE html>
+<!-- Send as HTTP headers where the host allows (a meta CSP cannot carry these): frame-ancestors 'none', Strict-Transport-Security, X-Content-Type-Options: nosniff. -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vDKLVRChSfMKYmvVrDs5ljkzxdtmUPcggqbMzmY4mig=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-+Hv8kdzNmp67YpwDR6w6yy0/Y0s0M3Avmpsr2UsqhmE='; img-src 'self' data:; font-src 'none'; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; object-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UIjxyHJy6ydZvE2jyyyJ0tQ2LIe5PGv/WDqsDS3mCFU=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-1PFyUOhmD2TkrLNGxYb0lWMc7guXobks/fkeYFeFfNU='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0d0b">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>Σ Aggregate · The permanent record of Fintech</title>
-<meta name="description" content="Every Fintech session you send with Σ SUM, read across months and years: lifetime true net, trend, and where the money goes. Hand-entered, never bank-linked.">
-<!-- SET CANONICAL ORIGIN: the four absolute URLs below assume https://fintech-dashboard-ff65f.web.app/aggregate/ -->
-<link rel="canonical" href="https://fintech-dashboard-ff65f.web.app/aggregate/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0b'/%3E%3Ctext x='32' y='48' font-size='46' text-anchor='middle' fill='%23c9a24a' font-family='Georgia,serif'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<meta name="description" content="The permanent record of every Fintech session sent with Σ SUM: lifetime true net, its direction, and where the money goes.">
+<link rel="canonical" href="https://www.jstafki.com/sigma/aggregate/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M48 12H16l17 20-17 20h32' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Σ Aggregate">
 <meta property="og:title" content="Σ Aggregate · The permanent record of Fintech">
-<meta property="og:description" content="Lifetime true net, trend, and where the money goes, across every session sent from Fintech.">
-<meta property="og:url" content="https://fintech-dashboard-ff65f.web.app/aggregate/">
-<meta property="og:image" content="https://fintech-dashboard-ff65f.web.app/aggregate/og-aggregate.png">
+<meta property="og:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
+<meta property="og:url" content="https://www.jstafki.com/sigma/aggregate/">
+<meta property="og:image" content="https://www.jstafki.com/sigma/aggregate/og-aggregate.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Σ Aggregate in gold on black">
+<meta property="og:image:alt" content="A black Σ on white above the word Aggregate">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Σ Aggregate · The permanent record of Fintech">
-<meta name="twitter:description" content="Lifetime true net, trend, and where the money goes, across every session sent from Fintech.">
-<meta name="twitter:image" content="https://fintech-dashboard-ff65f.web.app/aggregate/og-aggregate.png">
-<style>:root{--bg:#0d0d0b;--ink:#ece7dc;--ink2:#c9c2b4;--mut:#8e887c;--rule:#26241f;--rule2:#45413a;--gold:#c9a24a;--serif:"Iowan Old Style","Charter","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Liberation Serif",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif}
+<meta name="twitter:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
+<meta name="twitter:image" content="https://www.jstafki.com/sigma/aggregate/og-aggregate.png">
+<meta name="twitter:image:alt" content="A black Σ on white above the word Aggregate">
+<style>
+:root{--hair:#d4d4d4;--ink2:#4d4d4d;--ink3:#6e6e6e;--f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;color-scheme:dark}
-body{font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.wrap{max-width:1120px;margin:0 auto}
+html{background:#fff;color:#000;color-scheme:light;-webkit-text-size-adjust:100%}
+body{font:16px/1.5 var(--f);font-variant-numeric:tabular-nums lining-nums;padding:0 max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto}
 [hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-button,input{font:inherit;color:inherit}
-.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--rule2);background:transparent;cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:0}
-.btn:hover{border-color:var(--ink2)}
-.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.primary{background:var(--gold);border-color:var(--gold);color:#0d0d0b;font-weight:600}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.link{min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 12px;border-bottom:1px solid var(--ink)}
-.brand{font-family:var(--serif);font-size:22px;display:flex;gap:.3em;align-items:baseline;text-decoration:none;min-height:44px;align-items:center}
-.sig{color:var(--gold)}
-.acct{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--mut)}
-.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42vw}
-.status{min-height:0;font-size:13px;color:var(--gold);padding-top:6px}
-.status:empty{padding:0}
-.range{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule2);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.grp{display:flex;align-items:center;gap:8px}
-.seg{display:flex}
-.seg .btn+.btn{border-left:0}
-.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.custom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}
-.custom label{display:flex;gap:6px;align-items:center}
-input[type=date],input[type=search],input[type=text]{min-height:44px;padding:0 10px;background:transparent;border:1px solid var(--rule2);border-radius:0;color:var(--ink)}
-input[type=search]{width:100%;max-width:420px}
-.rr{font-size:13px;color:var(--ink2);margin-left:auto}
-.q{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:40px 0 12px;border-bottom:1px solid var(--rule)}
-.q-head{grid-column:1/4}
-.q-body{grid-column:4/13;min-width:0}
-.q-num{display:block;font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:.14em}
-.q-head h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.12;margin-top:4px}
-.lead{font-weight:300;font-size:60px;letter-spacing:-.02em;line-height:1;margin-bottom:10px}
-.verdict{font-family:var(--serif);font-size:21px;line-height:1.4;max-width:46ch}
-.verdict-sub{font-size:13px;color:var(--mut);margin-top:6px;max-width:70ch}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);margin-top:26px}
-.fig-i{padding:12px 14px 14px 0;border-bottom:1px solid var(--rule)}
-.fig-i dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.fig-i dd{font-size:22px;margin-top:2px;line-height:1.25}
-.fig-i dd.sm{font-size:15px;padding-top:5px}
-.fig-i .basis{display:block;margin-top:3px}
-.basis{font-size:12px;color:var(--mut);line-height:1.4}
-.fig{margin-top:38px}
-.fig-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid var(--rule2);padding-top:10px}
-.fig-head h3{font-size:14px;font-weight:600}
-.slot{margin-top:14px;min-height:24px}
-.readout{min-height:22px;font-size:13px;color:var(--ink2);margin-top:6px}
-.note{font-size:13px;color:var(--mut);padding:10px 0}
-.tools{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;align-items:center}
-.tbl{margin-top:10px}
-svg.ch{display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
-.grid{stroke:var(--rule);stroke-width:1}
-.zero{stroke:var(--mut);stroke-width:1}
-.axt{fill:var(--mut);font-size:11px;font-family:var(--sans)}
-.lab{fill:var(--ink);font-size:12px;font-family:var(--sans)}
-.lab-g{fill:var(--gold);font-size:12px;font-weight:600;font-family:var(--sans)}
-.ln-gold{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}
-.ln-ink{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
-.ln-mut{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:5 3}
-.ln-trend{fill:none;stroke:var(--ink2);stroke-width:1;stroke-dasharray:2 3}
-.gap-pos{fill:var(--ink);fill-opacity:.13}
-.hatch{stroke:var(--ink2);stroke-width:1;stroke-opacity:.55}
-.bar{fill:var(--ink2)}
-.bar-now{fill:var(--gold)}
-.bar-neg{fill:none;stroke:var(--ink2);stroke-width:1}
-.dot{fill:var(--ink2)}
-.dot-now{fill:var(--gold)}
-.ring{fill:none;stroke:var(--ink);stroke-width:1.25}
-.cur-l{stroke:var(--ink);stroke-width:1;stroke-opacity:.5}
-.cur-d{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.spark{fill:none;stroke:var(--ink2);stroke-width:1.25}
-table.t{width:100%;border-collapse:collapse}
-.t th,.t td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);text-align:left;font-size:14px;vertical-align:top}
-.t th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;border-bottom-color:var(--rule2)}
-.t .r{text-align:right}
-.t tfoot td{border-top:1px solid var(--ink2);border-bottom:0;font-weight:600}
-.t td.m{color:var(--mut)}
-.rowlink{display:inline-block;min-height:24px;padding:2px 0}
+a{color:inherit}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+button,input{font:inherit;color:inherit;border-radius:0}
+.btn{min-height:44px;padding:0 16px;border:1px solid #000;background:#fff;cursor:pointer;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:#000;color:#fff}
+.btn:disabled,.btn:disabled:hover{background:#fff;color:var(--ink3);border-color:var(--hair);cursor:not-allowed}
+.link{min-height:44px;padding:0 4px;white-space:nowrap;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:400}
+.basis,.note{font-size:13px;color:var(--ink2);line-height:1.45}
+.basis{margin-top:6px}
+.note{margin-top:12px}
+.muted{color:var(--ink3)}
+.r{text-align:right}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid #000}
+.brand{font-size:19px;letter-spacing:.04em;display:flex;align-items:baseline;gap:.4em}
+.brand .s{font-size:26px;line-height:1}
+.acct{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);min-width:0}
+.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+.status{font-size:13px;color:var(--ink2);min-height:20px;padding-top:4px}
+.answers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:40px}
+.q{padding:22px 0 22px;border-bottom:1px solid var(--hair);min-width:0}
+.q1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;align-items:end}
+.q1 .qh{grid-column:1/-1}
+.q2{grid-column:1/8}
+.q3{grid-column:8/-1}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+.qh .qn{font-size:11px;letter-spacing:.14em;color:var(--ink3);min-width:1.6em}
+.qh h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
+.lead{font-size:clamp(44px,8vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.02}
+.verdict{font-size:17px;margin-top:10px}
+.figs{border-top:1px solid #000}
+.figs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.figs dt{grid-column:1}
+.figs dd{grid-column:2;grid-row:1/3;align-self:center;font-size:22px;line-height:1.2;text-align:right}
+.figs .basis{grid-column:1;margin-top:1px}
+.sent{font-size:17px;line-height:1.45;max-width:44ch}
+.chart{margin-top:14px;min-height:140px}
+svg.ch{display:block}
+.ln{fill:none;stroke:#000;stroke-width:2;stroke-linejoin:miter}
+.zl{stroke:#000;stroke-opacity:.22;stroke-width:1}
+.tx{font-family:var(--f);font-size:11px;fill:#4d4d4d}
+.tv{font-family:var(--f);font-size:12px;font-weight:600;fill:#000}
+.cats{list-style:none;border-top:1px solid #000}
+.cats li{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;column-gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+.cats .amt{font-size:17px}
+.cats .sh{font-size:15px;color:var(--ink2);text-align:right}
+.rise{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.rise b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#000;margin-right:6px}
+.arch{padding-top:40px}
+.arch-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;border-bottom:1px solid #000;padding-bottom:14px}
+.arch-h h2{font-size:26px;font-weight:400;line-height:1.15}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.find{margin-top:20px}
+.find label{display:block;margin-bottom:6px}
+input[type=search]{min-height:44px;width:100%;max-width:460px;padding:0 12px;border:1px solid #000;background:#fff;-webkit-appearance:none;appearance:none}
+.cols,.rec>summary{display:grid;grid-template-columns:minmax(0,1fr) 3.5em 8.5em 8.5em 8.5em;column-gap:14px;align-items:baseline}
+.cols{margin-top:18px;padding-bottom:6px;border-bottom:1px solid #000}
+.rec{border-bottom:1px solid var(--hair)}
+.rec>summary{list-style:none;cursor:pointer;min-height:48px;padding:13px 0}
+.rec>summary::-webkit-details-marker{display:none}
+.rec>summary:hover .c-d{text-decoration:underline;text-underline-offset:3px}
+.rec[open]>summary{border-bottom:1px solid #000}
+.c-x{display:none}
+.body{padding:6px 0 32px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;padding-top:12px}
+.meta dd{font-size:14px;word-break:break-word;margin-top:2px}
+.ds{margin-top:24px}
+.ds h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2);padding-bottom:6px;border-bottom:1px solid #000}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.hm{border-collapse:collapse;font-size:12px}
-.hm th,.hm td{padding:8px 8px;border-bottom:1px solid var(--bg);border-right:1px solid var(--bg);text-align:right;white-space:nowrap;min-width:58px}
-.hm th{font-weight:500;color:var(--mut);font-size:11px}
-.hm th:first-child,.hm td:first-child{position:sticky;left:0;background:var(--bg);text-align:left;min-width:120px;color:var(--ink)}
-.h0{color:var(--mut)}.h1{background:#1d1b16}.h2{background:#2f291c}.h3{background:#4a3d22}.h4{background:#6f5a2a}.h5{background:#a3813a;color:#0d0d0b}
-.hneg{outline:1px solid var(--ink2);outline-offset:-1px}
-canvas.c3{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
-.mults{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
-.bmw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule2);margin-top:14px}
-.bmw div{padding:10px 14px 10px 0}
-.bmw dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.bmw dd{font-size:18px}
-.bmw a{font-size:13px;color:var(--ink2)}
-.state{padding:14vh 0 8vh;max-width:600px}
-.big-sig{font-family:var(--serif);font-size:104px;line-height:1;color:var(--gold)}
-.state h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;margin-top:10px}
-.state p{color:var(--ink2);margin-top:14px;max-width:50ch}
-.state .act{margin-top:26px}
-.msg{color:var(--mut)}
-ol.steps{list-style:none;counter-reset:s;border-top:1px solid var(--rule2);margin-top:26px}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;padding:12px 0;border-bottom:1px solid var(--rule)}
-ol.steps li::before{content:counter(s);font-family:var(--serif);color:var(--gold)}
-kbd.tok{font:inherit;font-size:13px;letter-spacing:.08em;border:1px solid var(--gold);color:var(--gold);padding:0 6px;white-space:nowrap}
-.dnav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:16px 0 0}
-.dnav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
-.dhead{padding:18px 0 6px}
-.dhead h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15}
-.dsec{margin-top:30px}
-.dsec h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;padding-bottom:6px;border-bottom:1px solid var(--rule2)}
-pre.raw{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink2);padding:12px 0}
-.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut)}
-dialog{background:var(--bg);color:var(--ink);border:1px solid var(--ink2);padding:24px;max-width:min(520px,calc(100vw - 32px));margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.72)}
-dialog h2{font-family:var(--serif);font-weight:400;font-size:24px}
-dialog p{margin-top:10px;color:var(--ink2);font-size:14px}
-dialog label{display:block;margin-top:16px;font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-dialog input{width:100%;margin-top:6px}
-@media (max-width:860px){.q{display:block;padding-top:30px}.q-head{margin-bottom:14px}.figs{grid-template-columns:1fr 1fr}.mults{grid-template-columns:1fr}.rr{margin-left:0;width:100%}.lead{font-size:46px}.verdict{font-size:19px}}
-@media (max-width:420px){.range .btn{padding:0 9px;font-size:11px}.lbl{display:none}.bmw{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th,.t td{padding:8px 14px 8px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.t thead th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
+.t tbody th{font-weight:400}
+.t .r{text-align:right}
+.k{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-left:8px}
+pre{font:13px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;padding:10px 0}
+details.raw>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.ds .tools{margin-top:14px}
+.state{padding:12vh 0 8vh;max-width:560px}
+.sig{font-size:96px;line-height:1;font-weight:300}
+.state h1{font-size:32px;font-weight:400;line-height:1.15;margin-top:8px}
+.state>p{margin-top:12px}
+.state .act{margin-top:24px}
+ol.steps{list-style:none;counter-reset:s;margin-top:22px;border-top:1px solid #000}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;padding:12px 0;border-bottom:1px solid var(--hair)}
+ol.steps li::before{content:counter(s);color:var(--ink2)}
+kbd{font:inherit;border:1px solid #000;padding:0 5px;white-space:nowrap}
+dialog{border:1px solid #000;padding:24px;max-width:min(520px,calc(100vw - 32px));margin:auto;background:#fff;color:#000}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h2{font-size:22px;font-weight:400}
+dialog p{margin-top:10px;font-size:14px}
+dialog label{display:block;margin-top:18px}
+dialog input{width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:1px solid #000;background:#fff}
+dialog .tools{margin-top:18px;justify-content:flex-end}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px;color:var(--ink2)}
+@media (max-width:860px){.answers{display:block}.q1{grid-template-columns:1fr}.figs{margin-top:20px}.q2,.q3{grid-column:1/-1}.meta{grid-template-columns:1fr 1fr;row-gap:10px}}
+@media (max-width:620px){.figs dd{font-size:18px}.cols{display:none}.rec>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.c-y,.c-i,.c-s{display:none}.c-x{display:block;grid-column:1/-1;font-size:13px;color:var(--ink2)}.arch-h .tools{width:100%}.arch-h .btn{flex:1 1 auto}}
+@media print{.tools,.find,#acct,dialog{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="mast">
-  <a class="brand" href="#"><span class="sig" aria-hidden="true">Σ</span><span>Aggregate</span></a>
+  <p class="brand"><span class="s" aria-hidden="true">Σ</span><span>Aggregate</span></p>
   <div class="acct" id="acct" hidden><span id="acct-email"></span><button type="button" class="link" id="btn-signout">Sign out</button></div>
 </header>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <main>
+  <section id="v-loading" class="state"><p class="muted">Loading the record…</p></section>
   <section id="v-signin" class="state" hidden>
-    <p class="big-sig" aria-hidden="true">Σ</p>
+    <p class="sig" aria-hidden="true">Σ</p>
     <h1>Aggregate</h1>
-    <p>The permanent record of your Fintech sessions. Every session you send with <kbd class="tok">Σ SUM</kbd> lands here and is read across months and years.</p>
+    <p>The permanent record of your Fintech sessions. Every session sent with <kbd>Σ SUM</kbd> is kept here.</p>
     <p>Sign in with the Google account you use in Fintech.</p>
-    <p class="act"><button type="button" class="btn primary" id="btn-signin">Sign in with Google</button></p>
-    <p id="signin-msg" class="msg" role="alert"></p>
+    <p class="act"><button type="button" class="btn solid" id="btn-signin">Sign in with Google</button></p>
+    <p id="signin-msg" class="note" role="alert"></p>
   </section>
-  <section id="v-loading" class="state"><p class="msg">Loading…</p></section>
   <section id="v-error" class="state" hidden>
-    <h1>Could not load the record</h1>
+    <h1>The record could not be loaded.</h1>
     <p id="error-msg"></p>
     <p class="act"><button type="button" class="btn" id="btn-reload">Reload</button></p>
   </section>
   <section id="v-empty" class="state" hidden>
-    <p class="big-sig" aria-hidden="true">Σ</p>
+    <p class="sig" aria-hidden="true">Σ</p>
     <h1>Nothing recorded yet.</h1>
-    <p>Aggregate is built only from sessions you send from Fintech. One action fills it:</p>
+    <p>The record starts with one action in Fintech:</p>
     <ol class="steps">
-      <li><span>In Fintech, finish a pay-period session.</span></li>
-      <li><span>Tap <kbd class="tok">Σ SUM</kbd>. The session leaves the working ledger and becomes a permanent record.</span></li>
-      <li><span>It appears here on its own, with no reload. Every figure on this page is computed from those records.</span></li>
+      <li><span>In Fintech, set the session’s start and end dates.</span></li>
+      <li><span>Open the menu, tap <kbd>Σ SUM</kbd>, and confirm.</span></li>
+      <li><span>The session appears here on its own, and stays.</span></li>
     </ol>
-    <p>Signed in as <strong id="empty-email"></strong>. If you have sent sessions from another Google account, sign out and use that one.</p>
+    <p class="note">Fintech saves one new session per day. Signed in as <span id="empty-email"></span>; sessions belong to the Google account that sent them.</p>
   </section>
   <div id="v-app" hidden>
-    <div class="range" id="range" role="region" aria-label="Range and basis">
-      <div class="grp"><span class="lbl" id="lbl-range">Range</span>
-        <div class="seg" role="group" aria-labelledby="lbl-range">
-          <button type="button" class="btn" data-range="all" aria-pressed="true">All</button>
-          <button type="button" class="btn" data-range="last6" aria-pressed="false">Last 6</button>
-          <button type="button" class="btn" data-range="last12" aria-pressed="false">Last 12</button>
-          <button type="button" class="btn" data-range="custom" aria-pressed="false">Custom</button>
-        </div>
-      </div>
-      <div class="custom" id="custom" hidden>
-        <label>From <input type="date" id="from"></label>
-        <label>To <input type="date" id="to"></label>
-        <span>by session end date</span>
-      </div>
-      <div class="grp"><span class="lbl" id="lbl-basis">Basis</span>
-        <div class="seg" role="group" aria-labelledby="lbl-basis">
-          <button type="button" class="btn" data-basis="session" aria-pressed="true">Per session</button>
-          <button type="button" class="btn" data-basis="day" aria-pressed="false">Per day</button>
-        </div>
-      </div>
-      <p class="rr" id="range-readout" aria-live="polite"></p>
+    <div class="answers">
+      <section class="q q1" id="q1" aria-labelledby="h-q1"></section>
+      <section class="q q2" id="q2" aria-labelledby="h-q2"></section>
+      <section class="q q3" id="q3" aria-labelledby="h-q3"></section>
     </div>
-    <div id="overview"></div>
-    <article id="detail" hidden></article>
+    <section class="arch" aria-labelledby="h-arch">
+      <div class="arch-h">
+        <div><h2 id="h-arch">The record</h2><p class="basis" id="arch-count"></p></div>
+        <div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
+      </div>
+      <p class="basis">Exports always hold every session and every stored field, whatever the search shows.</p>
+      <div class="find">
+        <label class="lbl" for="q">Search the record</label>
+        <input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Date, name, amount, note">
+        <p class="basis" id="arch-shown" aria-live="polite"></p>
+      </div>
+      <div class="cols lbl" aria-hidden="true"><span>Dates</span><span class="r">Days</span><span class="r">Income</span><span class="r">Spent</span><span class="r">True net</span></div>
+      <div id="list"></div>
+      <p id="arch-none" class="note" hidden>No session matches.</p>
+    </section>
   </div>
 </main>
-<footer class="foot">Σ Aggregate · Firebase <span id="foot-v"></span> · reads users/{uid}/sessions only · every figure is computed in this browser · no tracking, no bank links</footer>
+<footer class="foot">Σ Aggregate · Firebase <span id="foot-v"></span> · reads users/{uid}/sessions · every figure computed in this browser · no tracking</footer>
 </div>
-<dialog id="dlg-del" aria-labelledby="del-title">
-  <h2 id="del-title">Delete this session permanently?</h2>
-  <p><strong id="del-what"></strong></p>
-  <p>It is removed from Firestore for good. There is no undo and no copy kept here. Aggregate does not change your Fintech send quota.</p>
-  <p><button type="button" class="btn" id="del-dl">Download its JSON first</button></p>
-  <label for="del-confirm">Type DELETE to confirm</label>
-  <input type="text" id="del-confirm" autocomplete="off" autocapitalize="characters" spellcheck="false">
-  <p id="del-msg" role="alert"></p>
-  <div class="tools"><button type="button" class="btn" id="del-cancel">Cancel</button><button type="button" class="btn primary" id="del-go" disabled>Delete permanently</button></div>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Delete this session permanently?</h2>
+  <p><strong id="dlg-what"></strong></p>
+  <p>It is removed from Firestore for good. Aggregate keeps no copy and there is no undo. Sending these dates again from Fintech would count as a new session under its one-per-day limit.</p>
+  <p><button type="button" class="btn" id="dlg-dl">Download its JSON first</button></p>
+  <label class="lbl" for="dlg-in">Type DELETE to confirm</label>
+  <input type="text" id="dlg-in" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <p id="dlg-msg" role="alert"></p>
+  <div class="tools"><button type="button" class="btn" id="dlg-no">Cancel</button><button type="button" class="btn solid" id="dlg-go" disabled>Delete permanently</button></div>
 </dialog>
-<script type="module">/* Σ Aggregate — permanent analysis layer of Fintech. Reads users/{uid}/sessions only. */
+<script type="module">
+/* Σ Aggregate: the permanent record of Fintech. Reads users/{uid}/sessions. Its only write is a typed-DELETE removal of one session. */
 const FIREBASE_VERSION = '13.5.1';
 const FIREBASE_CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
 const FIREBASE_CONFIG = {
@@ -236,977 +215,332 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '447875559759',
   appId: '1:447875559759:web:93cd3a61024ed62336953a'
 };
+/* "Rising" marker: last-3 average must beat prior-3 by both. A judgment call, not something the data defines. */
+const RISE_RATIO = 1.2, RISE_FLOOR = 25;
 
-/* ---------- DOM (no innerHTML anywhere) ---------- */
+/* ---------- DOM: text nodes only, never innerHTML ---------- */
 const $ = (id) => document.getElementById(id);
-function add(node, kids) {
-  for (const k of kids) {
-    if (k == null || k === false) continue;
-    if (Array.isArray(k)) add(node, k);
-    else node.append(k instanceof Node ? k : String(k));
-  }
-  return node;
-}
+function add(n, kids) { for (const k of kids) { if (k == null || k === false) continue; if (Array.isArray(k)) add(n, k); else n.append(k instanceof Node ? k : String(k)); } return n; }
 function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
-  if (attrs) for (const k in attrs) {
-    const v = attrs[k];
-    if (v == null || v === false) continue;
-    if (k === 'class') n.className = v; else n.setAttribute(k, v === true ? '' : String(v));
-  }
+  if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'class') n.className = v; else n.setAttribute(k, v === true ? '' : String(v)); }
   return add(n, kids);
 }
-const NS = 'http://www.w3.org/2000/svg';
-function sv(tag, attrs, ...kids) {
-  const n = document.createElementNS(NS, tag);
-  if (attrs) for (const k in attrs) { const v = attrs[k]; if (v != null && v !== false) n.setAttribute(k, String(v)); }
-  return add(n, kids);
-}
-const btn = (label, fn, attrs) => { const b = el('button', { type: 'button', class: 'btn', ...attrs }, label); b.addEventListener('click', fn); return b; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, String(attrs[k])); return add(n, kids); }
+const btn = (label, fn) => { const b = el('button', { type: 'button', class: 'btn' }, label); b.addEventListener('click', fn); return b; };
 
 /* ---------- formatting ---------- */
 const MINUS = '\u2212';
 const NF2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const NF0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-const r2 = (v) => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
-const ok = (v) => v != null && Number.isFinite(v);
-const money = (v) => { if (!ok(v)) return '—'; const r = r2(v); return (r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
-const moneySigned = (v) => { if (!ok(v)) return '—'; const r = r2(v); return (r > 0 ? '+' : r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
-function moneyShort(v) {
-  if (!ok(v)) return '—';
-  const a = Math.abs(v); let t;
-  if (a >= 1e6) t = (a / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-  else if (a >= 1e4) t = NF0.format(a / 1e3) + 'k';
-  else if (a >= 1e3) t = (a / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  else t = NF0.format(a);
-  return (v < 0 && t !== '0' ? MINUS : '') + '$' + t;
-}
-const pct = (v, d = 1) => { if (!ok(v)) return '—'; const t = (Math.abs(v) * 100).toFixed(d); return (v < 0 && Number(t) !== 0 ? MINUS : '') + t + '%'; };
-const pctSigned = (v, d = 0) => { if (!ok(v)) return '—'; const t = (Math.abs(v) * 100).toFixed(d); const z = Number(t) === 0; return (z ? '' : v > 0 ? '+' : MINUS) + t + '%'; };
-const plural = (n, w, pl) => `${NF0.format(n)} ${n === 1 ? w : (pl || w + 's')}`;
-const f1 = (v) => Math.round(v * 10) / 10;
+const NF0 = new Intl.NumberFormat('en-US');
+const fin = (v) => typeof v === 'number' && Number.isFinite(v);
+const cents = (v) => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
+const money = (v) => { if (!fin(v)) return '—'; const r = cents(v); return (r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
+const signed = (v) => { if (!fin(v)) return '—'; const r = cents(v); return (r > 0 ? '+' : r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
+const pct = (v, d = 1) => { if (!fin(v)) return '—'; const t = (Math.abs(v) * 100).toFixed(d); return (v < 0 && Number(t) !== 0 ? MINUS : '') + t + '%'; };
+const plural = (n, w, p) => `${NF0.format(n)} ${n === 1 ? w : (p || w + 's')}`;
 
-/* ---------- dates: YYYY-MM-DD as calendar days, never via Date(string) ---------- */
-const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+/* ---------- dates: YYYY-MM-DD read as calendar days, never through Date(string) ---------- */
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const DAYMS = 864e5;
+const DAY_MS = 864e5;
 function dayNum(s) {
   if (typeof s !== 'string') return null;
-  const m = DAY_RE.exec(s.trim()); if (!m) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return null;
   const y = +m[1], mo = +m[2] - 1, d = +m[3], t = Date.UTC(y, mo, d), dt = new Date(t);
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo || dt.getUTCDate() !== d) return null;
-  return Math.round(t / DAYMS);
+  return t / DAY_MS;
 }
-const ymd = (n) => { const d = new Date(n * DAYMS); return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()]; };
+const ymd = (n) => { const d = new Date(n * DAY_MS); return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()]; };
 const fmtDay = (n) => { const [y, m, d] = ymd(n); return `${MON[m]} ${d}, ${y}`; };
-const isoDay = (n) => new Date(n * DAYMS).toISOString().slice(0, 10);
-const monthKey = (n) => { const [y, m] = ymd(n); return y * 12 + m; };
-const fmtMonth = (k) => `${MON[k % 12]} ${Math.floor(k / 12)}`;
-const fmtMonthShort = (k) => `${MON[k % 12]} \u2019${String(Math.floor(k / 12)).slice(2)}`;
-const monthStart = (k) => Math.round(Date.UTC(Math.floor(k / 12), k % 12, 1) / DAYMS);
+const fmtMonth = (n) => { const [y, m] = ymd(n); return `${MON[m]} ${y}`; };
 function fmtSpan(a, b) {
   if (a === b) return fmtDay(a);
   const [ya, ma, da] = ymd(a), [yb, mb, db] = ymd(b);
   return ya === yb ? `${MON[ma]} ${da} – ${MON[mb]} ${db}, ${yb}` : `${fmtDay(a)} – ${fmtDay(b)}`;
 }
-const isTs = (v) => !!v && typeof v === 'object' && typeof v.toDate === 'function' && 'seconds' in v;
-function tsMs(v) { try { if (isTs(v)) return v.toDate().getTime(); } catch (e) { /* malformed */ } return null; }
-const localDay = (ms) => { const d = new Date(ms); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAYMS); };
+const monthSpan = (a, b) => { const A = fmtMonth(a), B = fmtMonth(b); return A === B ? A : `${A} – ${B}`; };
+const isTs = (v) => !!v && typeof v === 'object' && typeof v.toDate === 'function' && typeof v.seconds === 'number';
+const tsMs = (v) => { try { return isTs(v) ? v.toDate().getTime() : null; } catch (e) { return null; } };
+const localDay = (ms) => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS; };
+const stamp = (ms) => new Date(ms).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 
-/* ---------- reading values as stored ---------- */
+/* ---------- reading the stored session (fintech.session.v1) ---------- */
+const plainObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && !isTs(v);
+const obj = (v) => (plainObj(v) ? v : {});
 function num(v) {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-  if (typeof v === 'string') { const t = v.replace(/[$,\s]/g, ''); if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return null; const x = Number(t); return Number.isFinite(x) ? x : null; }
+  if (fin(v)) return v;
+  if (typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) { const n = Number(v); return Number.isFinite(n) ? n : null; }
   return null;
 }
-const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) && !isTs(v) ? v : {});
-const arr = (v) => (Array.isArray(v) ? v : []);
-const str = (v) => (v == null ? '' : typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : '');
-const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-
 const BUCKETS = [
   { k: 'oop', f: 'outOfPocket', label: 'Out of pocket' },
   { k: 'bank', f: 'bankInitiated', label: 'Bank initiated' },
-  { k: 'gas', f: 'estGas', label: 'Gas (est.)' },
-  { k: 'groc', f: 'estGroceries', label: 'Groceries (est.)' }
+  { k: 'gas', f: 'estGas', label: 'Gas', est: true },
+  { k: 'groc', f: 'estGroceries', label: 'Groceries', est: true }
 ];
-const EXPENSE_LISTS = ['outOfPocket', 'bankInitiated'];
-const KNOWN_TOP = new Set(['savedAt', 'session', 'totals', 'entries', 'reconciliation', 'goal', 'scratchpad']);
-const payeeKey = (name) => str(name).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!]+$/, '').trim();
-
-function sessionLabel(s) {
-  if (s.dated) return fmtSpan(s.start, s.end);
-  return s.savedDay != null ? `Undated · saved ${fmtDay(s.savedDay)}` : 'Undated · no save date';
+function hay(v, out, depth) {
+  if (v == null || depth > 6) return;
+  if (typeof v === 'string') { out.push(v); return; }
+  if (typeof v === 'number') { out.push(String(v), money(v)); return; }
+  if (isTs(v)) { const ms = tsMs(v); if (ms != null) out.push(stamp(ms)); return; }
+  if (Array.isArray(v)) { for (const x of v) hay(x, out, depth + 1); return; }
+  if (typeof v === 'object') for (const k of Object.keys(v)) hay(v[k], out, depth + 1);
 }
-
 function norm(id, raw) {
-  raw = obj(raw);
-  const S = obj(raw.session), T = obj(raw.totals), E = obj(raw.entries), R = obj(raw.reconciliation), G = obj(raw.goal);
-  const start = dayNum(S.start), end = dayNum(S.end);
-  const dated = start != null && end != null && end >= start;
+  raw = plainObj(raw) ? raw : {};
+  const S = obj(raw.session), T = obj(raw.totals);
+  const start = dayNum(S.start), end = dayNum(S.end), dated = start != null && end != null && end >= start;
   const savedMs = tsMs(raw.savedAt);
-  const savedDay = savedMs != null ? localDay(savedMs) : null;
-  const storedDays = num(S.days);
-  const spanDays = dated ? end - start + 1 : null;
-  const days = storedDays != null && storedDays > 0 ? storedDays : spanDays;
-  const income = num(T.spendableIncome), net = num(T.trueNetRevenue);
   const b = {}; for (const B of BUCKETS) b[B.k] = num(T[B.f]);
-  const entries = [];
-  for (const list of EXPENSE_LISTS) arr(E[list]).forEach((x, i) => {
-    const o = obj(x);
-    entries.push({ list, i, name: str(o.name).trim(), key: payeeKey(o.name), amount: num(o.amount), day: dayNum(o.date) });
-  });
-  const bits = [str(G.name), str(raw.scratchpad)];
-  for (const k in E) for (const x of arr(E[k])) { const o = obj(x); bits.push(str(o.name), str(o.status), str(o.date)); const a = num(o.amount); if (a != null) bits.push(a.toFixed(2)); }
-  for (const k in T) { const a = num(T[k]); if (a != null) bits.push(a.toFixed(2)); }
-  const rec = (r) => (r && typeof r === 'object' ? r.reconciled === true : null);
   const s = {
-    id, raw, start, end, dated, savedMs, savedDay, order: dated ? end : savedDay,
-    storedDays, spanDays, days, daysMismatch: storedDays != null && spanDays != null && storedDays !== spanDays,
-    income, net, spend: income != null && net != null ? income - net : null, b, burn: num(T.burnPerDay),
-    entries, recB: rec(R.bank), recG: rec(R.grocery), unknownTop: Object.keys(raw).filter((k) => !KNOWN_TOP.has(k))
+    id, raw, start, end, dated, savedMs, days: num(S.days),
+    income: num(T.spendableIncome), net: num(T.trueNetRevenue), b,
+    spent: BUCKETS.every((B) => b[B.k] != null) ? BUCKETS.reduce((t, B) => t + b[B.k], 0) : null
   };
-  s.label = sessionLabel(s);
-  s.search = (s.label + ' ' + bits.join(' ')).toLowerCase();
+  s.order = dated ? end : savedMs != null ? localDay(savedMs) : null;
+  s.label = dated ? fmtSpan(start, end) : savedMs != null ? `Undated · sent ${fmtDay(localDay(savedMs))}` : 'Undated · no send date';
+  const bits = [s.label, id]; hay(raw, bits, 0);
+  s.hay = bits.join('\n').toLowerCase();
   return s;
 }
 
-/* ---------- statistics ---------- */
-function phi(z) {
-  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
-  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-  return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
-}
-function theilSen(pts) {
-  const sl = [];
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const dx = pts[j].x - pts[i].x; if (dx) sl.push((pts[j].y - pts[i].y) / dx); }
-  const slope = median(sl) ?? 0;
-  return { slope, icept: median(pts.map((p) => p.y - slope * p.x)) ?? 0 };
-}
-function mannKendall(pts) {
-  const n = pts.length, out = { n, enough: n >= 5 };
-  if (!out.enough) return out;
-  const p = pts.slice().sort((a, b) => a.x - b.x);
-  let S = 0;
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = p[j].y - p[i].y; S += d > 0.005 ? 1 : d < -0.005 ? -1 : 0; }
-  const ties = new Map(); for (const q of p) { const k = Math.round(q.y * 100); ties.set(k, (ties.get(k) || 0) + 1); }
-  let tc = 0; for (const t of ties.values()) if (t > 1) tc += t * (t - 1) * (2 * t + 5);
-  const v = (n * (n - 1) * (2 * n + 5) - tc) / 18;
-  const z = v > 0 ? (S > 0 ? (S - 1) / Math.sqrt(v) : S < 0 ? (S + 1) / Math.sqrt(v) : 0) : 0;
-  const pv = 2 * (1 - phi(Math.abs(z)));
-  const ts = theilSen(p);
-  return { ...out, S, z, p: pv, slope: ts.slope, dir: pv < 0.10 ? (S > 0 ? 'up' : 'down') : 'flat' };
-}
-/* change in daily rate, first third of months vs last third, months with recorded days only */
-function growth(values, months, cov) {
-  const idx = months.map((k, i) => i).filter((i) => (cov.get(months[i]) || 0) > 0);
-  const n = idx.length; if (n < 3) return null;
-  const t = Math.max(1, Math.floor(n / 3));
-  const rate = (ii) => { const d = sum(ii, (i) => cov.get(months[i])); return d ? sum(ii, (i) => values[i]) / d : 0; };
-  const a = rate(idx.slice(0, t)), b = rate(idx.slice(n - t));
-  return { a, b, delta: b - a, rel: a > 0 ? (b - a) / a : null, t };
-}
-const growthText = (g) => (!g ? 'n/a' : g.rel != null ? pctSigned(g.rel) : Math.abs(g.b) < 0.005 && Math.abs(g.a) < 0.005 ? 'none' : moneySigned(g.delta * 30.4375) + '/mo');
-
-/* ---------- aggregation (once per range, memoized) ---------- */
-function aggregate(list) {
-  const A = { list, n: list.length };
-  const withNet = list.filter((s) => s.net != null);
-  const complete = list.filter((s) => s.net != null && s.income != null);
-  A.nNet = withNet.length; A.totalNet = sum(withNet, (s) => s.net);
-  A.nComplete = complete.length; A.totalIncome = sum(complete, (s) => s.income); A.totalSpend = sum(complete, (s) => s.spend);
-  A.shareKept = A.totalIncome > 0 ? sum(complete, (s) => s.net) / A.totalIncome : null;
-  A.avgSession = A.nNet ? A.totalNet / A.nNet : null;
-  const dated = list.filter((s) => s.dated);
-  A.nDated = dated.length; A.undated = A.n - A.nDated;
-  const covered = new Set();
-  for (const s of dated) for (let d = s.start; d <= s.end; d++) covered.add(d);
-  A.unionDays = covered.size;
-  A.overlap = sum(dated, (s) => s.spanDays) > covered.size;
-  const timed = list.filter((s) => s.order != null);
-  A.timed = timed;
-  if (dated.length) { A.first = Math.min(...dated.map((s) => s.start)); A.last = Math.max(...dated.map((s) => s.end)); }
-  else if (timed.length) { A.first = Math.min(...timed.map((s) => s.order)); A.last = Math.max(...timed.map((s) => s.order)); }
-  else { A.first = A.last = null; }
-  A.spanDays = A.first != null ? A.last - A.first + 1 : null;
-  A.coverage = A.spanDays && A.nDated ? A.unionDays / A.spanDays : null;
-  const datedNet = dated.filter((s) => s.net != null);
-  A.avgMonth = A.unionDays > 0 && datedNet.length ? sum(datedNet, (s) => s.net) / (A.unionDays / 30.4375) : null;
-  A.perDay = dated.filter((s) => s.net != null && s.days > 0).map((s) => ({ s, x: (s.start + s.end) / 2, y: s.net / s.days }));
-  A.trend = mannKendall(A.perDay);
-  let c = 0; A.cum = timed.filter((s) => s.net != null).map((s) => ({ s, x: s.order, c: (c += s.net) }));
-  A.burn = timed.filter((s) => s.burn != null);
-  A.buckets = BUCKETS.map((B) => { const has = list.filter((s) => s.b[B.k] != null); return { ...B, total: sum(has, (s) => s.b[B.k]), n: has.length }; });
-  const full = complete.filter((s) => BUCKETS.every((B) => s.b[B.k] != null));
-  A.nFull = full.length;
-  A.unattr = full.length ? sum(full, (s) => s.spend - BUCKETS.reduce((t, B) => t + s.b[B.k], 0)) : null;
-  /* months: each dated session spread evenly over its own calendar days */
-  const mon = new Map(), cov = new Map();
-  for (const d of covered) { const k = monthKey(d); cov.set(k, (cov.get(k) || 0) + 1); }
-  const bump = (k, f, v) => { let m = mon.get(k); if (!m) mon.set(k, (m = { income: 0, net: 0, spend: 0, oop: 0, bank: 0, gas: 0, groc: 0 })); m[f] += v; };
-  for (const s of dated) {
-    const per = new Map();
-    for (let d = s.start; d <= s.end; d++) { const k = monthKey(d); per.set(k, (per.get(k) || 0) + 1); }
-    for (const [k, dn] of per) {
-      const w = dn / s.spanDays;
-      if (s.income != null) bump(k, 'income', s.income * w);
-      if (s.net != null) bump(k, 'net', s.net * w);
-      if (s.spend != null) bump(k, 'spend', s.spend * w);
-      for (const B of BUCKETS) if (s.b[B.k] != null) bump(k, B.k, s.b[B.k] * w);
-    }
-  }
-  A.months = [];
-  if (dated.length) for (let k = monthKey(A.first); k <= monthKey(A.last); k++) A.months.push(k);
-  A.mon = mon; A.cov = cov;
-  A.bucketSeries = BUCKETS.map((B) => { const values = A.months.map((k) => mon.get(k)?.[B.k] || 0); return { ...B, values, g: growth(values, A.months, cov) }; });
-  /* payees, derived from entry names */
-  const P = new Map(); let unnamed = 0, noAmt = 0;
-  for (const s of list) for (const e of s.entries) {
-    if (!e.key) { unnamed++; continue; }
-    if (e.amount == null) { noAmt++; continue; }
-    let p = P.get(e.key);
-    if (!p) P.set(e.key, (p = { key: e.key, names: new Map(), total: 0, count: 0, sessions: new Set(), mon: new Map() }));
-    p.total += e.amount; p.count++; p.sessions.add(s.id);
-    p.names.set(e.name, (p.names.get(e.name) || 0) + 1);
-    const d = e.day != null ? e.day : s.dated ? s.end : null;
-    if (d != null) { const k = monthKey(d); p.mon.set(k, (p.mon.get(k) || 0) + e.amount); }
-  }
-  A.payees = [...P.values()].map((p) => {
-    const values = A.months.map((k) => p.mon.get(k) || 0);
-    return { key: p.key, name: [...p.names.entries()].sort((a, b) => b[1] - a[1])[0][0], total: p.total, count: p.count, nSessions: p.sessions.size, values, g: growth(values, A.months, cov) };
+/* ---------- the three answers, computed once per snapshot ---------- */
+const sumBy = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const avg = (a) => (a.length ? a.reduce((t, x) => t + x, 0) / a.length : null);
+function compute(sorted) {
+  const A = { n: sorted.length };
+  const hasNet = sorted.filter((s) => s.net != null), hasInc = sorted.filter((s) => s.income != null);
+  const hasSp = sorted.filter((s) => s.spent != null), both = sorted.filter((s) => s.net != null && s.income != null);
+  A.net = sumBy(hasNet, (s) => s.net); A.nNet = hasNet.length;
+  A.income = sumBy(hasInc, (s) => s.income); A.nInc = hasInc.length;
+  A.spent = sumBy(hasSp, (s) => s.spent); A.nSp = hasSp.length;
+  const bi = sumBy(both, (s) => s.income);
+  A.kept = bi > 0 ? sumBy(both, (s) => s.net) / bi : null; A.nBoth = both.length;
+  const dated = sorted.filter((s) => s.dated); A.nDated = dated.length;
+  A.first = dated.length ? Math.min(...dated.map((s) => s.start)) : null;
+  A.last = dated.length ? Math.max(...dated.map((s) => s.end)) : null;
+  A.avgNet = hasNet.length ? A.net / hasNet.length : null;
+  A.series = sorted.filter((s) => s.order != null && s.net != null);
+  const nets = A.series.map((s) => s.net);
+  A.cmp = nets.length >= 6 ? { last: avg(nets.slice(-3)), prior: avg(nets.slice(-6, -3)) } : null;
+  A.cats = BUCKETS.map((B) => {
+    const has = sorted.filter((s) => s.b[B.k] != null);
+    const seq = sorted.filter((s) => s.order != null && s.b[B.k] != null).map((s) => s.b[B.k]);
+    let rise = null;
+    if (seq.length >= 6) { const last = avg(seq.slice(-3)), prior = avg(seq.slice(-6, -3)); if (last - prior >= RISE_FLOOR && last >= prior * RISE_RATIO) rise = { last, prior }; }
+    return { ...B, total: sumBy(has, (s) => s.b[B.k]), n: has.length, seqN: seq.length, rise };
   });
-  A.recurring = A.payees.filter((p) => p.nSessions >= 2).sort((a, b) => b.total - a.total);
-  A.unnamed = unnamed; A.noAmt = noAmt;
+  A.catSum = sumBy(A.cats, (c) => c.total);
+  A.cats.sort((a, b) => b.total - a.total);
+  A.riseReady = A.cats.some((c) => c.seqN >= 6);
   return A;
 }
 
-/* ---------- state ---------- */
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st = {
-  fb: null, auth: null, db: null, user: null, unsub: null, loaded: false,
-  all: [], sorted: [], byId: new Map(), version: 0, memo: new Map(),
-  search: '', drawers: [], mode: 'overview', overviewY: 0, lastW: 0, uid: 0,
-  panel: { cat: 'buckets', mode: reduceMotion || innerWidth < 640 ? 'flat' : '3d' },
-  v3: { yaw: -0.62, pitch: 0.58, sel: null, redraw: null },
-  pendingDelete: null
-};
-
-/* ---------- visible state lives in the URL hash ---------- */
-function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  const r = p.get('range');
-  const okDay = (v) => (v && dayNum(v) != null ? v : '');
-  return {
-    range: ['all', 'last6', 'last12', 'custom'].includes(r) ? r : 'all',
-    basis: p.get('basis') === 'day' ? 'day' : 'session',
-    from: okDay(p.get('from')), to: okDay(p.get('to')), session: p.get('session') || ''
-  };
-}
-function hashOf(hs) {
-  const p = new URLSearchParams();
-  p.set('range', hs.range);
-  if (hs.range === 'custom') { if (hs.from) p.set('from', hs.from); if (hs.to) p.set('to', hs.to); }
-  p.set('basis', hs.basis);
-  if (hs.session) p.set('session', hs.session);
-  return '#' + p.toString();
-}
-const hrefSession = (id) => hashOf({ ...readHash(), session: id });
-const hrefOverview = () => hashOf({ ...readHash(), session: '' });
-function setHash(hs) { history.replaceState(null, '', hashOf(hs)); render(); }
-
-function select(hs) {
-  const all = st.sorted;
-  if (hs.range === 'all') return all;
-  const timed = all.filter((s) => s.order != null);
-  if (hs.range === 'last6') return timed.slice(-6);
-  if (hs.range === 'last12') return timed.slice(-12);
-  const f = dayNum(hs.from), t = dayNum(hs.to);
-  return timed.filter((s) => (f == null || s.order >= f) && (t == null || s.order <= t));
-}
-function agg(hs) {
-  const key = `${st.version}|${hs.range}|${hs.from}|${hs.to}`;
-  let A = st.memo.get(key);
-  if (!A) { A = aggregate(select(hs)); st.memo.set(key, A); if (st.memo.size > 24) st.memo.delete(st.memo.keys().next().value); }
-  return A;
-}
-
-let statusTimer = 0;
-function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 7000); }
-
-/* ---------- chart primitives ---------- */
-const lin = (d0, d1, r0, r1) => { const k = d1 === d0 ? 0 : (r1 - r0) / (d1 - d0); return (v) => r0 + (v - d0) * k; };
-function ticks(min, max, count = 4) {
-  if (min === max) { if (min === 0) max = 1; else { min = Math.min(0, min); max = Math.max(0, max); } }
-  const step0 = (max - min) / count, mag = 10 ** Math.floor(Math.log10(step0)), e = step0 / mag;
-  const step = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag;
-  const out = [];
-  for (let v = Math.floor(min / step) * step; v <= Math.ceil(max / step) * step + step / 2; v += step) out.push(Math.round(v / step) * step);
-  return out;
-}
-const chartH = (W) => Math.round(clamp(W * 0.38, 190, 300));
-function frame(W, H, label) {
-  const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'ch', role: 'img', 'aria-label': label, tabindex: 0 });
-  s.append(sv('title', null, label));
-  return s;
-}
-function yGrid(svg, tk, Y, x0, x1) {
-  for (const v of tk) {
-    const y = f1(Y(v));
-    svg.append(sv('line', { x1: x0, x2: x1, y1: y, y2: y, class: v === 0 ? 'zero' : 'grid' }));
-    svg.append(sv('text', { x: x0, y: y - 4, class: 'axt' }, moneyShort(v)));
-  }
-}
-function edgeText(svg, x, y, W, text, cls = 'axt') {
-  const anchor = x < 30 ? 'start' : x > W - 30 ? 'end' : 'middle';
-  svg.append(sv('text', { x: f1(x), y, 'text-anchor': anchor, class: cls }, text));
-}
-function timeAxis(svg, d0, d1, X, y, W) {
-  const months = (d1 - d0) / 30.44, maxL = Math.max(2, Math.floor(W / 84)), out = [];
-  if (months > 20) {
-    for (let yr = ymd(d0)[0] + 1; yr <= ymd(d1)[0]; yr++) out.push([Math.round(Date.UTC(yr, 0, 1) / DAYMS), String(yr)]);
-  } else {
-    const k0 = monthKey(d0) + 1, k1 = monthKey(d1), step = Math.max(1, Math.ceil((k1 - k0 + 1) / maxL));
-    for (let k = k0; k <= k1; k += step) out.push([monthStart(k), k % 12 === 0 || k === k0 ? fmtMonth(k) : MON[k % 12]]);
-  }
-  if (!out.length) { out.push([d0, fmtDay(d0)]); if (d1 !== d0) out.push([d1, fmtDay(d1)]); }
-  const thin = Math.ceil(out.length / maxL);
-  out.forEach(([d, t], i) => {
-    if (i % thin) return;
-    const x = X(d);
-    svg.append(sv('line', { x1: f1(x), x2: f1(x), y1: y, y2: y + 4, class: 'zero' }));
-    edgeText(svg, x, y + 16, W, t);
-  });
-}
-function idxAxis(svg, P, X, y, W) {
-  if (!P.length) return;
-  edgeText(svg, 0, y + 16, W, P[0].s.dated ? fmtDay(P[0].s.end) : P[0].s.label);
-  if (P.length > 1) edgeText(svg, W, y + 16, W, P.at(-1).s.dated ? fmtDay(P.at(-1).s.end) : P.at(-1).s.label);
-}
-function setRO(ro, text, s) {
-  ro.replaceChildren(text);
-  if (s) ro.append(' · ', el('a', { href: hrefSession(s.id) }, 'Open session'));
-}
-const note = (slot, text) => slot.append(el('p', { class: 'note' }, text));
-/* tap, click or arrow keys pick the nearest point; readout below the chart (no hover-only info) */
-function picker(svg, pts, W, H, onPick, opts = {}) {
-  const g = sv('g', { visibility: 'hidden' });
-  const ln = sv('line', { class: 'cur-l', y1: 0, y2: H });
-  const c = sv('circle', { class: 'cur-d', r: opts.r || 4 });
-  if (!opts.noLine) g.append(ln);
-  g.append(c); svg.append(g);
-  let idx = -1;
-  const pick = (i) => {
-    idx = clamp(i, 0, pts.length - 1);
-    const [x, y] = pts[idx];
-    ln.setAttribute('x1', f1(x)); ln.setAttribute('x2', f1(x));
-    c.setAttribute('cx', f1(x)); c.setAttribute('cy', f1(y));
-    g.setAttribute('visibility', 'visible');
-    onPick(idx);
-  };
-  svg.addEventListener('pointerdown', (e) => {
-    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width), py = (e.clientY - r.top) * (H / r.height);
-    let best = 0, bd = Infinity;
-    pts.forEach(([x, y], i) => { const d = opts.xy ? Math.hypot(x - px, y - py) : Math.abs(x - px); if (d < bd) { bd = d; best = i; } });
-    pick(best);
-  });
-  svg.addEventListener('keydown', (e) => {
-    const k = e.key, order = opts.order || pts.map((_, i) => i);
-    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
-    e.preventDefault();
-    const pos = order.indexOf(idx);
-    const next = k === 'Home' ? 0 : k === 'End' ? order.length - 1 : pos < 0 ? order.length - 1 : pos + (k === 'ArrowRight' ? 1 : -1);
-    pick(order[clamp(next, 0, order.length - 1)]);
-  });
-}
-const pickHint = 'Tap a point or focus the chart and use the arrow keys to read a session.';
-
-/* ---------- I. cumulative true net ---------- */
-const drawCum = (A) => (slot, ro) => {
-  const P = A.cum;
-  if (!P.length) return note(slot, 'No dated sessions with a true net in this range.');
-  const W = slot.clientWidth, H = chartH(W), pad = { r: 92, t: 20, b: 26 };
-  const x0 = P[0].s.dated ? P[0].s.start : P[0].x; let x1 = P.at(-1).x; if (x1 <= x0) x1 = x0 + 1;
-  const X = lin(x0, x1, 46, W - pad.r);
-  const tk = ticks(Math.min(0, ...P.map((p) => p.c)), Math.max(0, ...P.map((p) => p.c)), 4);
-  const Y = lin(tk[0], tk.at(-1), H - pad.b, pad.t);
-  const L = P.at(-1);
-  const svg = frame(W, H, `Cumulative true net over ${plural(P.length, 'session')}, ending at ${moneySigned(L.c)}`);
-  yGrid(svg, tk, Y, 0, W - pad.r + 8);
-  timeAxis(svg, x0, x1, X, H - pad.b, W - pad.r);
-  let d = `M${f1(X(x0))},${f1(Y(0))}`;
-  for (const p of P) d += `H${f1(X(p.x))}V${f1(Y(p.c))}`;
-  svg.append(sv('path', { d, class: 'ln-gold' }));
-  svg.append(sv('text', { x: f1(X(L.x) + 8), y: f1(Y(L.c) - 2), class: 'lab-g' }, moneySigned(L.c)));
-  svg.append(sv('text', { x: f1(X(L.x) + 8), y: f1(Y(L.c) + 13), class: 'axt' }, 'Σ true net'));
-  slot.append(svg);
-  picker(svg, P.map((p) => [X(p.x), Y(p.c)]), W, H, (i) => setRO(ro, `${P[i].s.label} · session ${moneySigned(P[i].s.net)} · running ${moneySigned(P[i].c)}`, P[i].s));
-  setRO(ro, pickHint);
-};
-
-/* ---------- I. income against spending, gap shaded ---------- */
-function ivsPoints(A, day) {
-  return A.timed.filter((s) => s.income != null && s.net != null && (!day || (s.dated && s.days > 0)))
-    .map((s) => ({ s, inc: day ? s.income / s.days : s.income, sp: day ? s.spend / s.days : s.spend }));
-}
-const drawIvS = (A, day) => (slot, ro) => {
-  const P = ivsPoints(A, day);
-  if (!P.length) return note(slot, day ? 'No dated sessions with income and true net in this range.' : 'No sessions with both income and true net in this range.');
-  const W = slot.clientWidth, H = chartH(W), pad = { r: 74, t: 20, b: 26 }, n = P.length;
-  const X = (i) => (n === 1 ? (W - pad.r + 46) / 2 : 50 + (i * (W - pad.r - 54)) / (n - 1));
-  const vals = P.flatMap((p) => [p.inc, p.sp]);
-  const tk = ticks(Math.min(0, ...vals), Math.max(0, ...vals), 4);
-  const Y = lin(tk[0], tk.at(-1), H - pad.b, pad.t);
-  const svg = frame(W, H, `Income and spending ${day ? 'per day ' : ''}for ${plural(n, 'session')}`);
-  const hid = `hatch${++st.uid}`;
-  svg.append(sv('defs', null, sv('pattern', { id: hid, patternUnits: 'userSpaceOnUse', width: 5, height: 5 }, sv('path', { d: 'M0,5L5,0', class: 'hatch' }))));
-  yGrid(svg, tk, Y, 0, W - pad.r + 8);
-  const poly = (pts, neg) => svg.append(sv('polygon', { points: pts.map(([x, y]) => `${f1(x)},${f1(y)}`).join(' '), class: neg ? null : 'gap-pos', fill: neg ? `url(#${hid})` : null }));
-  if (n === 1) {
-    const x = X(0), neg = P[0].sp > P[0].inc;
-    poly([[x - 8, Y(P[0].inc)], [x + 8, Y(P[0].inc)], [x + 8, Y(P[0].sp)], [x - 8, Y(P[0].sp)]], neg);
-  }
-  for (let i = 0; i < n - 1; i++) {
-    const a = P[i], b = P[i + 1], xa = X(i), xb = X(i + 1), da = a.inc - a.sp, db = b.inc - b.sp;
-    if ((da >= 0) === (db >= 0)) poly([[xa, Y(a.inc)], [xb, Y(b.inc)], [xb, Y(b.sp)], [xa, Y(a.sp)]], da < 0);
-    else {
-      const t = da / (da - db), xc = xa + (xb - xa) * t, yc = Y(a.inc + (b.inc - a.inc) * t);
-      poly([[xa, Y(a.inc)], [xc, yc], [xa, Y(a.sp)]], da < 0);
-      poly([[xc, yc], [xb, Y(b.inc)], [xb, Y(b.sp)]], db < 0);
-    }
-  }
-  const path = (f) => P.map((p, i) => `${i ? 'L' : 'M'}${f1(X(i))},${f1(Y(f(p)))}`).join('');
-  svg.append(sv('path', { d: path((p) => p.sp), class: 'ln-mut' }));
-  svg.append(sv('path', { d: path((p) => p.inc), class: 'ln-ink' }));
-  let yi = Y(P.at(-1).inc), ys = Y(P.at(-1).sp);
-  if (Math.abs(yi - ys) < 15) { const m = (yi + ys) / 2, up = yi <= ys ? -1 : 1; yi = m + up * 8; ys = m - up * 8; }
-  svg.append(sv('text', { x: f1(X(n - 1) + 8), y: f1(yi + 4), class: 'lab' }, 'Income'));
-  svg.append(sv('text', { x: f1(X(n - 1) + 8), y: f1(ys + 4), class: 'axt' }, 'Spending'));
-  idxAxis(svg, P, X, H - pad.b, W - pad.r);
-  slot.append(svg);
-  const u = day ? '/day' : '';
-  picker(svg, P.map((p, i) => [X(i), Y(p.inc)]), W, H, (i) => {
-    const p = P[i];
-    setRO(ro, `${p.s.label} · income ${money(p.inc)}${u} · spending ${money(p.sp)}${u} · gap ${moneySigned(p.inc - p.sp)}${u}`, p.s);
-  });
-  setRO(ro, pickHint);
-};
-
-/* ---------- II. true net by session ---------- */
-function netPoints(A, day) {
-  return day ? A.perDay.slice().sort((a, b) => a.s.order - b.s.order).map((p) => ({ s: p.s, y: p.y }))
-    : A.timed.filter((s) => s.net != null).map((s) => ({ s, y: s.net }));
-}
-const drawNet = (A, day) => (slot, ro) => {
-  const P = netPoints(A, day);
-  if (!P.length) return note(slot, 'No sessions with a true net in this range.');
-  const W = slot.clientWidth, H = chartH(W), pad = { r: 56, t: 20, b: 26 }, n = P.length;
-  const step = (W - pad.r - 50) / n, bw = clamp(step * 0.68, 1, 28);
-  const X = (i) => 46 + step * (i + 0.5);
-  const tk = ticks(Math.min(0, ...P.map((p) => p.y)), Math.max(0, ...P.map((p) => p.y)), 4);
-  const Y = lin(tk[0], tk.at(-1), H - pad.b, pad.t);
-  const svg = frame(W, H, `True net ${day ? 'per day ' : ''}by session, ${plural(n, 'session')}`);
-  yGrid(svg, tk, Y, 0, W - pad.r + 8);
-  P.forEach((p, i) => {
-    const y0 = Y(0), y1 = Y(p.y);
-    svg.append(sv('rect', { x: f1(X(i) - bw / 2), y: f1(Math.min(y0, y1)), width: f1(bw), height: f1(Math.max(1, Math.abs(y1 - y0))), class: i === n - 1 ? 'bar-now' : 'bar' }));
-  });
-  svg.append(sv('text', { x: f1(Math.min(X(n - 1) + bw / 2 + 6, W - pad.r + 10)), y: f1(Y(P.at(-1).y) + 4), class: 'lab-g' }, 'Latest'));
-  if (n >= 5) {
-    const ts = theilSen(P.map((p, i) => ({ x: i, y: p.y })));
-    const ya = ts.icept, yb = ts.icept + ts.slope * (n - 1);
-    svg.append(sv('path', { d: `M${f1(X(0))},${f1(Y(ya))}L${f1(X(n - 1))},${f1(Y(yb))}`, class: 'ln-trend' }));
-    if (Math.abs(Y(yb) - Y(P.at(-1).y)) > 16) svg.append(sv('text', { x: f1(X(n - 1) + bw / 2 + 6), y: f1(Y(yb) + 4), class: 'axt' }, 'Trend'));
-  }
-  idxAxis(svg, P, X, H - pad.b, W - pad.r);
-  slot.append(svg);
-  picker(svg, P.map((p, i) => [X(i), Y(p.y)]), W, H, (i) => {
-    const p = P[i];
-    setRO(ro, day ? `${p.s.label} · ${moneySigned(p.y)}/day over ${plural(p.s.days, 'day')} · session ${moneySigned(p.s.net)}` : `${p.s.label} · true net ${moneySigned(p.y)}`, p.s);
-  });
-  setRO(ro, pickHint);
-};
-
-/* ---------- II. burn rate ---------- */
-const drawBurn = (A) => (slot, ro) => {
-  const P = A.burn.map((s) => ({ s, y: s.burn }));
-  if (!P.length) return note(slot, 'No session in this range has burnPerDay recorded.');
-  const n = P.length, med = P.map((_, i) => median(P.slice(Math.max(0, i - 1), Math.min(n, i + 2)).map((p) => p.y)));
-  const W = slot.clientWidth, H = Math.round(chartH(W) * 0.85), pad = { r: 96, t: 20, b: 26 };
-  const X = (i) => (n === 1 ? (W - pad.r + 46) / 2 : 52 + (i * (W - pad.r - 58)) / (n - 1));
-  const tk = ticks(Math.min(0, ...P.map((p) => p.y)), Math.max(0, ...P.map((p) => p.y)), 3);
-  const Y = lin(tk[0], tk.at(-1), H - pad.b, pad.t);
-  const svg = frame(W, H, `Burn per day across ${plural(n, 'session')}`);
-  yGrid(svg, tk, Y, 0, W - pad.r + 8);
-  if (n > 1) svg.append(sv('path', { d: med.map((v, i) => `${i ? 'L' : 'M'}${f1(X(i))},${f1(Y(v))}`).join(''), class: 'ln-ink' }));
-  P.forEach((p, i) => svg.append(sv('circle', { cx: f1(X(i)), cy: f1(Y(p.y)), r: 2.5, class: i === n - 1 ? 'dot-now' : 'dot' })));
-  if (n > 1) svg.append(sv('text', { x: f1(X(n - 1) + 8), y: f1(Y(med.at(-1)) + 4), class: 'lab' }, '3-session median'));
-  idxAxis(svg, P, X, H - pad.b, W - pad.r);
-  slot.append(svg);
-  picker(svg, P.map((p, i) => [X(i), Y(p.y)]), W, H, (i) => setRO(ro, `${P[i].s.label} · burn ${money(P[i].y)}/day · 3-session median ${money(med[i])}/day`, P[i].s));
-  setRO(ro, pickHint);
-};
-
-/* ---------- II. distribution, best / median / worst ---------- */
-function bmw(P) {
-  if (!P.length) return null;
-  const sorted = P.slice().sort((a, b) => a.y - b.y);
-  return { worst: sorted[0], median: sorted[(sorted.length - 1) >> 1], best: sorted.at(-1), sorted };
-}
-const drawDist = (A, day) => (slot, ro) => {
-  const P = netPoints(A, day);
-  if (P.length < 2) return note(slot, 'A distribution needs at least 2 sessions in this range.');
-  const M = bmw(P), lo = M.worst.y, hi = M.best.y;
-  const tk = ticks(lo, hi, clamp(Math.round(Math.sqrt(P.length)) + 2, 4, 14));
-  const stp = tk[1] - tk[0], nb = tk.length - 1;
-  const W = slot.clientWidth, pad = { l: 8, r: 8, t: 34, b: 26 };
-  const X = lin(tk[0], tk.at(-1), pad.l, W - pad.r);
-  const stacks = new Array(nb).fill(0), pos = new Map();
-  for (const p of M.sorted) { const b = clamp(Math.floor((p.y - tk[0]) / stp), 0, nb - 1); pos.set(p, [b, stacks[b]++]); }
-  const maxS = Math.max(...stacks);
-  const r = clamp(Math.min((X(tk[0] + stp) - X(tk[0])) / 2 - 1, 180 / (2 * maxS)), 1.5, 6);
-  const H = Math.round(pad.t + pad.b + Math.max(3, maxS) * 2 * r + 24), base = H - pad.b;
-  const svg = frame(W, H, `Distribution of ${plural(P.length, 'session')} by true net${day ? ' per day' : ''}`);
-  svg.append(sv('line', { x1: 0, x2: W, y1: base, y2: base, class: 'grid' }));
-  if (tk[0] < 0 && tk.at(-1) > 0) svg.append(sv('line', { x1: f1(X(0)), x2: f1(X(0)), y1: pad.t - 10, y2: base, class: 'zero' }));
-  const every = Math.ceil(tk.length / Math.max(2, Math.floor(W / 70)));
-  tk.forEach((v, i) => { if (i % every === 0 || v === 0) edgeText(svg, X(v), base + 16, W, moneyShort(v)); });
-  const latest = P.at(-1), xy = new Map();
-  for (const p of P) {
-    const [b, k] = pos.get(p), cx = X(tk[0] + (b + 0.5) * stp), cy = base - r - k * 2 * r;
-    xy.set(p, [cx, cy]);
-    svg.append(sv('circle', { cx: f1(cx), cy: f1(cy), r: f1(r * 0.86), class: p === latest ? 'dot-now' : 'dot' }));
-  }
-  const tags = [[M.best, 'Best'], [M.median, 'Median'], [M.worst, 'Worst']];
-  const used = [];
-  for (const [p, t] of tags) {
-    const [cx, cy] = xy.get(p);
-    svg.append(sv('circle', { cx: f1(cx), cy: f1(cy), r: f1(r + 2.5), class: 'ring' }));
-    let ty = cy - r - 8; while (used.some(([ux, uy]) => Math.abs(ux - cx) < 48 && Math.abs(uy - ty) < 12)) ty -= 13;
-    used.push([cx, ty]);
-    edgeText(svg, cx, f1(ty), W, t, 'lab');
-  }
-  slot.append(svg);
-  const pts = P.map((p) => xy.get(p)), order = M.sorted.map((p) => P.indexOf(p));
-  picker(svg, pts, W, H, (i) => setRO(ro, `${P[i].s.label} · ${moneySigned(P[i].y)}${day ? '/day' : ''} · rank ${M.sorted.length - M.sorted.indexOf(P[i])} of ${P.length}`, P[i].s), { xy: true, noLine: true, r: r + 1, order });
-  setRO(ro, 'Each dot is one session; the gold dot is the latest. Tap a dot to read it.');
-};
-
-/* ---------- III. bucket totals ---------- */
-const drawBuckets = (A) => (slot) => {
-  const rows = A.buckets.filter((b) => b.n > 0).map((b) => ({ label: b.label, v: b.total }));
-  if (!rows.length) return note(slot, 'No bucket totals recorded in this range.');
-  const tot = sum(rows, (r) => Math.max(0, r.v));
-  if (A.unattr != null && Math.abs(A.unattr) >= 0.005) rows.push({ label: 'Unattributed', v: A.unattr, un: true });
-  const W = slot.clientWidth, narrow = W < 520, lw = narrow ? 112 : 150, vw = narrow ? 128 : 176, rh = 40;
-  const H = rows.length * rh + 6, bmax = Math.max(...rows.map((r) => Math.abs(r.v)), 1), barW = Math.max(20, W - lw - vw - 10);
-  const svg = frame(W, H, 'Spending by bucket across the range');
-  rows.forEach((r, i) => {
-    const y = i * rh + 4, w = (Math.abs(r.v) / bmax) * barW;
-    svg.append(sv('text', { x: 0, y: y + 21, class: r.un ? 'axt' : 'lab' }, r.label));
-    svg.append(sv('rect', { x: lw, y: y + 9, width: f1(Math.max(1, w)), height: 16, class: r.v < 0 || r.un ? 'bar-neg' : 'bar' }));
-    svg.append(sv('text', { x: W - 48, y: y + 21, 'text-anchor': 'end', class: 'lab' }, money(r.v)));
-    if (!r.un && tot > 0) svg.append(sv('text', { x: W, y: y + 21, 'text-anchor': 'end', class: 'axt' }, pct(r.v / tot, 0)));
-    svg.append(sv('line', { x1: 0, x2: W, y1: y + rh - 4, y2: y + rh - 4, class: 'grid' }));
-  });
-  slot.append(svg);
-};
-
-/* ---------- III. bucket growth, small multiples on a shared scale ---------- */
-const drawMults = (A) => (slot) => {
-  const M = A.months, S = A.bucketSeries;
-  if (M.length < 2) return note(slot, 'Growth needs dated sessions spanning at least 2 months.');
-  const fast = S.filter((b) => b.g && b.g.rel != null && b.g.rel > 0).sort((a, b) => b.g.rel - a.g.rel)[0];
-  const max = Math.max(1, ...S.flatMap((b) => b.values));
-  const grid = el('div', { class: 'mults' });
-  slot.append(grid);
-  const mw = grid.clientWidth >= 520 ? (grid.clientWidth - 24) / 2 : grid.clientWidth, H = 118, top = 26, base = H - 22;
-  for (const b of S) {
-    const svg = frame(Math.floor(mw), H, `${b.label} by month; change ${growthText(b.g)}`);
-    svg.removeAttribute('tabindex');
-    const step = (mw - 4) / M.length, bw = clamp(step * 0.7, 1, 18);
-    svg.append(sv('text', { x: 0, y: 14, class: 'lab' }, b.label));
-    svg.append(sv('text', { x: mw, y: 14, 'text-anchor': 'end', class: b === fast ? 'lab-g' : 'axt' }, b === fast ? `${growthText(b.g)} · fastest` : growthText(b.g)));
-    b.values.forEach((v, i) => {
-      const h = (Math.max(0, v) / max) * (base - top);
-      svg.append(sv('rect', { x: f1(2 + step * (i + 0.5) - bw / 2), y: f1(base - h), width: f1(bw), height: f1(Math.max(h, 0)), class: b === fast ? 'bar-now' : 'bar' }));
-    });
-    svg.append(sv('line', { x1: 0, x2: mw, y1: base, y2: base, class: 'zero' }));
-    svg.append(sv('text', { x: 0, y: H - 6, class: 'axt' }, fmtMonth(M[0])));
-    svg.append(sv('text', { x: mw, y: H - 6, 'text-anchor': 'end', class: 'axt' }, fmtMonth(M.at(-1))));
-    grid.append(svg);
-  }
-};
-
-/* ---------- III. payees (derived) ---------- */
-function payeeTable(A) {
-  const top = A.recurring.slice(0, 10);
-  if (!top.length) return el('p', { class: 'note' }, 'No payee name appears in more than one session in this range yet.');
-  const spark = (v) => {
-    const w = 96, h = 24, mx = Math.max(1, ...v.map(Math.abs));
-    const s = sv('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'aria-hidden': 'true' });
-    if (v.length > 1) s.append(sv('path', { class: 'spark', d: v.map((x, i) => `${i ? 'L' : 'M'}${f1((i * w) / (v.length - 1))},${f1(h - 2 - (Math.max(0, x) / mx) * (h - 4))}`).join('') }));
-    return s;
-  };
-  return el('div', { class: 'scroll' }, el('table', { class: 't' },
-    el('thead', null, el('tr', null, el('th', null, 'Payee'), el('th', { class: 'r' }, 'Sessions'), el('th', { class: 'r' }, 'Total'), el('th', null, 'By month'), el('th', { class: 'r' }, 'Change'))),
-    el('tbody', null, top.map((p) => el('tr', null, el('td', null, p.name), el('td', { class: 'r' }, NF0.format(p.nSessions)), el('td', { class: 'r' }, money(p.total)), el('td', null, spark(p.values)), el('td', { class: 'r' }, growthText(p.g)))))));
-}
-
-/* ---------- III. category × month × amount: 3D bar field and its flat twin ---------- */
-function panelModel(A) {
-  const rows = st.panel.cat === 'buckets'
-    ? A.bucketSeries.map((b) => ({ label: b.label, values: b.values }))
-    : A.recurring.slice(0, 8).map((p) => ({ label: p.name, values: p.values }));
-  return { rows, months: A.months };
-}
-function drawHeat(slot, ro, m) {
-  const mx = Math.max(1e-9, ...m.rows.flatMap((r) => r.values.map(Math.abs)));
-  const lvl = (v) => (Math.abs(v) < 0.005 ? 'h0' : 'h' + clamp(Math.ceil((Math.abs(v) / mx) * 5), 1, 5) + (v < 0 ? ' hneg' : ''));
-  slot.append(el('div', { class: 'scroll' }, el('table', { class: 'hm' },
-    el('thead', null, el('tr', null, el('th', { scope: 'col' }, st.panel.cat === 'buckets' ? 'Bucket' : 'Payee'), m.months.map((k) => el('th', { scope: 'col' }, fmtMonthShort(k))), el('th', { scope: 'col' }, 'Total'))),
-    el('tbody', null, m.rows.map((r) => el('tr', null, el('th', { scope: 'row' }, r.label), r.values.map((v) => el('td', { class: lvl(v) }, Math.abs(v) < 0.005 ? '·' : moneyShort(v))), el('td', null, money(sum(r.values, (x) => x)))))))));
-  ro.replaceChildren(`Shade is relative to the largest cell, ${money(mx)}. Scroll sideways for more months.`);
-}
-function draw3D(slot, ro, m) {
-  const W = slot.clientWidth, H = Math.round(clamp(W * 0.6, 280, 460)), dpr = Math.min(2, window.devicePixelRatio || 1);
-  const cv = el('canvas', { class: 'c3', width: Math.round(W * dpr), height: Math.round(H * dpr), tabindex: 0, role: 'img',
-    'aria-label': `3D bars: ${m.rows.length} rows by ${m.months.length} months, height is amount. Drag or use arrow keys to rotate. The Flat view lists the same numbers.` });
-  slot.append(cv);
-  const ctx = cv.getContext('2d'), cs = getComputedStyle(document.documentElement), C = (n) => cs.getPropertyValue(n).trim();
-  const col = { bg: C('--bg'), ink: C('--ink'), ink2: C('--ink2'), mut: C('--mut'), rule: C('--rule2'), gold: C('--gold') };
-  const nx = m.months.length, nz = m.rows.length, V = st.v3;
-  const mx = Math.max(1e-9, ...m.rows.flatMap((r) => r.values.map(Math.abs)));
-  const XW = 2, ZD = clamp(nz * 0.24, 0.5, 1.5), YH = 0.85, hasNeg = m.rows.some((r) => r.values.some((v) => v < 0));
-  const bars = [];
-  m.rows.forEach((r, j) => r.values.forEach((v, i) => {
-    if (Math.abs(v) < 0.005) return;
-    bars.push({ i, j, v, x: ((i + 0.5) / nx) * XW - XW / 2, z: ((j + 0.5) / nz) * ZD - ZD / 2, hw: (0.36 * XW) / nx, hd: (0.3 * ZD) / nz, y: (v / mx) * YH });
-  }));
-  const P = (x, y, z) => {
-    const c = Math.cos(V.yaw), s = Math.sin(V.yaw), xr = x * c - z * s, zr = x * s + z * c;
-    const cp = Math.cos(V.pitch), sp = Math.sin(V.pitch);
-    return [xr, y * cp - zr * sp, y * sp + zr * cp];
-  };
-  const facing = (nxx, ny, nzz) => { const zr = nxx * Math.sin(V.yaw) + nzz * Math.cos(V.yaw); return ny * Math.sin(V.pitch) + zr * Math.cos(V.pitch) > 1e-6; };
-  const mix = (t, hex) => { const a = [1, 3, 5].map((o) => parseInt(col.bg.slice(o, o + 2), 16)), b = [1, 3, 5].map((o) => parseInt(hex.slice(o, o + 2), 16)); return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * t)).join(',')})`; };
-  let drawn = [];
-  function draw() {
-    const pad = { l: Math.min(150, W * 0.28), r: 16, t: 16, b: 36 };
-    const box = [];
-    for (const x of [-XW / 2, XW / 2]) for (const z of [-ZD / 2, ZD / 2]) for (const y of [hasNeg ? -YH : 0, YH]) box.push(P(x, y, z));
-    const xs = box.map((p) => p[0]), ys = box.map((p) => p[1]);
-    const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
-    const sc = Math.min((W - pad.l - pad.r) / (bx1 - bx0), (H - pad.t - pad.b) / (by1 - by0));
-    const ox = pad.l - bx0 * sc + ((W - pad.l - pad.r) - (bx1 - bx0) * sc) / 2, oy = pad.t + by1 * sc;
-    const S = (x, y, z) => { const p = P(x, y, z); return [ox + p[0] * sc, oy - p[1] * sc, p[2]]; };
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = col.bg; ctx.fillRect(0, 0, W, H);
-    ctx.lineWidth = 1; ctx.strokeStyle = col.rule;
-    const line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
-    const c4 = [[-XW / 2, -ZD / 2], [XW / 2, -ZD / 2], [XW / 2, ZD / 2], [-XW / 2, ZD / 2]].map(([x, z]) => S(x, 0, z));
-    for (let k = 0; k < 4; k++) line(c4[k], c4[(k + 1) % 4]);
-    m.rows.forEach((_, j) => { const z = ((j + 0.5) / nz) * ZD - ZD / 2; line(S(-XW / 2, 0, z), S(XW / 2, 0, z)); });
-    drawn = [];
-    const order = bars.map((b) => ({ b, d: P(b.x, b.y / 2, b.z)[2] })).sort((a, b) => a.d - b.d);
-    for (const { b } of order) {
-      const y0 = Math.min(0, b.y), y1 = Math.max(0, b.y), x0 = b.x - b.hw, x1 = b.x + b.hw, z0 = b.z - b.hd, z1 = b.z + b.hd;
-      const faces = [
-        [[0, 1, 0], [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], 0.95],
-        [[0, -1, 0], [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], 0.4],
-        [[1, 0, 0], [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], 0.5],
-        [[-1, 0, 0], [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], 0.5],
-        [[0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], 0.7],
-        [[0, 0, -1], [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], 0.7]
-      ];
-      const sel = V.sel && V.sel.i === b.i && V.sel.j === b.j && V.sel.cat === st.panel.cat;
-      const polys = [];
-      for (const [n, pts, t] of faces) {
-        if (!facing(...n)) continue;
-        const sp = pts.map((p) => S(...p));
-        ctx.beginPath(); sp.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
-        ctx.fillStyle = mix(t, sel ? col.gold : col.ink2); ctx.fill();
-        polys.push(sp);
-      }
-      drawn.push({ b, polys });
-    }
-    ctx.font = `11px ${getComputedStyle(document.body).fontFamily}`;
-    ctx.fillStyle = col.ink2; ctx.textBaseline = 'middle';
-    m.rows.forEach((r, j) => {
-      const z = ((j + 0.5) / nz) * ZD - ZD / 2, a = S(-XW / 2, 0, z), b = S(XW / 2, 0, z), p = a[0] <= b[0] ? a : b;
-      ctx.textAlign = 'right'; ctx.fillText(r.label.length > 22 ? r.label.slice(0, 21) + '…' : r.label, p[0] - 8, p[1]);
-    });
-    const zf = S(0, 0, ZD / 2)[2] >= S(0, 0, -ZD / 2)[2] ? ZD / 2 : -ZD / 2, every = Math.max(1, Math.ceil(nx / Math.max(2, Math.floor(W / 80))));
-    ctx.fillStyle = col.mut; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    m.months.forEach((k, i) => { if (i % every) return; const p = S(((i + 0.5) / nx) * XW - XW / 2, 0, zf * 1.08 + Math.sign(zf) * 0.04); ctx.fillText(fmtMonthShort(k), p[0], p[1] + 2); });
-  }
-  const inPoly = (x, y, pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
-  let raf = 0; const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
-  const say = (b) => ro.replaceChildren(b ? `${m.rows[b.j].label} · ${fmtMonth(m.months[b.i])} · ${money(b.v)}` : `Tallest bar ${money(mx)}. Drag to rotate; tap a bar to read it.`);
-  let down = null;
-  cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => {
-    if (!down || down.id !== e.pointerId) return;
-    const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!down.moved && Math.hypot(dx, dy) < 5) return;
-    down.moved = true; down.x = e.clientX; down.y = e.clientY;
-    V.yaw += dx * 0.01;
-    if (e.pointerType === 'mouse') V.pitch = clamp(V.pitch + dy * 0.006, 0.12, 1.35);
-    sched();
-  });
-  const end = (e) => {
-    if (!down || down.id !== e.pointerId) return;
-    if (!down.moved && e.type === 'pointerup') {
-      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width), y = (e.clientY - r.top) * (H / r.height);
-      let hit = null;
-      for (let k = drawn.length - 1; k >= 0 && !hit; k--) if (drawn[k].polys.some((p) => inPoly(x, y, p))) hit = drawn[k].b;
-      V.sel = hit ? { i: hit.i, j: hit.j, cat: st.panel.cat } : null; say(hit); sched();
-    }
-    down = null;
-  };
-  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  cv.addEventListener('keydown', (e) => {
-    const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
-    if (!k) return; e.preventDefault(); V.yaw += k[0]; V.pitch = clamp(V.pitch + k[1], 0.12, 1.35); sched();
-  });
-  V.redraw = sched;
-  draw(); say(null);
-}
-
-/* ---------- page structure ---------- */
-function fig(title, basis, draw, table, extra) {
-  const slot = el('div', { class: 'slot' }), ro = el('p', { class: 'readout', 'aria-live': 'polite' }), tb = el('div', { class: 'tbl scroll', hidden: true });
-  let tbtn = null;
-  if (table) {
-    tbtn = el('button', { type: 'button', class: 'btn', 'aria-expanded': 'false' }, 'Table');
-    tbtn.addEventListener('click', () => {
-      const open = tbtn.getAttribute('aria-expanded') !== 'true';
-      tbtn.setAttribute('aria-expanded', String(open)); tb.hidden = !open;
-      if (open && !tb.firstChild) tb.append(dataTable(table()));
-    });
-  }
-  if (draw) st.drawers.push({ slot, ro, fn: draw });
-  return el('figure', { class: 'fig' }, el('div', { class: 'fig-head' }, el('div', null, el('h3', null, title), basis ? el('p', { class: 'basis' }, basis) : null), tbtn), extra, slot, draw ? ro : null, tb);
-}
-function dataTable({ head, rows, num = [] }) {
-  return el('table', { class: 't' }, el('thead', null, el('tr', null, head.map((h, i) => el('th', { class: num.includes(i) ? 'r' : null }, h)))),
-    el('tbody', null, rows.map((r) => el('tr', null, r.map((c, i) => el('td', { class: num.includes(i) ? 'r' : null }, c))))));
-}
-function figs(items) {
-  return el('dl', { class: 'figs' }, items.map(([k, v, b, cls]) => el('div', { class: 'fig-i' }, el('dt', null, k), el('dd', { class: cls || null }, v, b ? el('span', { class: 'basis' }, b) : null))));
-}
-const qHead = (n, t, id) => el('header', { class: 'q-head' }, el('span', { class: 'q-num' }, n), el('h2', { id }, t));
-const qSec = (n, t, id, kids) => el('section', { class: 'q', 'aria-labelledby': id }, qHead(n, t, id), el('div', { class: 'q-body' }, kids));
-
-function secI(A, hs) {
-  const k = [];
-  if (!A.nNet) k.push(el('p', { class: 'verdict' }, 'No true net is recorded for the sessions in this range.'));
+/* ---------- rendering the answers ---------- */
+const qhead = (n, t, id) => el('header', { class: 'qh' }, el('span', { class: 'qn' }, n), el('h2', { id }, t));
+function renderQ1(A) {
+  const k = [qhead('I', 'Am I ahead?', 'h-q1')], L = el('div');
+  k.push(L);
+  if (!A.nNet) L.append(el('p', { class: 'sent' }, 'No session in the record carries a true net.'));
   else {
-    const pos = A.totalNet >= 0;
-    k.push(el('p', { class: 'lead' }, moneySigned(A.totalNet)));
-    k.push(el('p', { class: 'verdict' }, `${pos ? 'Ahead.' : 'Behind.'} True net is ${pos ? 'positive' : 'negative'} across ${plural(A.nNet, 'session')}${A.first != null ? ', ' + fmtSpan(A.first, A.last) : ''}.${A.shareKept != null ? ` You kept ${pct(A.shareKept)} of recorded income.` : ''}`));
+    L.append(el('p', { class: 'lead' }, signed(A.net)));
+    L.append(el('p', { class: 'verdict' }, `${A.net > 0.004 ? 'Ahead' : A.net < -0.004 ? 'Behind' : 'Even'}. Lifetime true net.`));
   }
-  const miss = A.n - A.nNet, missC = A.n - A.nComplete;
-  k.push(figs([
-    [hs.range === 'all' ? 'Lifetime true net' : 'True net, range', moneySigned(A.totalNet), `Σ trueNetRevenue, ${plural(A.nNet, 'session')}${miss ? `; ${miss} without it excluded` : ''}`],
-    ['Recorded income', money(A.totalIncome), `Σ spendableIncome, ${plural(A.nComplete, 'session')}${missC ? `; ${missC} incomplete excluded` : ''}`],
-    ['Recorded spending', money(A.totalSpend), 'Σ (income − true net), same sessions'],
-    ['Share kept', pct(A.shareKept), 'true net ÷ income, same sessions'],
-    ['Per session', moneySigned(A.avgSession), `mean true net, ${plural(A.nNet, 'session')}`],
-    ['Per month', moneySigned(A.avgMonth), A.unionDays ? `true net ÷ ${NF0.format(A.unionDays)} recorded days × 30.44` : 'needs dated sessions'],
-    ['Sessions', NF0.format(A.n), A.undated ? `${A.undated} undated, excluded from time figures` : 'all dated'],
-    ['Dates', A.first != null ? fmtSpan(A.first, A.last) : '—', A.spanDays ? `${plural(A.spanDays, 'day')}, ${pct(A.coverage, 0)} covered by sessions${A.overlap ? '; some sessions overlap' : ''}` : '', 'sm']
-  ]));
-  k.push(fig('Cumulative true net', 'Running Σ trueNetRevenue in date order, stepping at each session’s end date.', drawCum(A),
-    () => ({ head: ['Session', 'True net', 'Running'], num: [1, 2], rows: A.cum.map((p) => [p.s.label, moneySigned(p.s.net), moneySigned(p.c)]) })));
-  const day = hs.basis === 'day';
-  k.push(fig('Income against spending', `${day ? 'Per day of each session. ' : 'Per session. '}Spending = income − true net. Plain fill: income above spending. Hatched: spending above income.`, drawIvS(A, day),
-    () => ({ head: ['Session', 'Income', 'Spending', 'Gap'], num: [1, 2, 3], rows: ivsPoints(A, day).map((p) => [p.s.label, money(p.inc), money(p.sp), moneySigned(p.inc - p.sp)]) })));
-  return qSec('I', 'Am I ahead?', 'h-q1', k);
+  L.append(el('p', { class: 'basis' }, [plural(A.n, 'session'), A.first != null ? monthSpan(A.first, A.last) : 'no dated sessions'].join(' · ')));
+  const fig = (t, v, b) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, v), el('p', { class: 'basis' }, b));
+  k.push(el('dl', { class: 'figs' },
+    fig('Income recorded', money(A.income), 'Lifetime, spendable income'),
+    fig('Spent', money(A.spent), 'Lifetime, recorded and estimated'),
+    fig('Kept', pct(A.kept), 'Share of income, true net ÷ income')));
+  const gaps = [];
+  if (A.nNet < A.n) gaps.push(`${plural(A.n - A.nNet, 'session')} without a true net, not in the lifetime figure`);
+  if (A.nInc < A.n) gaps.push(`${plural(A.n - A.nInc, 'session')} without income`);
+  if (A.nSp < A.n) gaps.push(`${plural(A.n - A.nSp, 'session')} missing a spending total, not in Spent`);
+  if (A.nDated < A.n) gaps.push(`${plural(A.n - A.nDated, 'session')} without valid dates, not in the date range`);
+  if (gaps.length) L.append(el('p', { class: 'note' }, `Gaps in the record: ${gaps.join('; ')}.`));
+  $('q1').replaceChildren(...k);
 }
-
-function secII(A, hs) {
-  const T = A.trend, k = [], day = hs.basis === 'day';
-  if (!T.enough) {
-    k.push(el('p', { class: 'verdict' }, 'Too few sessions to call a direction.'));
-    k.push(el('p', { class: 'verdict-sub' }, `A trend needs 5 dated sessions with a true net; this range has ${T.n}.`));
-  } else {
-    k.push(el('p', { class: 'verdict' }, T.dir === 'up' ? 'Improving.' : T.dir === 'down' ? 'Worsening.' : 'No clear direction.'));
-    k.push(el('p', { class: 'verdict-sub' }, `Net per day ${T.slope >= 0 ? 'rising' : 'falling'} about ${money(Math.abs(T.slope * 30.4375))} per month (Theil–Sen slope of true net ÷ session days, ${plural(T.n, 'session')}). Mann–Kendall p = ${T.p.toFixed(2)}; a direction is called only when p < 0.10.`));
+function renderQ2(A) {
+  const k = [qhead('II', 'Which way is it going?', 'h-q2')];
+  if (A.cmp) {
+    const { last, prior } = A.cmp, d = last - prior;
+    k.push(el('p', { class: 'sent' }, `The last 3 sessions averaged ${signed(last)} true net; the 3 before them averaged ${signed(prior)}. ` +
+      (Math.abs(d) < 0.005 ? 'No change.' : `Recent sessions are ${d > 0 ? 'better' : 'worse'} by ${money(Math.abs(d))} per session.`)));
+  } else if (A.nNet) {
+    k.push(el('p', { class: 'sent' }, `${plural(A.nNet, 'session')} recorded so far, averaging ${signed(A.avgNet)} true net per session.`));
+    k.push(el('p', { class: 'basis' }, 'The last-3 against prior-3 comparison begins at 6 sessions.'));
   }
-  const u = day ? ' per day' : '';
-  k.push(fig(`True net by session${u}`, `${day ? 'trueNetRevenue ÷ session.days; undated sessions excluded. ' : 'trueNetRevenue as recorded. '}Bars in date order; gold is the latest. Trend is a Theil–Sen line through the bars shown.`, drawNet(A, day),
-    () => ({ head: ['Session', `True net${u}`], num: [1], rows: netPoints(A, day).map((p) => [p.s.label, moneySigned(p.y)]) })));
-  const M = bmw(netPoints(A, day));
-  const bm = M ? el('dl', { class: 'bmw' }, [['Best', M.best], ['Median', M.median], ['Worst', M.worst]].map(([t, p]) => el('div', null, el('dt', null, t), el('dd', null, moneySigned(p.y) + (day ? '/day' : '')), el('a', { href: hrefSession(p.s.id) }, p.s.label)))) : null;
-  k.push(fig(`Session outcomes${u}`, `Distribution of true net${u}. Median is the middle session (lower middle when the count is even).`, drawDist(A, day), null, bm));
-  k.push(fig('Burn rate', 'burnPerDay as recorded by Fintech, with a centred 3-session median. Not recomputed here.', drawBurn(A),
-    () => ({ head: ['Session', 'Burn / day'], num: [1], rows: A.burn.map((s) => [s.label, money(s.burn)]) })));
-  return qSec('II', 'Which way is it going?', 'h-q2', k);
+  const slot = el('div', { class: 'chart', id: 'chart' });
+  k.push(slot);
+  const notIn = A.nNet - A.series.length;
+  k.push(el('p', { class: 'basis' }, `Cumulative true net, session by session, oldest to newest.${notIn ? ` ${plural(notIn, 'session')} with no date or send time cannot be placed in order and ${notIn === 1 ? 'is' : 'are'} left off the line.` : ''}`));
+  $('q2').replaceChildren(...k);
+  drawChart();
+}
+function drawChart() {
+  const slot = $('chart'); if (!slot || !st.A) return;
+  const P = st.A.series; slot.replaceChildren();
+  if (!P.length) { slot.append(el('p', { class: 'note' }, 'No session can be placed on the line yet.')); return; }
+  const W = Math.max(240, Math.floor(slot.clientWidth)), H = Math.round(Math.min(190, Math.max(140, W * 0.36)));
+  const pad = { l: 2, r: 92, t: 14, b: 22 };
+  const pts = [0]; let c = 0; for (const s of P) pts.push(c += s.net);
+  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / (pts.length - 1);
+  const Y = (v) => pad.t + ((hi - v) * (H - pad.t - pad.b)) / span;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const svg = sv('svg', { class: 'ch', width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}` });
+  svg.append(sv('title', null, `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}`));
+  const y0 = r1(Y(0));
+  svg.append(sv('line', { x1: 0, x2: W - pad.r + 4, y1: y0, y2: y0, class: 'zl' }));
+  svg.append(sv('path', { d: pts.map((v, i) => `${i ? 'L' : 'M'}${r1(X(i))},${r1(Y(v))}`).join(''), class: 'ln' }));
+  const ex = r1(X(pts.length - 1)), ey = r1(Y(c));
+  svg.append(sv('rect', { x: ex - 3, y: ey - 3, width: 6, height: 6, fill: '#000' }));
+  svg.append(sv('text', { x: ex + 10, y: ey + 4, class: 'tv' }, signed(c)));
+  if (Math.abs(ey - y0) >= 16) svg.append(sv('text', { x: ex + 10, y: y0 + 4, class: 'tx' }, '$0'));
+  const a = P[0], z = P.at(-1);
+  const dlab = (s, end) => (s.dated ? fmtMonth(end ? s.end : s.start) : fmtMonth(s.order));
+  svg.append(sv('text', { x: 0, y: H - 4, class: 'tx' }, dlab(a, false)));
+  if (P.length > 1 || a.dated) svg.append(sv('text', { x: W - pad.r, y: H - 4, 'text-anchor': 'end', class: 'tx' }, dlab(z, true)));
+  slot.append(svg);
+  st.chartW = slot.clientWidth;
+}
+function renderQ3(A) {
+  const k = [qhead('III', 'Where does it go?', 'h-q3')];
+  if (!(A.catSum > 0)) k.push(el('p', { class: 'sent' }, 'No spending is recorded yet.'));
+  else {
+    const ns = new Set(A.cats.map((c) => c.n)), same = ns.size === 1;
+    k.push(el('ul', { class: 'cats' }, A.cats.map((c) => el('li', null,
+      el('span', null, c.label + (c.est ? ' (est.)' : ''),
+        !same && c.n < A.n ? el('span', { class: 'rise' }, `in ${NF0.format(c.n)} of ${plural(A.n, 'session')}`) : null,
+        c.rise ? el('span', { class: 'rise' }, el('b', null, 'Rising'), ` ${money(c.rise.last)} vs ${money(c.rise.prior)} per session`) : null),
+      el('span', { class: 'amt r' }, money(c.total)),
+      el('span', { class: 'sh' }, pct(c.total / A.catSum, 0))))));
+    if (same && A.cats[0].n < A.n) k.push(el('p', { class: 'note' }, `From ${NF0.format(A.cats[0].n)} of ${plural(A.n, 'session')}; the rest carry no category totals.`));
+  }
+  k.push(el('p', { class: 'basis' }, 'Lifetime totals, ranked. Share of all spending, recorded and estimated. Gas and groceries are Fintech estimates.'));
+  k.push(el('p', { class: 'basis' }, A.riseReady ? `Rising: the last 3 sessions averaged at least ${Math.round((RISE_RATIO - 1) * 100)}% and $${RISE_FLOOR} more than the 3 before.` : 'Rising marks begin at 6 sessions.'));
+  $('q3').replaceChildren(...k);
 }
 
-function secIII(A) {
-  const k = [];
-  const bs = A.buckets.filter((b) => b.n > 0 && b.total > 0), tot = sum(bs, (b) => b.total);
-  const top = bs.slice().sort((a, b) => b.total - a.total)[0];
-  const fast = A.bucketSeries.filter((b) => b.g && b.g.rel != null && b.g.rel > 0).sort((a, b) => b.g.rel - a.g.rel)[0];
-  if (top) {
-    k.push(el('p', { class: 'verdict' }, `Most goes to ${top.label.toLowerCase()}: ${pct(top.total / tot, 0)} of bucketed spending.`));
-    k.push(el('p', { class: 'verdict-sub' }, A.months.length < 3 ? 'Growth needs dated sessions across at least 3 months.'
-      : fast ? `${fast.label} is growing fastest: ${pctSigned(fast.g.rel)} in daily rate, first third of months against the last third.`
-        : 'No bucket’s daily rate is higher in the last third of months than in the first.'));
-  } else k.push(el('p', { class: 'verdict' }, 'No bucket totals are recorded in this range.'));
-  k.push(fig('Where it goes', `Σ of each totals field across ${plural(A.n, 'session')}. Gas and groceries are Fintech estimates.${A.unattr != null ? ` Unattributed = recorded spending − the four buckets, over ${plural(A.nFull, 'session')} that carry all four.` : ''}`, drawBuckets(A),
-    () => ({ head: ['Bucket', 'Total', 'Sessions'], num: [1, 2], rows: A.buckets.map((b) => [b.label, money(b.total), String(b.n)]).concat(A.unattr != null ? [['Unattributed', money(A.unattr), String(A.nFull)]] : []) })));
-  k.push(fig('Bucket growth', 'Monthly totals on one shared scale; each session is spread evenly over its own days. Change compares the daily rate in the first and last third of months.', drawMults(A),
-    () => ({ head: ['Month', ...BUCKETS.map((b) => b.label)], num: [1, 2, 3, 4], rows: A.months.map((m, i) => [fmtMonth(m), ...A.bucketSeries.map((b) => money(b.values[i]))]) })));
-  const pf = fig('Recurring payees', `Derived from entry names in Out of pocket and Bank initiated, matched after trimming and lower-casing; differently typed names stay separate. Recurring = in 2+ sessions. ${plural(A.payees.length, 'distinct name')} in range${A.noAmt ? `; ${A.noAmt} entries without an amount skipped` : ''}.`);
-  pf.append(payeeTable(A));
-  k.push(pf);
-  /* 3D panel */
-  const tools = el('div', { class: 'tools' });
-  const pslot = el('div', { class: 'slot' }), pro = el('p', { class: 'readout', 'aria-live': 'polite' });
-  const draw = (slot, ro) => {
-    const m = panelModel(A);
-    if (!m.months.length || !m.rows.length) return note(slot, st.panel.cat === 'payees' ? 'No recurring payees with dated entries in this range.' : 'Needs dated sessions.');
-    if (st.panel.mode === '3d') draw3D(slot, ro, m); else drawHeat(slot, ro, m);
-  };
-  const redraw = () => { pslot.replaceChildren(); pro.replaceChildren(); draw(pslot, pro); sync(); };
-  const seg = (label, key, opts) => {
-    const g = el('div', { class: 'seg', role: 'group', 'aria-label': label });
-    for (const [v, t] of opts) { const b = btn(t, () => { st.panel[key] = v; redraw(); }); b.dataset.k = key; b.dataset.v = v; g.append(b); }
-    return g;
-  };
-  const rot = el('div', { class: 'seg', role: 'group', 'aria-label': 'Rotate' },
-    btn('←', () => { st.v3.yaw -= 0.2; st.v3.redraw?.(); }, { 'aria-label': 'Rotate left' }),
-    btn('→', () => { st.v3.yaw += 0.2; st.v3.redraw?.(); }, { 'aria-label': 'Rotate right' }),
-    btn('↑', () => { st.v3.pitch = clamp(st.v3.pitch + 0.12, 0.12, 1.35); st.v3.redraw?.(); }, { 'aria-label': 'Tilt down toward top view' }),
-    btn('↓', () => { st.v3.pitch = clamp(st.v3.pitch - 0.12, 0.12, 1.35); st.v3.redraw?.(); }, { 'aria-label': 'Tilt toward side view' }));
-  tools.append(seg('Rows', 'cat', [['buckets', 'Buckets'], ['payees', 'Payees']]), seg('View', 'mode', [['3d', '3D'], ['flat', 'Flat']]), rot);
-  const sync = () => { for (const b of tools.querySelectorAll('[data-k]')) b.setAttribute('aria-pressed', String(st.panel[b.dataset.k] === b.dataset.v)); rot.hidden = st.panel.mode !== '3d'; };
-  sync();
-  st.drawers.push({ slot: pslot, ro: pro, fn: draw });
-  k.push(el('figure', { class: 'fig' }, el('div', { class: 'fig-head' }, el('div', null, el('h3', null, 'Category × month × amount'),
-    el('p', { class: 'basis' }, 'Each bar is one row in one month; height is the amount. Buckets are spread over session days; payees use each entry’s own date. Flat shows the same numbers as a table.'))), tools, pslot, pro));
-  return qSec('III', 'Where does the money go?', 'h-q3', k);
-}
-
-function schemaReport() {
-  const a = st.all, c = (f) => a.filter(f).length;
-  const parts = [[c((s) => !s.dated), 'undated'], [c((s) => s.savedMs == null), 'without savedAt'], [c((s) => s.net == null), 'missing trueNetRevenue'], [c((s) => s.income == null), 'missing spendableIncome'],
-    [c((s) => s.burn == null), 'missing burnPerDay'], [c((s) => s.daysMismatch), 'where session.days ≠ end − start + 1'], [c((s) => s.unknownTop.length), 'with unrecognised top-level fields']].filter(([n]) => n);
-  return parts.length ? `Schema check, all ${plural(a.length, 'session')}: ${parts.map(([n, t]) => `${n} ${t}`).join(' · ')}.` : `Schema check: all ${plural(a.length, 'session')} carry the expected fields.`;
-}
-function secIV(A) {
-  const q = el('input', { type: 'search', id: 'rec-q', placeholder: 'Name, note, amount or date', autocomplete: 'off', spellcheck: 'false' });
-  q.value = st.search;
-  const count = el('p', { class: 'basis', 'aria-live': 'polite' }), tbody = el('tbody');
-  const rec = (s) => (s.recB == null && s.recG == null ? '—' : s.recB && s.recG ? 'Both' : s.recB ? 'Bank' : s.recG ? 'Grocery' : 'None');
-  const fill = () => {
-    const terms = st.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const rows = A.list.slice().reverse().filter((s) => terms.every((t) => s.search.includes(t)));
-    tbody.replaceChildren(...rows.map((s) => el('tr', null,
-      el('td', null, el('a', { class: 'rowlink', href: hrefSession(s.id) }, s.label)),
-      el('td', { class: 'r' }, s.days != null ? NF0.format(s.days) : '—'),
-      el('td', { class: 'r' }, money(s.income)), el('td', { class: 'r' }, money(s.spend)), el('td', { class: 'r' }, moneySigned(s.net)), el('td', null, rec(s)))));
-    if (!rows.length) tbody.append(el('tr', null, el('td', { class: 'm', colspan: 6 }, 'No session matches.')));
-    count.textContent = `${rows.length} of ${plural(A.n, 'session')} in this range${terms.length ? ' match the search' : ''}. Choose All for the full record.`;
-  };
-  q.addEventListener('input', () => { st.search = q.value; fill(); });
-  fill();
-  return qSec('IV', 'The record', 'h-q4', [
-    el('p', { class: 'verdict' }, `${plural(st.all.length, 'session')} on permanent record.`),
-    el('p', { class: 'verdict-sub' }, schemaReport()),
-    el('div', { class: 'tools' }, btn('Export JSON', exportJSON), btn('Sessions CSV', exportSessionsCSV), btn('Entries CSV', exportEntriesCSV)),
-    el('p', { class: 'basis' }, `Exports always contain your full history, all ${plural(st.all.length, 'session')}, every field as stored, whatever range is selected.`),
-    el('figure', { class: 'fig' }, el('div', { class: 'fig-head' }, el('div', null, el('h3', null, el('label', { for: 'rec-q' }, 'Search sessions')), count)),
-      el('div', { class: 'tools' }, q),
-      el('div', { class: 'scroll tbl' }, el('table', { class: 't' },
-        el('thead', null, el('tr', null, el('th', null, 'Dates'), el('th', { class: 'r' }, 'Days'), el('th', { class: 'r' }, 'Income'), el('th', { class: 'r' }, 'Spending'), el('th', { class: 'r' }, 'True net'), el('th', null, 'Reconciled'))), tbody)))
-  ]);
-}
-
-function runDrawers() {
-  for (const d of st.drawers) { d.slot.replaceChildren(); d.ro.replaceChildren(); d.fn(d.slot, d.ro); }
-  st.lastW = $('overview').clientWidth;
-}
-function renderOverview(hs) {
-  const root = $('overview');
-  root.replaceChildren(); st.drawers = [];
-  const A = agg(hs);
-  if (!A.n) { root.append(el('p', { class: 'note' }, 'No session ends inside this range. Widen the dates or choose All.')); return; }
-  root.append(secI(A, hs), secII(A, hs), secIII(A), secIV(A));
-  runDrawers();
-}
-
-/* ---------- one session, every field ---------- */
-const TOTAL_LABELS = { spendableIncome: 'Total spendable income', outOfPocket: 'Out of pocket', bankInitiated: 'Bank initiated', estGas: 'Est. gas', estGroceries: 'Est. groceries', totalExpenses: 'Total expenses', actualRevenue: 'Actual total revenue', trueNetRevenue: 'True net revenue', burnPerDay: 'Burn per day' };
-const LIST_LABELS = { outOfPocket: 'Out of pocket expenses', bankInitiated: 'Bank initiated expenses', fillUps: 'Fill ups', bankReconciliation: 'Bank reconciliation', groceryBudget: 'Grocery budget' };
-const REC_LABELS = { bank: 'Bank reconciliation', grocery: 'Grocery budget' };
-function anyText(v) {
-  if (v == null) return '—';
-  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
-  if (typeof v === 'number') return String(v);
-  if (typeof v === 'string') return v;
-  if (isTs(v)) { const ms = tsMs(v); return ms != null ? new Date(ms).toLocaleString('en-US') : '—'; }
+/* ---------- the archive ---------- */
+const LABELS = {
+  session: { start: 'Start', end: 'End', days: 'Days' },
+  totals: { spendableIncome: 'Total spendable income', outOfPocket: 'Out of pocket', bankInitiated: 'Bank initiated', totalExpenses: 'Total expenses', actualRevenue: 'Actual total revenue', estGas: 'Est. gas', estGroceries: 'Est. groceries', trueNetRevenue: 'True net revenue', burnPerDay: 'Burn per day' },
+  split: { savings: 'Savings (50%)', fun: 'Fun (30%)', invest: 'Invest (20%)' },
+  goal: { name: 'Name', current: 'Current', target: 'Target' },
+  recon: { startingBalance: 'Starting balance', deducted: 'Deducted', endingBalance: 'Ending balance', reconciled: 'Reconciled' }
+};
+const ENTRY_LISTS = { outOfPocket: 'Out of pocket', bankInitiated: 'Bank initiated', fillUps: 'Fill ups', bankReconciliation: 'Bank reconciliation', groceryBudget: 'Grocery budget' };
+const RECONS = { bank: 'Bank reconciliation balance', grocery: 'Grocery budget balance' };
+const RECON_MONEY = new Set(['startingBalance', 'deducted', 'endingBalance']);
+const KNOWN_TOP = ['schema', 'exportedAt', 'savedAt', 'session', 'totals', 'entries', 'reconciliation', 'goal', 'split', 'scratchpad'];
+const json = (v) => JSON.stringify(plain(v), null, 2);
+function valText(v) {
+  if (v === null) return 'null';
+  if (v === undefined) return '';
+  if (typeof v === 'string') return v === '' ? '(empty)' : v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (isTs(v)) { const ms = tsMs(v); return ms != null ? stamp(ms) : '(invalid timestamp)'; }
   return JSON.stringify(plain(v));
 }
-const moneyText = (v) => (num(v) != null ? money(num(v)) : anyText(v));
-const ordered = (o, pref) => [...pref.filter((k) => k in o), ...Object.keys(o).filter((k) => !pref.includes(k))];
-const dsec = (title, ...kids) => el('section', { class: 'dsec' }, el('h3', null, title), kids);
-function kvTable(o, labels, fmt) {
+function cell(v, isMoney) {
+  if (isMoney && fin(v)) return el('td', { class: 'r', title: String(v) }, money(v));
+  return el('td', { class: v === null || v === '' ? 'muted' : null }, valText(v));
+}
+const ordered = (o, pref) => { const ks = Object.keys(o); return [...pref.filter((k) => ks.includes(k)), ...ks.filter((k) => !pref.includes(k))]; };
+function kv(o, labels, isMoney) {
+  if (!plainObj(o)) return el('pre', null, json(o));
   const keys = ordered(o, Object.keys(labels));
-  if (!keys.length) return el('p', { class: 'note' }, 'None recorded.');
-  return el('table', { class: 't' }, el('tbody', null, keys.map((k) => el('tr', null, el('td', null, labels[k] || k), el('td', { class: 'r' }, fmt(o[k], k))))));
+  if (!keys.length) return el('p', { class: 'note' }, 'Empty.');
+  return el('table', { class: 't' }, el('tbody', null, keys.map((k) => el('tr', null,
+    el('th', { scope: 'row' }, labels[k] || k, labels[k] ? el('span', { class: 'k' }, k) : null), cell(o[k], isMoney(k))))));
 }
 function entryTable(rows) {
-  const objs = arr(rows).map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : { value: x }));
-  if (!objs.length) return el('p', { class: 'note' }, 'None.');
-  const keys = []; for (const o of objs) for (const k of ordered(o, ['date', 'name', 'amount', 'status'])) if (!keys.includes(k)) keys.push(k);
-  const pref = ['date', 'name', 'amount', 'status'];
+  if (!Array.isArray(rows)) return el('pre', null, json(rows));
+  if (!rows.length) return el('p', { class: 'note' }, 'None.');
+  const objs = rows.map((x) => (plainObj(x) ? x : { '(value)': x }));
+  const pref = ['date', 'name', 'amount', 'status', 'id'], keys = [];
+  for (const o of objs) for (const k of Object.keys(o)) if (!keys.includes(k)) keys.push(k);
   keys.sort((a, b) => (pref.indexOf(a) + 1 || 99) - (pref.indexOf(b) + 1 || 99));
-  const isAmt = (k) => /amount/i.test(k), cell = (o, k) => (k === 'date' && dayNum(o[k]) != null ? fmtDay(dayNum(o[k])) : isAmt(k) ? moneyText(o[k]) : anyText(o[k]));
-  const amtKey = keys.find(isAmt);
   return el('div', { class: 'scroll' }, el('table', { class: 't' },
-    el('thead', null, el('tr', null, keys.map((k) => el('th', { class: isAmt(k) ? 'r' : null }, k)))),
-    el('tbody', null, objs.map((o) => el('tr', null, keys.map((k) => el('td', { class: isAmt(k) ? 'r' : null }, k in o ? cell(o, k) : ''))))),
-    amtKey ? el('tfoot', null, el('tr', null, keys.map((k, i) => el('td', { class: isAmt(k) ? 'r' : null }, k === amtKey ? money(sum(objs, (o) => num(o[k]) || 0)) : i === 0 ? 'Σ' : '')))) : null));
+    el('thead', null, el('tr', null, keys.map((k) => el('th', { scope: 'col', class: k === 'amount' ? 'r' : null }, k)))),
+    el('tbody', null, objs.map((o) => el('tr', null, keys.map((k) => (Object.prototype.hasOwnProperty.call(o, k) ? cell(o[k], k === 'amount') : el('td', null))))))));
 }
 function renderDetail(s) {
-  const root = $('detail'), raw = s.raw, i = st.sorted.indexOf(s), older = st.sorted[i - 1], newer = st.sorted[i + 1];
-  const S = obj(raw.session), T = obj(raw.totals), E = obj(raw.entries), R = obj(raw.reconciliation), G = obj(raw.goal);
-  root.replaceChildren();
-  add(root, [
-    el('nav', { class: 'dnav', 'aria-label': 'Session navigation' }, el('a', { href: hrefOverview() }, '← Overview'), older ? el('a', { href: hrefSession(older.id) }, 'Older session') : null, newer ? el('a', { href: hrefSession(newer.id) }, 'Newer session') : null),
-    el('header', { class: 'dhead' }, el('h2', { tabindex: -1, id: 'detail-h' }, s.label),
-      el('p', { class: 'basis' }, [s.days != null ? plural(s.days, 'day') : null, s.savedMs != null ? `saved ${new Date(s.savedMs).toLocaleString('en-US')}` : 'no save date', `id ${s.id}`].filter(Boolean).join(' · '))),
-    figs([['Income', money(s.income), 'spendableIncome'], ['Spending', money(s.spend), 'income − true net'], ['True net', moneySigned(s.net), 'trueNetRevenue'], ['Burn / day', money(s.burn), 'burnPerDay']]),
-    s.daysMismatch ? el('p', { class: 'basis' }, `session.days is ${s.storedDays}; the dates span ${s.spanDays} days inclusive. Per-day figures use session.days.`) : null,
-    dsec('Session fields', kvTable(S, { start: 'start', end: 'end', days: 'days' }, (v) => anyText(v))),
-    dsec('Summary', kvTable(T, TOTAL_LABELS, (v) => moneyText(v))),
-    ordered(E, Object.keys(LIST_LABELS)).map((k) => dsec(LIST_LABELS[k] || k, entryTable(E[k]))),
-    ordered(R, Object.keys(REC_LABELS)).map((k) => dsec(REC_LABELS[k] || k, kvTable(obj(R[k]), { startingBalance: 'Starting balance', endingBalance: 'Ending balance', reconciled: 'Reconciled' }, (v, kk) => (kk === 'reconciled' ? anyText(v) : moneyText(v))))),
-    Object.keys(G).length ? dsec(`Goal${G.name ? ': ' + str(G.name) : ''}`, kvTable(G, { name: 'Name', current: 'Current', target: 'Target' }, (v, kk) => (kk === 'name' ? anyText(v) : moneyText(v))), num(G.target) > 0 && num(G.current) != null ? el('p', { class: 'basis' }, `${pct(num(G.current) / num(G.target), 0)} of target at the time this session was sent.`) : null) : null,
-    raw.scratchpad != null && raw.scratchpad !== '' ? dsec('Pending / uncleared scratchpad', el('pre', { class: 'raw' }, str(raw.scratchpad) || anyText(raw.scratchpad))) : null,
-    s.unknownTop.length ? dsec('Other stored fields', el('pre', { class: 'raw' }, JSON.stringify(Object.fromEntries(s.unknownTop.map((k) => [k, plain(raw[k])])), null, 2))) : null,
-    dsec('This record', el('div', { class: 'tools' }, btn('Export this session (JSON)', () => exportOne(s)), btn('Delete session…', () => openDelete(s))))
-  ]);
-  $('detail-h').focus({ preventScroll: true });
+  const raw = s.raw, has = (k) => Object.prototype.hasOwnProperty.call(raw, k), box = el('div', { class: 'body' }), missing = [];
+  const sec = (t, ...kids) => el('section', { class: 'ds' }, el('h3', null, t), kids);
+  box.append(el('dl', { class: 'meta' }, [
+    ['Document', s.id], ['Schema', has('schema') ? valText(raw.schema) : 'not recorded'],
+    ['Sent to Aggregate', s.savedMs != null ? stamp(s.savedMs) : 'not recorded'], ['Built in Fintech', has('exportedAt') ? valText(raw.exportedAt) : 'not recorded']
+  ].map(([k, v]) => el('div', null, el('dt', { class: 'lbl' }, k), el('dd', null, v)))));
+  if (has('session')) box.append(sec('Session', kv(raw.session, LABELS.session, () => false))); else missing.push('session');
+  if (has('totals')) box.append(sec('Totals', kv(raw.totals, LABELS.totals, (k) => k in LABELS.totals))); else missing.push('totals');
+  if (has('entries')) {
+    const E = raw.entries;
+    if (plainObj(E)) for (const k of ordered(E, Object.keys(ENTRY_LISTS))) box.append(sec(`${ENTRY_LISTS[k] || k}${Array.isArray(E[k]) ? ' · ' + NF0.format(E[k].length) : ''}`, entryTable(E[k])));
+    else box.append(sec('Entries', el('pre', null, json(E))));
+  } else missing.push('entries');
+  if (has('reconciliation')) {
+    const R = raw.reconciliation;
+    if (plainObj(R)) for (const k of ordered(R, Object.keys(RECONS))) box.append(sec(RECONS[k] || k, kv(R[k], LABELS.recon, (f) => RECON_MONEY.has(f))));
+    else box.append(sec('Reconciliation', el('pre', null, json(R))));
+  } else missing.push('reconciliation');
+  if (has('goal')) box.append(sec('Goal', kv(raw.goal, LABELS.goal, (f) => f === 'current' || f === 'target'))); else missing.push('goal');
+  if (has('split')) box.append(sec('Safe to spend split', kv(raw.split, LABELS.split, (f) => f in LABELS.split))); else missing.push('split');
+  if (has('scratchpad')) {
+    const p = raw.scratchpad;
+    box.append(sec('Pending / uncleared scratchpad', typeof p === 'string' ? (p === '' ? el('p', { class: 'note' }, '(empty)') : el('pre', null, p)) : el('pre', null, json(p))));
+  } else missing.push('scratchpad');
+  for (const k of Object.keys(raw).filter((x) => !KNOWN_TOP.includes(x))) box.append(sec(k, el('pre', null, json(raw[k]))));
+  if (missing.length) box.append(el('p', { class: 'note' }, `Not in this record: ${missing.join(', ')}.`));
+  box.append(sec('This record',
+    el('details', { class: 'raw' }, el('summary', null, 'Stored document, as JSON'), el('pre', null, json(raw))),
+    el('div', { class: 'tools' }, btn('Download this session (JSON)', () => exportOne(s)), btn('Delete…', () => openDelete(s)))));
+  return box;
+}
+function renderArchive() {
+  const list = $('list'), items = [];
+  for (const s of st.sorted.slice().reverse()) {
+    const d = el('details', { class: 'rec' }, el('summary', null,
+      el('span', { class: 'c-d' }, s.label),
+      el('span', { class: 'c-y r' }, s.days != null ? NF0.format(s.days) : '—'),
+      el('span', { class: 'c-i r' }, money(s.income)),
+      el('span', { class: 'c-s r' }, money(s.spent)),
+      el('span', { class: 'c-n r' }, signed(s.net)),
+      el('span', { class: 'c-x' }, [s.days != null ? plural(s.days, 'day') : 'days not recorded', `income ${money(s.income)}`, `spent ${money(s.spent)}`].join(' · '))));
+    d.addEventListener('toggle', () => {
+      if (d.open) { st.open.add(s.id); if (!d.dataset.r) { d.dataset.r = '1'; d.append(renderDetail(s)); } }
+      else st.open.delete(s.id);
+    });
+    if (st.open.has(s.id)) d.open = true;
+    items.push({ s, node: d });
+  }
+  st.items = items;
+  list.replaceChildren(...items.map((i) => i.node));
+  $('arch-count').textContent = `${plural(st.sorted.length, 'session')} on permanent record. Days as Fintech counted them.`;
+  applyFilter();
+}
+function applyFilter() {
+  const terms = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const it of st.items) { const ok = terms.every((t) => it.s.hay.includes(t)); it.node.hidden = !ok; if (ok) shown++; }
+  $('arch-shown').textContent = terms.length ? `${shown} of ${plural(st.items.length, 'session')} match.` : 'Newest first. Open a session to see it as Fintech sent it.';
+  $('arch-none').hidden = shown > 0 || !st.items.length;
 }
 
-/* ---------- export: portability is a promise ---------- */
+/* ---------- export: the complete archive, always ---------- */
 function plain(v) {
   if (v === undefined) return null;
   if (v === null || typeof v !== 'object') return typeof v === 'number' && !Number.isFinite(v) ? String(v) : v;
   if (Array.isArray(v)) return v.map(plain);
   if (isTs(v)) { const ms = tsMs(v); return { __type: 'timestamp', seconds: v.seconds, nanoseconds: v.nanoseconds, iso: ms != null ? new Date(ms).toISOString() : null }; }
   if (typeof v.toBase64 === 'function') return { __type: 'bytes', base64: v.toBase64() };
-  if (typeof v.latitude === 'number' && typeof v.longitude === 'number') return { __type: 'geopoint', latitude: v.latitude, longitude: v.longitude };
+  if (typeof v.latitude === 'number' && typeof v.longitude === 'number' && typeof v.isEqual === 'function') return { __type: 'geopoint', latitude: v.latitude, longitude: v.longitude };
   if (typeof v.path === 'string' && v.firestore) return { __type: 'reference', path: v.path };
   const o = {}; for (const k of Object.keys(v)) o[k] = plain(v[k]); return o;
 }
-const today = () => isoDay(localDay(Date.now()));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = el('a', { href: url, download: name, hidden: true });
@@ -1215,8 +549,8 @@ function download(name, text, type) {
 }
 const envelope = (list) => ({ format: 'sigma-aggregate-export/1', exportedAt: new Date().toISOString(), source: 'users/{uid}/sessions', account: st.user?.email || null, firebaseSdk: FIREBASE_VERSION, count: list.length, sessions: list.map((s) => ({ id: s.id, data: plain(s.raw) })) });
 function exportJSON() { download(`aggregate-history-${today()}.json`, JSON.stringify(envelope(st.sorted), null, 2), 'application/json'); status(`Exported ${plural(st.sorted.length, 'session')} as JSON.`); }
-function exportOne(s) { download(`aggregate-session-${s.dated ? isoDay(s.start) + '_' + isoDay(s.end) : s.id}.json`, JSON.stringify(envelope([s]), null, 2), 'application/json'); status('Session exported as JSON.'); }
-/* CSV: text cells that a spreadsheet could execute are prefixed with an apostrophe; numbers stay numbers */
+function exportOne(s) { download(`aggregate-session-${s.id.replace(/[^\w.-]+/g, '_')}.json`, JSON.stringify(envelope([s]), null, 2), 'application/json'); status('Session exported as JSON.'); }
+/* CSV: text that a spreadsheet could run as a formula gets a leading apostrophe; real numbers stay numbers. */
 const RISKY = /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/;
 function csvCell(v) {
   if (v == null) return '';
@@ -1230,115 +564,84 @@ function flat(o, pre, out) {
     const v = o[k], key = pre ? `${pre}.${k}` : k;
     if (isTs(v)) { const ms = tsMs(v); out[key] = ms != null ? new Date(ms).toISOString() : ''; }
     else if (Array.isArray(v)) out[key] = JSON.stringify(plain(v));
-    else if (v && typeof v === 'object' && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null)) flat(v, key, out);
+    else if (plainObj(v) && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null)) flat(v, key, out);
     else if (v && typeof v === 'object') out[key] = JSON.stringify(plain(v));
     else out[key] = v;
   }
   return out;
 }
-function toCSV(cols, rows) { return '\uFEFF' + [cols.map(csvCell).join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\r\n') + '\r\n'; }
-function colsOf(rows, first) { const cols = [...first]; for (const r of rows) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k); return cols; }
+const colsOf = (rows, first) => { const cols = first.filter((c) => rows.some((r) => c in r)); for (const r of rows) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k); return cols; };
+const toCSV = (cols, rows) => '\uFEFF' + [cols.map(csvCell).join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\r\n') + '\r\n';
 function exportSessionsCSV() {
-  const rows = st.sorted.map((s) => { const r = { id: s.id }; const o = { ...s.raw }; delete o.entries; return flat(o, '', r); });
-  const first = ['id', 'savedAt', 'session.start', 'session.end', 'session.days', ...Object.keys(TOTAL_LABELS).map((k) => 'totals.' + k)];
-  download(`aggregate-sessions-${today()}.csv`, toCSV(colsOf(rows, first.filter((c) => rows.some((r) => c in r))), rows), 'text/csv;charset=utf-8');
-  status(`Exported ${plural(rows.length, 'session')} as CSV.`);
+  const rows = st.sorted.map((s) => { const o = { ...s.raw }; delete o.entries; return flat(o, '', { id: s.id }); });
+  const first = ['id', 'schema', 'savedAt', 'exportedAt', 'session.start', 'session.end', 'session.days', ...Object.keys(LABELS.totals).map((k) => 'totals.' + k)];
+  download(`aggregate-sessions-${today()}.csv`, toCSV(colsOf(rows, first), rows), 'text/csv;charset=utf-8');
+  status(`Exported ${plural(rows.length, 'session')} as CSV. Entries are in the Entries CSV.`);
 }
 function exportEntriesCSV() {
   const rows = [];
-  for (const s of st.sorted) { const E = obj(s.raw.entries), S = obj(s.raw.session);
-    for (const list of Object.keys(E)) arr(E[list]).forEach((x, i) => {
-      const base = { session_id: s.id, session_start: str(S.start), session_end: str(S.end), list, index: i };
-      rows.push(x && typeof x === 'object' && !Array.isArray(x) ? flat(x, '', base) : { ...base, value: typeof x === 'object' ? JSON.stringify(plain(x)) : x });
-    }); }
-  download(`aggregate-entries-${today()}.csv`, toCSV(colsOf(rows, ['session_id', 'session_start', 'session_end', 'list', 'index', 'date', 'name', 'amount', 'status'].filter((c) => rows.some((r) => c in r))), rows), 'text/csv;charset=utf-8');
+  for (const s of st.sorted) {
+    const E = obj(s.raw.entries), S = obj(s.raw.session);
+    for (const list of Object.keys(E)) {
+      const v = E[list];
+      if (!Array.isArray(v)) { rows.push({ session_id: s.id, session_start: S.start ?? '', session_end: S.end ?? '', list, index: '', value: JSON.stringify(plain(v)) }); continue; }
+      v.forEach((x, i) => {
+        const base = { session_id: s.id, session_start: S.start ?? '', session_end: S.end ?? '', list, index: i };
+        rows.push(plainObj(x) ? flat(x, '', base) : { ...base, value: typeof x === 'object' && x !== null ? JSON.stringify(plain(x)) : x });
+      });
+    }
+  }
+  download(`aggregate-entries-${today()}.csv`, toCSV(colsOf(rows, ['session_id', 'session_start', 'session_end', 'list', 'index', 'date', 'name', 'amount', 'status', 'id']), rows), 'text/csv;charset=utf-8');
   status(`Exported ${plural(rows.length, 'entry', 'entries')} as CSV.`);
 }
 
-/* ---------- delete: explicit, typed, permanent ---------- */
+/* ---------- delete: typed, permanent, the only write ---------- */
 function openDelete(s) {
-  st.pendingDelete = s;
-  $('del-what').textContent = s.label;
-  $('del-confirm').value = ''; $('del-go').disabled = true; $('del-msg').textContent = '';
-  $('dlg-del').showModal(); $('del-confirm').focus();
+  st.pending = s;
+  $('dlg-what').textContent = `${s.label} (document ${s.id})`;
+  $('dlg-in').value = ''; $('dlg-go').disabled = true; $('dlg-msg').textContent = '';
+  $('dlg').showModal(); $('dlg-in').focus();
 }
-$('del-confirm').addEventListener('input', () => { $('del-go').disabled = $('del-confirm').value.trim() !== 'DELETE'; });
-$('del-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('del-go').disabled) { e.preventDefault(); $('del-go').click(); } });
-$('del-dl').addEventListener('click', () => st.pendingDelete && exportOne(st.pendingDelete));
-$('del-cancel').addEventListener('click', () => $('dlg-del').close());
-$('dlg-del').addEventListener('close', () => { st.pendingDelete = null; });
-$('del-go').addEventListener('click', async () => {
-  const s = st.pendingDelete; if (!s || !st.user) return;
-  $('del-go').disabled = true; $('del-msg').textContent = 'Deleting…';
+$('dlg-in').addEventListener('input', () => { $('dlg-go').disabled = $('dlg-in').value.trim() !== 'DELETE'; });
+$('dlg-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!$('dlg-go').disabled) $('dlg-go').click(); } });
+$('dlg-dl').addEventListener('click', () => { if (st.pending) exportOne(st.pending); });
+$('dlg-no').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('close', () => { st.pending = null; });
+$('dlg-go').addEventListener('click', async () => {
+  const s = st.pending; if (!s || !st.user || $('dlg-in').value.trim() !== 'DELETE') return;
+  $('dlg-go').disabled = true; $('dlg-msg').textContent = 'Deleting…';
   try {
     await st.fb.deleteDoc(st.fb.doc(st.db, 'users', st.user.uid, 'sessions', s.id));
-    $('dlg-del').close(); status(`Deleted ${s.label} permanently.`);
-    setHash({ ...readHash(), session: '' });
+    st.open.delete(s.id); $('dlg').close(); status(`Deleted ${s.label} permanently.`);
   } catch (err) {
-    $('del-msg').textContent = err?.code === 'permission-denied' ? 'Firestore rules refused the delete. Nothing was removed.' : `Delete failed${err?.code ? ` (${err.code})` : ''}. Nothing was removed.`;
-    $('del-go').disabled = $('del-confirm').value.trim() !== 'DELETE';
+    $('dlg-msg').textContent = err?.code === 'permission-denied' ? 'Firestore rules refused the delete. Nothing was removed.' : `Delete failed${err?.code ? ` (${err.code})` : ''}. Nothing was removed.`;
+    $('dlg-go').disabled = $('dlg-in').value.trim() !== 'DELETE';
   }
 });
 
-/* ---------- range bar ---------- */
-function syncRange(hs) {
-  for (const b of document.querySelectorAll('[data-range]')) b.setAttribute('aria-pressed', String(b.dataset.range === hs.range));
-  for (const b of document.querySelectorAll('[data-basis]')) b.setAttribute('aria-pressed', String(b.dataset.basis === hs.basis));
-  $('custom').hidden = hs.range !== 'custom';
-  $('from').value = hs.from; $('to').value = hs.to;
-  const A = agg(hs), want = { last6: 6, last12: 12 }[hs.range];
-  const bits = [plural(A.n, 'session')];
-  if (A.first != null) bits.push(fmtSpan(A.first, A.last));
-  if (want && A.n < want) bits.push(`only ${A.n} available`);
-  if (hs.basis === 'day' && A.undated) bits.push(`per-day excludes ${A.undated} undated`);
-  $('range-readout').textContent = bits.join(' · ');
-}
-for (const b of document.querySelectorAll('[data-range]')) b.addEventListener('click', () => {
-  const hs = readHash(); hs.range = b.dataset.range; hs.session = '';
-  if (hs.range === 'custom' && !hs.from && !hs.to) {
-    const t = st.sorted.filter((s) => s.order != null);
-    if (t.length) { hs.from = isoDay(t[0].dated ? t[0].start : t[0].order); hs.to = isoDay(t.at(-1).order); }
-  }
-  setHash(hs);
-});
-for (const b of document.querySelectorAll('[data-basis]')) b.addEventListener('click', () => setHash({ ...readHash(), basis: b.dataset.basis }));
-for (const id of ['from', 'to']) $(id).addEventListener('change', () => { const hs = readHash(); hs[id] = dayNum($(id).value) != null ? $(id).value : ''; setHash(hs); });
-
-/* ---------- views ---------- */
-const VIEWS = ['v-signin', 'v-loading', 'v-error', 'v-empty', 'v-app'];
-function showView(id) { for (const v of VIEWS) $(v).hidden = v !== id; }
-function showError(msg) { $('error-msg').textContent = msg; showView('v-error'); }
+/* ---------- state, views, wiring ---------- */
+const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: [], items: [], open: new Set(), A: null, pending: null, chartW: 0 };
+let statusTimer = 0;
+function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 8000); }
+const VIEWS = ['v-loading', 'v-signin', 'v-error', 'v-empty', 'v-app'];
+const show = (id) => { for (const v of VIEWS) $(v).hidden = v !== id; };
+const fail = (msg) => { $('error-msg').textContent = msg; show('v-error'); };
 function render() {
-  if (!st.user || !st.loaded) return;
-  if (!st.all.length) { if (!$('dlg-del').open) showView('v-empty'); return; }
-  showView('v-app');
-  const hs = readHash();
-  syncRange(hs);
-  if (hs.session) {
-    const s = st.byId.get(hs.session);
-    if (s) {
-      if (st.mode === 'overview') st.overviewY = window.scrollY;
-      st.mode = 'detail'; $('overview').hidden = true; $('detail').hidden = false;
-      renderDetail(s); window.scrollTo(0, 0); return;
-    }
-    status('That session is not in your record.'); hs.session = ''; history.replaceState(null, '', hashOf(hs));
-  }
-  const back = st.mode === 'detail', y = window.scrollY;
-  st.mode = 'overview';
-  $('detail').hidden = true; $('detail').replaceChildren(); $('overview').hidden = false;
-  renderOverview(hs);
-  window.scrollTo(0, back ? st.overviewY : y);
+  if (!st.sorted.length) { if ($('dlg').open) $('dlg').close(); st.items = []; $('list').replaceChildren(); show('v-empty'); return; }
+  show('v-app');
+  st.A = compute(st.sorted);
+  renderQ1(st.A); renderQ2(st.A); renderQ3(st.A); renderArchive();
 }
-addEventListener('hashchange', render);
-let rzRaf = 0;
-new ResizeObserver(() => {
-  if (rzRaf) return;
-  rzRaf = requestAnimationFrame(() => { rzRaf = 0; const w = $('overview').clientWidth; if (st.mode === 'overview' && w && Math.abs(w - st.lastW) > 4 && st.drawers.length) runDrawers(); });
-}).observe($('overview'));
+$('q').addEventListener('input', applyFilter);
+$('btn-json').addEventListener('click', exportJSON);
+$('btn-csv').addEventListener('click', exportSessionsCSV);
+$('btn-csv-e').addEventListener('click', exportEntriesCSV);
 $('btn-reload').addEventListener('click', () => location.reload());
 $('foot-v').textContent = FIREBASE_VERSION;
+let rz = 0;
+new ResizeObserver(() => { if (rz) return; rz = requestAnimationFrame(() => { rz = 0; const c = $('chart'); if (c && Math.abs(c.clientWidth - st.chartW) > 2) drawChart(); }); }).observe($('q2'));
 
-/* ---------- Firebase: App, Auth, Firestore from one pinned version ---------- */
+/* ---------- Firebase App, Auth, Firestore: one pinned version ---------- */
 try {
   const [appM, authM, fsM] = await Promise.all([
     import(`${FIREBASE_CDN}/firebase-app.js`),
@@ -1348,17 +651,15 @@ try {
   st.fb = { ...appM, ...authM, ...fsM };
 } catch (err) {
   console.error('Firebase load failed:', err);
-  showError(`Firebase ${FIREBASE_VERSION} could not be loaded. Check your connection and reload.`);
+  fail(`Firebase ${FIREBASE_VERSION} could not be loaded. Check the connection and reload.`);
 }
 if (st.fb) {
   const fb = st.fb, app = fb.initializeApp(FIREBASE_CONFIG);
   st.auth = fb.getAuth(app); st.db = fb.getFirestore(app);
   $('btn-signin').addEventListener('click', async () => {
     $('signin-msg').textContent = '';
-    try {
-      const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-      await fb.signInWithPopup(st.auth, p);
-    } catch (e) {
+    try { const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await fb.signInWithPopup(st.auth, p); }
+    catch (e) {
       const c = e?.code || '';
       $('signin-msg').textContent = c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? 'Sign-in cancelled.'
         : c === 'auth/popup-blocked' ? 'The sign-in window was blocked. Allow pop-ups for this site and try again.' : `Sign-in failed${c ? ` (${c})` : ''}.`;
@@ -1367,24 +668,21 @@ if (st.fb) {
   $('btn-signout').addEventListener('click', () => fb.signOut(st.auth).catch((e) => console.error('Sign-out failed:', e)));
   fb.onAuthStateChanged(st.auth, (user) => {
     if (st.unsub) { st.unsub(); st.unsub = null; }
-    if ($('dlg-del').open) $('dlg-del').close();
-    Object.assign(st, { user, loaded: false, all: [], sorted: [], byId: new Map(), search: '', drawers: [], mode: 'overview' });
-    st.memo.clear(); $('overview').replaceChildren(); $('detail').replaceChildren();
+    if ($('dlg').open) $('dlg').close();
+    Object.assign(st, { user, sorted: [], items: [], A: null }); st.open.clear(); $('q').value = '';
     $('acct').hidden = !user;
-    if (!user) { showView('v-signin'); return; }
+    if (!user) { show('v-signin'); return; }
     $('acct-email').textContent = user.email || '';
     $('empty-email').textContent = user.email || 'this Google account';
-    showView('v-loading');
-    /* No orderBy: Firestore's orderBy would silently drop any session without savedAt. Sorted on the client instead. */
+    show('v-loading');
+    /* No orderBy: it would silently drop any session without savedAt. Order is set here instead. */
     st.unsub = fb.onSnapshot(fb.collection(st.db, 'users', user.uid, 'sessions'), (snap) => {
-      st.all = snap.docs.map((d) => norm(d.id, d.data()));
-      st.sorted = st.all.slice().sort((a, b) => (a.order ?? -1e9) - (b.order ?? -1e9) || (a.savedMs ?? 0) - (b.savedMs ?? 0) || (a.id < b.id ? -1 : 1));
-      st.byId = new Map(st.all.map((s) => [s.id, s]));
-      st.version++; st.memo.clear(); st.loaded = true;
+      st.sorted = snap.docs.map((d) => norm(d.id, d.data())).sort((a, b) =>
+        (a.order ?? -Infinity) - (b.order ?? -Infinity) || (a.savedMs ?? 0) - (b.savedMs ?? 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
       render();
     }, (err) => {
-      console.error('Firestore read error:', err);
-      showError(err?.code === 'permission-denied' ? 'Firestore refused access to your sessions. Sign out and sign in with the account you use in Fintech.' : 'Your sessions could not be loaded. Check your connection and reload.');
+      console.error('Firestore read failed:', err);
+      fail(err?.code === 'permission-denied' ? 'Firestore refused access to these sessions. Sign out and use the Google account you use in Fintech.' : 'The sessions could not be loaded. Check the connection and reload.');
     });
   });
 }
