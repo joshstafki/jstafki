@@ -1,1393 +1,1117 @@
 <!DOCTYPE html>
+<!-- Send as HTTP headers where the host allows (a meta CSP cannot carry these): frame-ancestors 'none', Strict-Transport-Security, X-Content-Type-Options: nosniff. -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j6sOkorKrnMaR9jx0RXOMv7q6Mrc8mDkju6b8OOouNw=' https://www.gstatic.com/firebasejs/12.15.0/ https://apis.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; frame-src 'self' https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xaPn7VELVZlc1zCLC0HHH6lQECDx/TvbbclEjY2QyYo=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-NCaFCxRQhqHDLkLjYaBGh8KQGpLmsyvseqOr5FFVvfA='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Σ AGG · Session Recall</title>
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'%3EΣ%3C/text%3E%3C/svg%3E">
-
+<meta name="theme-color" content="#ffffff">
+<title>Σ Aggregate · The permanent record of Fintech</title>
+<meta name="description" content="The permanent record of every Fintech session sent with Σ SUM: lifetime true net, its direction, and where the money goes.">
+<link rel="canonical" href="https://www.jstafki.com/sigma/aggregate/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M48 12H16l17 20-17 20h32' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Σ Aggregate">
+<meta property="og:title" content="Σ Aggregate · The permanent record of Fintech">
+<meta property="og:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
+<meta property="og:url" content="https://www.jstafki.com/sigma/aggregate/">
+<meta property="og:image" content="https://www.jstafki.com/sigma/aggregate/og-aggregate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A black Σ on white above the word Aggregate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Σ Aggregate · The permanent record of Fintech">
+<meta name="twitter:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
+<meta name="twitter:image" content="https://www.jstafki.com/sigma/aggregate/og-aggregate.png">
+<meta name="twitter:image:alt" content="A black Σ on white above the word Aggregate">
 <style>
-:root {
-  --ink:#0b0f1a;
-  --mut:#6b7280;
-  --line:#e5e7eb;
-  --blue:#3b82f6;
-  --violet:#8b5cf6;
-  --mint:#2dd4bf;
-  --orange:#fb923c;
-  --pink:#f472b6;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:#fff;
-  color:var(--ink);
-  padding:env(safe-area-inset-top) 16px calc(48px + env(safe-area-inset-bottom));
-}
-
-.wrap {
-  max-width:720px;
-  margin:0 auto;
-}
-
-[hidden] {
-  display:none!important;
-}
-
-.sr {
-  position:absolute;
-  width:1px;
-  height:1px;
-  overflow:hidden;
-  clip:rect(0 0 0 0);
-}
-
-.top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:16px 0 6px;
-}
-
-.mark {
-  display:flex;
-  align-items:baseline;
-  gap:.18em;
-  font-weight:800;
-  font-size:2rem;
-  letter-spacing:.04em;
-  line-height:1;
-}
-
-.who {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-  font-size:.8rem;
-  color:var(--mut);
-}
-
-.who span {
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.link {
-  min-height:44px;
-  padding:0 6px;
-  border:0;
-  background:none;
-  font:inherit;
-  font-weight:600;
-  color:var(--ink);
-  cursor:pointer;
-}
-
-#signin {
-  text-align:center;
-  padding:18vh 0 0;
-}
-
-#signin .mark {
-  justify-content:center;
-  font-size:4.5rem;
-}
-
-#signin p {
-  margin:14px auto 26px;
-  max-width:300px;
-  color:var(--mut);
-}
-
-.go {
-  min-height:48px;
-  padding:0 24px;
-  border:0;
-  border-radius:12px;
-  background:var(--ink);
-  color:#fff;
-  font:inherit;
-  font-weight:700;
-  cursor:pointer;
-}
-
-#err,#msg {
-  margin-top:16px;
-  text-align:center;
-  color:var(--mut);
-}
-
-.pick {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:6px;
-}
-
-.pick label {
-  font-size:1.6rem;
-  font-weight:800;
-  line-height:1;
-}
-
-.pick select {
-  flex:1;
-  min-width:0;
-  min-height:44px;
-  padding:0 10px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#fff;
-  color:var(--ink);
-  font:inherit;
-}
-
-.tabs {
-  position:sticky;
-  top:0;
-  z-index:5;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  margin-top:10px;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-}
-
-.tabs button {
-  min-height:48px;
-  border:0;
-  border-bottom:3px solid transparent;
-  background:none;
-  font:inherit;
-  font-weight:700;
-  color:var(--mut);
-  cursor:pointer;
-}
-
-.tabs button[aria-selected=true] {
-  color:var(--ink);
-  border-bottom-color:var(--ink);
-}
-
-.card {
-  margin-top:14px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-}
-
-.card h3 {
-  padding:12px 14px;
-  border-bottom:1px solid var(--line);
-  background:#f9fafb;
-  font-size:.75rem;
-  font-weight:600;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--mut);
-}
-
-.row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:11px 14px;
-  border-bottom:1px solid var(--line);
-  font-size:.92rem;
-}
-
-.row:last-child {
-  border-bottom:0;
-}
-
-.neg {
-  color:#dc2626;
-}
-
-.scroll {
-  overflow-x:auto;
-}
-
-table {
-  width:100%;
-  min-width:300px;
-  border-collapse:collapse;
-}
-
-th,td {
-  padding:10px 14px;
-  text-align:left;
-  border-bottom:1px solid var(--line);
-  font-size:.92rem;
-}
-
-th {
-  font-size:.7rem;
-  font-weight:600;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  color:var(--mut);
-}
-
-tbody tr:last-child td {
-  border-bottom:0;
-}
-
-tfoot td {
-  background:#f9fafb;
-  font-weight:700;
-}
-
-tfoot tr:last-child td {
-  border-bottom:0;
-}
-
-.r {
-  text-align:right;
-  font-variant-numeric:tabular-nums;
-}
-
-.mut {
-  color:var(--mut);
-}
-
-.badge {
-  display:inline-block;
-  padding:2px 9px;
-  border-radius:999px;
-  font-size:.7rem;
-  font-weight:700;
-}
-
-.ok {
-  background:#d1fae5;
-  color:#065f46;
-}
-
-.no {
-  background:#fee2e2;
-  color:#991b1b;
-}
-
-pre {
-  padding:14px;
-  white-space:pre-wrap;
-  word-break:break-word;
-  font:inherit;
-  font-size:.92rem;
-}
-
-.dk {
-  margin-top:14px;
-  padding:18px;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:18px;
-  color:#fff;
-  background:
-    radial-gradient(120% 90% at 0% 0%,rgba(59,130,246,.24),transparent 55%),
-    radial-gradient(100% 80% at 100% 100%,rgba(45,212,191,.16),transparent 55%),
-    #0b1020;
-  box-shadow:0 12px 40px -14px rgba(59,130,246,.6);
-}
-
-.dk h3 {
-  margin-bottom:14px;
-  font-size:.72rem;
-  font-weight:600;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.6);
-}
-
-.ring {
-  display:block;
-  width:min(270px,72vw);
-  margin:0 auto;
-  overflow:visible;
-}
-
-#arc {
-  transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1);
-}
-
-.cap {
-  margin-top:12px;
-  text-align:center;
-  font-size:.88rem;
-  color:rgba(255,255,255,.7);
-}
-
-.kpis {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.k small {
-  display:block;
-  font-size:.7rem;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.55);
-}
-
-.k b {
-  display:block;
-  margin-top:4px;
-  font-size:1.6rem;
-  background:linear-gradient(90deg,#93c5fd,#5eead4);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 8px rgba(94,234,212,.4));
-}
-
-.stack {
-  display:flex;
-  gap:3px;
-  height:22px;
-}
-
-.seg {
-  display:block;
-  width:0;
-  min-width:0;
-  border-radius:11px;
-  background-color:var(--c);
-  background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));
-  box-shadow:0 0 14px var(--c);
-  transition:width 1s cubic-bezier(.2,.8,.2,1);
-}
-
-.leg {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 16px;
-  margin-top:14px;
-  list-style:none;
-  font-size:.82rem;
-  color:rgba(255,255,255,.75);
-}
-
-.leg i {
-  display:inline-block;
-  width:9px;
-  height:9px;
-  margin-right:6px;
-  border-radius:50%;
-  background:var(--c);
-  box-shadow:0 0 8px var(--c);
-}
-
-.leg b {
-  color:#fff;
-}
-
-.rw+.rw {
-  margin-top:14px;
-}
-
-.rl {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:6px;
-  font-size:.88rem;
-}
-
-.rl span {
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.bar {
-  height:10px;
-  border-radius:5px;
-  background:rgba(255,255,255,.08);
-}
-
-.fill {
-  display:block;
-  width:0;
-  height:100%;
-  border-radius:5px;
-  background:linear-gradient(90deg,var(--blue),var(--mint));
-  box-shadow:0 0 12px rgba(45,212,191,.6);
-  transition:width 1s cubic-bezier(.2,.8,.2,1);
-}
-
-.area {
-  display:block;
-  width:100%;
-  overflow:visible;
-}
-
-.axis {
-  display:flex;
-  justify-content:space-between;
-  margin-top:8px;
-  font-size:.75rem;
-  color:rgba(255,255,255,.6);
-}
-
-@media (prefers-reduced-motion:reduce) {
-  #arc,.seg,.fill {
-    transition:none;
-  }
-}
+:root{--hair:#d4d4d4;--ink2:#4d4d4d;--ink3:#6e6e6e;--f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;color:#000;color-scheme:light;-webkit-text-size-adjust:100%}
+body{font:16px/1.5 var(--f);font-variant-numeric:tabular-nums lining-nums;padding:0 max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+button,input{font:inherit;color:inherit;border-radius:0}
+.btn{min-height:44px;padding:0 16px;border:1px solid #000;background:#fff;cursor:pointer;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:#000;color:#fff}
+.btn:disabled,.btn:disabled:hover{background:#fff;color:var(--ink3);border-color:var(--hair);cursor:not-allowed}
+.link{min-height:44px;padding:0 4px;white-space:nowrap;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:400}
+.basis,.note{font-size:13px;color:var(--ink2);line-height:1.45}
+.basis{margin-top:6px}
+.note{margin-top:12px}
+.muted{color:var(--ink3)}
+.r{text-align:right}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid #000}
+.brand{font-size:19px;letter-spacing:.04em;display:flex;align-items:baseline;gap:.4em}
+.brand .s{font-size:26px;line-height:1}
+.acct{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);min-width:0}
+.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+.status{font-size:13px;color:var(--ink2);min-height:20px;padding-top:4px}
+.answers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:40px}
+.q{padding:22px 0 22px;border-bottom:1px solid var(--hair);min-width:0}
+.q1{grid-column:1/-1}
+.q1g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;align-items:end}
+.q2{grid-column:1/8}
+.q3{grid-column:8/-1}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+.qh .qn{font-size:11px;letter-spacing:.14em;color:var(--ink3);min-width:1.6em}
+.qh h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
+.lead{font-size:clamp(38px,11vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.02;white-space:nowrap}
+.lead.set{animation:snap .2s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes snap{0%{transform:translateY(-4px)}100%{transform:none}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.verdict{font-size:17px;margin-top:10px}
+.cents,.grad{color:#9333ea;background:linear-gradient(90deg,#7c3aed,#a855f7 50%,#d946ef);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bar{display:flex;align-items:center;gap:4px;min-height:32px;margin:-12px 0 8px}
+.bar-l{display:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.ib{min-width:32px;min-height:32px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink2);display:inline-grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.ib:hover,.ib[aria-expanded=true]{color:#7c3aed}
+.hb{margin-left:auto;min-height:32px;padding:0 2px;border:0;background:none;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.hb:hover{color:#000}
+.info{margin:0 0 14px;padding:2px 0 2px 12px;border-left:2px solid #a855f7;font-size:13px;line-height:1.45;color:var(--ink2)}
+.info p+p{margin-top:6px}
+.collapsed .sb,.collapsed .info{display:none!important}
+.ds h3{display:flex;align-items:center;gap:8px}
+.ds.collapsed{padding-bottom:0}
+.ds.collapsed h3{color:var(--ink3)}
+.arch-t{display:flex;align-items:center;gap:4px}
+.arch .info{margin-top:12px}
+.deck-v{display:grid;touch-action:pan-y}
+.card{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.card.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.ck{font-size:17px;color:var(--ink2);margin-bottom:4px}
+.cv{font-size:clamp(38px,11vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere}
+.cv.name{font-size:clamp(34px,9vw,64px)}
+.cs{font-size:17px;margin-top:10px}
+.deck-c{display:flex;align-items:center;gap:2px;margin:12px 0 0 -8px}
+.q1r{min-width:0}
+.spot-w{position:relative;margin-bottom:16px}
+.spot{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 6px 4px 14px;border:1px solid #000;border-radius:999px;background:#fff;cursor:text}
+.spot:focus-within{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+.spark{flex:none;display:block}
+.spot-chips{display:flex;gap:6px;overflow-x:auto;max-width:60%;scrollbar-width:none}
+.spot-chips::-webkit-scrollbar{display:none}
+.spot-chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;white-space:nowrap;font-size:12px;padding:2px 2px 2px 10px;border-radius:999px;background:#f3e8ff;color:#581c87}
+.chip-x{width:24px;height:24px;border:0;border-radius:50%;background:none;cursor:pointer;font-size:15px;line-height:1;color:inherit}
+.chip-x:hover{background:#e9d5ff}
+.spot-in{flex:1;min-width:7em;min-height:38px;padding:0;border:0;outline:0;background:transparent;font-size:16px}
+.spot-in:focus-visible{outline:none}
+.spot-in::placeholder{color:var(--ink3)}
+.spot-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;cursor:pointer;font-size:22px;line-height:1;color:var(--ink2)}
+.spot-x:hover{background:#f3f3f3;color:#000}
+.spot-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:10;max-height:min(340px,60vh);overflow-y:auto;padding:6px;border:1px solid #000;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.spot-h{padding:6px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.spot-o{display:grid;grid-template-columns:1.2em minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:12px;background:none;cursor:pointer;text-align:left}
+.spot-o:hover,.spot-o:focus-visible{background:#faf5ff;outline:none}
+.spot-o[aria-selected=true]{background:#f3e8ff}
+.o-c{color:#7c3aed}
+.o-n{color:var(--ink2);font-size:14px}
+.spot-none{padding:10px;font-size:13px;color:var(--ink2)}
+.spot-msg{margin-top:8px;font-size:13px;color:var(--ink2)}
+.spot-msg:empty{display:none}
+.spot-msg b{font-weight:600;color:#581c87}
+.dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:inline-grid;place-items:center}
+.dot::before{content:"";width:8px;height:8px;border:1px solid #000;border-radius:50%}
+.dot[aria-current=true]::before{border-color:#a855f7;background:linear-gradient(90deg,#7c3aed,#a855f7 50%,#d946ef)}
+.figs{border-top:1px solid #000}
+.figs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.figs dt{grid-column:1}
+.figs dd{grid-column:2;grid-row:1/3;align-self:center;font-size:22px;line-height:1.2;text-align:right}
+.figs .basis{grid-column:1;margin-top:1px}
+.sent{font-size:17px;line-height:1.45;max-width:44ch}
+.chart{margin-top:14px;min-height:140px}
+svg.ch{display:block}
+.ln{fill:none;stroke:url(#ln-grad);stroke-width:2;stroke-linejoin:miter}
+.zl{stroke:#000;stroke-opacity:.22;stroke-width:1}
+.tx{font-family:var(--f);font-size:11px;fill:#4d4d4d}
+.tv{font-family:var(--f);font-size:12px;font-weight:600;fill:#000}
+.tv,.tx{transition:opacity .25s}
+.cats{list-style:none;border-top:1px solid #000}
+.cats li{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;column-gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+.cats .amt{font-size:17px}
+.cats .sh{font-size:15px;color:var(--ink2);text-align:right}
+.rise{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.rise b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#000;margin-right:6px}
+.arch{padding-top:40px}
+.arch-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;border-bottom:1px solid #000;padding-bottom:14px}
+.arch-h h2{font-size:26px;font-weight:400;line-height:1.15}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.find{margin-top:20px}
+.find label{display:block;margin-bottom:6px}
+input[type=search]{min-height:44px;width:100%;max-width:460px;padding:0 12px;border:1px solid #000;background:#fff;-webkit-appearance:none;appearance:none}
+.cols,.rec{display:grid;grid-template-columns:minmax(0,1fr) 3.5rem 7.5rem 7.5rem 7.5rem 1rem;column-gap:16px;align-items:baseline}
+.cols{margin-top:18px;padding-bottom:6px;border-bottom:1px solid #000}
+.cols .r{margin-right:-.14em}
+.rec{min-height:52px;padding:14px 0;border-bottom:1px solid var(--hair);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rec:hover{background:#fafafa}
+.rec:hover .c-d{text-decoration:underline;text-underline-offset:3px}
+.rec:active{background:#f2f2f2}
+.c-d{min-width:0;overflow-wrap:anywhere}
+.c-go{color:var(--ink3);text-align:right}
+.c-x{display:none}
+.ses{padding-top:12px}
+.ses h1{font-size:clamp(24px,5vw,36px);font-weight:400;line-height:1.15;margin-top:6px}
+.ses h1:focus{outline:none}
+.sfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;margin-top:18px;border-top:1px solid #000}
+.sfigs>div{padding:10px 0;border-bottom:1px solid var(--hair);min-width:0}
+.sfigs dd{font-size:22px;line-height:1.25;margin-top:2px}
+.ses-end{margin-top:28px}
+.body{padding:6px 0 8px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;padding-top:12px}
+.meta dd{font-size:14px;word-break:break-word;margin-top:2px}
+.ds{margin-top:24px}
+.ds h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2);padding-bottom:6px;border-bottom:1px solid #000}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th,.t td{padding:8px 14px 8px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.t thead th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
+.t tbody th{font-weight:400}
+.t .r{text-align:right}
+.k{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-left:8px}
+pre{font:13px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;padding:10px 0}
+details.raw>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.ds .tools{margin-top:14px}
+.state{padding:12vh 0 8vh;max-width:560px}
+.sig{font-size:96px;line-height:1;font-weight:300}
+.state h1{font-size:32px;font-weight:400;line-height:1.15;margin-top:8px}
+.state>p{margin-top:12px}
+.state .act{margin-top:24px}
+ol.steps{list-style:none;counter-reset:s;margin-top:22px;border-top:1px solid #000}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;padding:12px 0;border-bottom:1px solid var(--hair)}
+ol.steps li::before{content:counter(s);color:var(--ink2)}
+kbd{font:inherit;border:1px solid #000;padding:0 5px;white-space:nowrap}
+dialog{border:1px solid #000;padding:24px;max-width:min(520px,calc(100vw - 32px));margin:auto;background:#fff;color:#000}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h2{font-size:22px;font-weight:400}
+dialog p{margin-top:10px;font-size:14px}
+dialog label{display:block;margin-top:18px}
+dialog input{width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:1px solid #000;background:#fff}
+dialog .tools{margin-top:18px;justify-content:flex-end}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px;color:var(--ink2)}
+@media (max-width:860px){.answers{display:block}.q1g{grid-template-columns:1fr}.q1r{display:contents}.spot-w{order:-1;margin-bottom:20px}.figs{margin-top:20px}.q2,.q3{grid-column:1/-1}.meta{grid-template-columns:1fr 1fr;row-gap:10px}}
+@media (max-width:720px){.cols{display:none}.rec{grid-template-columns:minmax(0,1fr) auto 1rem;column-gap:10px;row-gap:2px}.c-y,.c-i,.c-s{display:none}.c-x{display:block;grid-column:1/-1;font-size:13px;color:var(--ink2)}}
+@media (max-width:620px){body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.figs dd{font-size:18px}.arch{padding-top:28px}.arch-h h2{font-size:22px}.arch-h .tools{width:100%}.arch-h .btn{flex:1 1 0;padding:0 6px;font-size:11px;letter-spacing:.06em}.meta{grid-template-columns:1fr}.sfigs{grid-template-columns:1fr 1fr}.sfigs dd{font-size:18px}.k{display:block;margin:2px 0 0}.t{font-size:13px}.t th,.t td{padding-right:10px}.foot{margin-top:40px}}
+@media (pointer:coarse){.ib,.hb,.dot{min-width:44px;min-height:44px}.deck-c{margin-left:-14px}}
+@media (prefers-reduced-motion:reduce){.card,.card.on{transition:none;transform:none}.lead.set{animation:none}.tv,.tx{transition:none}}
+@media print{.tools,.find,#acct,dialog,.back{display:none!important}}
 </style>
 </head>
-
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#3b82f6"/>
-    <stop offset=".55" stop-color="#8b5cf6"/>
-    <stop offset="1" stop-color="#2dd4bf"/>
-  </linearGradient>
-
-  <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/>
-    <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
-  </linearGradient>
-
-  <filter id="gl" x="-40%" y="-40%" width="180%" height="180%">
-    <feGaussianBlur stdDeviation="4" result="b"/>
-    <feMerge>
-      <feMergeNode in="b"/>
-      <feMergeNode in="SourceGraphic"/>
-    </feMerge>
-  </filter>
-</defs>
-</svg>
-
 <div class="wrap">
-
-<header class="top">
-  <div class="mark" aria-label="Sigma AGG">
-    <span>Σ</span><span>AGG</span>
-  </div>
-
-  <div class="who" id="who" hidden>
-    <span id="email"></span>
-    <button type="button" class="link" id="out">Sign out</button>
-  </div>
+<header class="mast">
+  <p class="brand"><span class="s" aria-hidden="true">Σ</span><span>Aggregate</span></p>
+  <div class="acct" id="acct" hidden><span id="acct-email"></span><button type="button" class="link" id="btn-signout">Sign out</button></div>
 </header>
-
-<section id="signin" hidden>
-  <div class="mark" aria-hidden="true">
-    <span>Σ</span><span>AGG</span>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<main>
+  <section id="v-loading" class="state"><p class="muted">Loading the record…</p></section>
+  <section id="v-signin" class="state" hidden>
+    <p class="sig" aria-hidden="true">Σ</p>
+    <h1>Aggregate</h1>
+    <p>The permanent record of your Fintech sessions. Every session sent with <kbd>Σ SUM</kbd> is kept here.</p>
+    <p>Sign in with the Google account you use in Fintech.</p>
+    <p class="act"><button type="button" class="btn solid" id="btn-signin">Sign in with Google</button></p>
+    <p id="signin-msg" class="note" role="alert"></p>
+  </section>
+  <section id="v-error" class="state" hidden>
+    <h1>The record could not be loaded.</h1>
+    <p id="error-msg"></p>
+    <p class="act"><button type="button" class="btn" id="btn-reload">Reload</button></p>
+  </section>
+  <section id="v-empty" class="state" hidden>
+    <p class="sig" aria-hidden="true">Σ</p>
+    <h1>Nothing recorded yet.</h1>
+    <p>The record starts with one action in Fintech:</p>
+    <ol class="steps">
+      <li><span>In Fintech, set the session’s start and end dates.</span></li>
+      <li><span>Open the menu, tap <kbd>Σ SUM</kbd>, and confirm.</span></li>
+      <li><span>The session appears here on its own, and stays.</span></li>
+    </ol>
+    <p class="note">Fintech saves one new session per day. Signed in as <span id="empty-email"></span>; sessions belong to the Google account that sent them.</p>
+  </section>
+  <div id="v-app" hidden>
+    <div class="answers">
+      <section class="q q1" id="q1" data-sec="overview" data-label="Overview" aria-label="Overview"></section>
+      <section class="q q2" id="q2" data-sec="direction" data-label="Direction" aria-label="Direction of true net"></section>
+      <section class="q q3" id="q3" data-sec="where" data-label="Where it goes" aria-label="Where the money goes"></section>
+    </div>
+    <section class="arch" id="arch" data-sec="arch" data-label="The record" aria-labelledby="h-arch">
+      <div class="arch-h">
+        <div class="arch-t"><h2 id="h-arch">The record</h2><button type="button" class="ib" data-info="arch" aria-expanded="false" aria-controls="info-arch" aria-label="About The record"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        <div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
+      </div>
+      <div class="info" id="info-arch" hidden><p id="arch-count"></p><p>Newest first. Open a session to see it as Fintech sent it.</p><p>Exports always hold every session and every stored field, whatever the search shows.</p></div>
+      <div class="find">
+        <label class="lbl" for="q">Search the record</label>
+        <input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Month and year, e.g. Mar 2026" inputmode="text">
+        <p class="basis" id="arch-shown" aria-live="polite"></p>
+      </div>
+      <div class="cols lbl" aria-hidden="true"><span>Dates</span><span class="r">Days</span><span class="r">Income</span><span class="r">Spent</span><span class="r">True net</span></div>
+      <div id="list"></div>
+      <p id="arch-none" class="note" hidden>No session matches.</p>
+    </section>
   </div>
-
-  <p>Sign in with the Google account you use for FINTECH.</p>
-
-  <button type="button" class="go" id="in">
-    Sign in with Google
-  </button>
-
-  <div id="err" role="alert"></div>
+<section id="v-session" class="ses" aria-labelledby="ses-h" hidden>
+  <p><button type="button" class="link back" id="btn-back">← The record</button></p>
+  <h1 id="ses-h" tabindex="-1"></h1>
+  <dl class="sfigs" id="ses-figs"></dl>
+  <div id="ses-body"></div>
+  <p class="ses-end"><button type="button" class="link back" id="btn-back2">← Back to the record</button></p>
 </section>
-
-<div id="msg" role="status"></div>
-
-<main id="main" hidden>
-
-  <div class="pick">
-    <label for="pick">
-      <span aria-hidden="true">Σ</span>
-      <span class="sr">Session</span>
-    </label>
-    <select id="pick"></select>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="Session views">
-    <button
-      type="button"
-      role="tab"
-      id="t-data"
-      aria-selected="true"
-      aria-controls="p-data">
-      Session Data
-    </button>
-
-    <button
-      type="button"
-      role="tab"
-      id="t-ana"
-      aria-selected="false"
-      aria-controls="p-ana"
-      tabindex="-1">
-      Analysis
-    </button>
-  </div>
-
-  <section id="p-data" role="tabpanel" aria-labelledby="t-data"></section>
-  <section id="p-ana" role="tabpanel" aria-labelledby="t-ana" hidden></section>
-
 </main>
+<footer class="foot">powered by Firebase <span id="foot-v"></span>, developed by Josh Stafki - aggregate solutions for FINTECH | no tracking, ad-free software</footer>
 </div>
-
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Delete this session permanently?</h2>
+  <p><strong id="dlg-what"></strong></p>
+  <p>It is removed from Firestore for good. Aggregate keeps no copy and there is no undo. Sending these dates again from Fintech would count as a new session under its one-per-day limit.</p>
+  <p><button type="button" class="btn" id="dlg-dl">Download its JSON first</button></p>
+  <label class="lbl" for="dlg-in">Type DELETE to confirm</label>
+  <input type="text" id="dlg-in" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <p id="dlg-msg" role="alert"></p>
+  <div class="tools"><button type="button" class="btn" id="dlg-no">Cancel</button><button type="button" class="btn solid" id="dlg-go" disabled>Delete permanently</button></div>
+</dialog>
 <script type="module">
-
-/* ---------- Firebase imports ---------- */
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  query,
-  orderBy,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-
-
-/* ---------- Firebase configuration ---------- */
-
-const app = initializeApp({
-  apiKey: "AIzaSyCy-TtJUv-lqhNd_aiadEoiLSveYSTatVA",
-  authDomain: "fintech-dashboard-ff65f.firebaseapp.com",
-  projectId: "fintech-dashboard-ff65f",
-  storageBucket: "fintech-dashboard-ff65f.firebasestorage.app",
-  messagingSenderId: "447875559759",
-  appId: "1:447875559759:web:93cd3a61024ed62336953a"
-});
-
-const db = getFirestore(app);
-const auth = getAuth(app);
-
-
-/* ---------- Helpers ---------- */
-
-const $ = (id) => document.getElementById(id);
-
-const esc = (s) =>
-  String(s ?? '').replace(/[&<>"']/g, (c) => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
-
-const n = (v) => Number.isFinite(+v) ? +v : 0;
-
-const money = (v) =>
-  (n(v) < 0 ? '-' : '') +
-  '$' +
-  Math.abs(n(v)).toLocaleString('en-US', {
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-
-const fmt = (d) =>
-  d.toLocaleDateString('en-US', {
-    month:'short',
-    day:'numeric',
-    year:'numeric'
-  });
-
-const day = (s) =>
-  DAY.test(s)
-    ? fmt(new Date(
-        +s.slice(0,4),
-        +s.slice(5,7)-1,
-        +s.slice(8,10)
-      ))
-    : '—';
-
-const list = (a) => Array.isArray(a) ? a : [];
-
-const sum = (a, f = (x) => x) =>
-  a.reduce((t,x) => t + n(f(x)), 0);
-
-const badge = (s) =>
-  s
-    ? `<span class="badge ${s === 'PAID' ? 'ok' : 'no'}">${esc(s)}</span>`
-    : '';
-
-const saved = (s) =>
-  s.savedAt?.toDate
-    ? fmt(s.savedAt.toDate())
-    : '—';
-
-const label = (s) =>
-  DAY.test(s.session?.start) && DAY.test(s.session?.end)
-    ? `${day(s.session.start)} – ${day(s.session.end)}`
-    : `Undated · saved ${saved(s)}`;
-
-
-/* ---------- Table helper ---------- */
-
-const tbl = (title, head, body, foot) => `
-<div class="card">
-  <h3>${title}</h3>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>
-      </thead>
-
-      <tbody>
-        ${body || `<tr><td class="mut" colspan="${head.length}">None</td></tr>`}
-      </tbody>
-
-      ${foot || ''}
-    </table>
-  </div>
-</div>`;
-
-
-/* ---------- Session Data tab ---------- */
-
-function renderData(s) {
-
-  const T = s.totals || {};
-  const E = s.entries || {};
-  const R = s.reconciliation || {};
-  const G = s.goal || {};
-  const se = s.session || {};
-
-  const row = (k,v,neg) => `
-    <div class="row">
-      <span>${k}</span>
-      <b${neg && n(v) < 0 ? ' class="neg"' : ''}>${v}</b>
-    </div>`;
-
-  const exp = (title, rows) => {
-
-    rows = list(rows);
-
-    return tbl(
-      title,
-      ['Date','Name','Amount','Status'],
-
-      rows.map((r) => `
-        <tr>
-          <td>${day(r.date)}</td>
-          <td>${esc(r.name)}</td>
-          <td class="r">${money(r.amount)}</td>
-          <td>${badge(r.status)}</td>
-        </tr>
-      `).join(''),
-
-      `<tfoot>
-        <tr>
-          <td colspan="2">Σ Total</td>
-          <td class="r">${money(sum(rows,(r) => r.amount))}</td>
-          <td></td>
-        </tr>
-      </tfoot>`
-    );
-  };
-
-  const rec = (title, rows, r = {}) =>
-    tbl(
-      title,
-      ['Name','Deducted'],
-
-      list(rows).map((x) => `
-        <tr>
-          <td>${esc(x.name)}</td>
-          <td class="r">-${money(Math.abs(n(x.amount)))}</td>
-        </tr>
-      `).join(''),
-
-      `<tfoot>
-        <tr>
-          <td>Starting balance</td>
-          <td class="r">${money(r.startingBalance)}</td>
-        </tr>
-
-        <tr>
-          <td>
-            Ending balance
-            <span class="badge ${r.reconciled ? 'ok' : 'no'}">
-              ${r.reconciled ? 'RECONCILED' : 'NOT RECONCILED'}
-            </span>
-          </td>
-          <td class="r">${money(r.endingBalance)}</td>
-        </tr>
-      </tfoot>`
-    );
-
-  const fills = list(E.fillUps);
-
-  return `
-
-    <div class="card">
-      <h3>Σ Session</h3>
-      ${row('Dates',esc(label(s)))}
-      ${row('Length',n(se.days) ? n(se.days) + (n(se.days) === 1 ? ' day' : ' days') : '—')}
-      ${row('Saved',saved(s))}
-    </div>
-
-    <div class="card">
-      <h3>Summary</h3>
-      ${row('Total Spendable Income',money(T.spendableIncome))}
-      ${row('Out of Pocket',money(T.outOfPocket))}
-      ${row('Bank Initiated',money(T.bankInitiated))}
-      ${row('Est. Gas',money(T.estGas))}
-      ${row('Est. Groceries',money(T.estGroceries))}
-      ${row('Actual Total Revenue',money(T.actualRevenue),1)}
-      ${row('True Net Revenue',money(T.trueNetRevenue),1)}
-      ${row('Burn per Day',T.burnPerDay == null ? '—' : money(T.burnPerDay))}
-    </div>
-
-    ${exp('Out of Pocket Expenses',E.outOfPocket)}
-
-    ${exp('Bank Initiated Expenses',E.bankInitiated)}
-
-    ${tbl(
-      'Fill Ups',
-      ['Date','Name','Status'],
-      fills.map((r) => `
-        <tr>
-          <td>${day(r.date)}</td>
-          <td>${esc(r.name)}</td>
-          <td>${badge(r.status)}</td>
-        </tr>
-      `).join('')
-    )}
-
-    ${rec('Bank Reconciliation',E.bankReconciliation,R.bank)}
-
-    ${rec('Grocery Budget',E.groceryBudget,R.grocery)}
-
-    ${
-      n(G.target) > 0 || G.name
-        ? `
-          <div class="card">
-            <h3>Σ ${esc(G.name || 'Goal')}</h3>
-            ${row('Progress',`${money(G.current)} of ${money(G.target)}`)}
-          </div>
-        `
-        : ''
-    }
-
-    ${
-      s.scratchpad
-        ? `
-          <div class="card">
-            <h3>Pending / Uncleared Scratchpad</h3>
-            <pre>${esc(s.scratchpad)}</pre>
-          </div>
-        `
-        : ''
-    }
-
-  `;
-}
-
-
-/* ---------- Analysis helpers ---------- */
-
-const stack = (parts, denom) => {
-
-  parts = parts.filter((p) => p[1] > 0);
-
-  if (!parts.length) {
-    return '<p class="cap">Nothing to chart.</p>';
-  }
-
-  return `
-    <div class="stack">
-      ${parts.map((p) => `
-        <i
-          class="seg"
-          style="--c:${p[2]}"
-          data-w="${(p[1] / (denom || 1) * 100).toFixed(2)}%">
-        </i>
-      `).join('')}
-    </div>
-
-    <ul class="leg">
-      ${parts.map((p) => `
-        <li>
-          <i style="--c:${p[2]}"></i>
-          ${p[0]} <b>${money(p[1])}</b>
-        </li>
-      `).join('')}
-    </ul>
-  `;
+/* Σ Aggregate: the permanent record of Fintech. Reads users/{uid}/sessions. Its only write is a typed-DELETE removal of one session. */
+const FIREBASE_VERSION = '13.5.1';
+const FIREBASE_CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCy-TtJUv-lqhNd_aiadEoiLSveYSTatVA',
+  authDomain: 'fintech-dashboard-ff65f.firebaseapp.com',
+  projectId: 'fintech-dashboard-ff65f',
+  storageBucket: 'fintech-dashboard-ff65f.firebasestorage.app',
+  messagingSenderId: '447875559759',
+  appId: '1:447875559759:web:93cd3a61024ed62336953a'
 };
+/* "Rising" marker: last-3 average must beat prior-3 by both. A judgment call, not something the data defines. */
+const RISE_RATIO = 1.2, RISE_FLOOR = 25;
 
-
-/* ---------- Analysis tab ---------- */
-
-function renderAna(s) {
-
-  const T = s.totals || {};
-  const E = s.entries || {};
-  const G = s.goal || {};
-  const R = s.reconciliation || {};
-  const se = s.session || {};
-
-  const exps = [
-    ...list(E.outOfPocket),
-    ...list(E.bankInitiated)
-  ];
-
-  const income = n(T.spendableIncome);
-  const net = n(T.trueNetRevenue);
-
-  const spent =
-    n(T.totalExpenses) +
-    n(T.estGas) +
-    n(T.estGroceries);
-
-  const C = 2 * Math.PI * 78;
-  const share = income > 0 ? spent / income : 0;
-
-
-  /* Net position */
-
-  const hero = `
-    <div class="dk">
-      <h3>Σ Net position</h3>
-
-      <svg
-        class="ring"
-        viewBox="0 0 200 200"
-        role="img"
-        aria-label="True net revenue ${money(net)}; spent ${Math.round(share * 100)} percent of income">
-
-        <circle
-          cx="100"
-          cy="100"
-          r="78"
-          fill="none"
-          stroke="rgba(255,255,255,.08)"
-          stroke-width="16"/>
-
-        <circle
-          id="arc"
-          cx="100"
-          cy="100"
-          r="78"
-          fill="none"
-          stroke="url(#gr)"
-          stroke-width="16"
-          stroke-linecap="round"
-          stroke-dasharray="${C}"
-          stroke-dashoffset="${C}"
-          data-to="${C * (1 - Math.min(share,1))}"
-          transform="rotate(-90 100 100)"
-          filter="url(#gl)"/>
-
-        <text
-          x="100"
-          y="86"
-          text-anchor="middle"
-          font-size="34"
-          fill="#fff"
-          opacity=".9">Σ</text>
-
-        <text
-          x="100"
-          y="118"
-          text-anchor="middle"
-          font-size="22"
-          font-weight="700"
-          fill="${net < 0 ? '#f87171' : '#5eead4'}">
-          ${money(net)}
-        </text>
-
-        <text
-          x="100"
-          y="138"
-          text-anchor="middle"
-          font-size="10"
-          letter-spacing="1"
-          fill="rgba(255,255,255,.6)">
-          TRUE NET REVENUE
-        </text>
-      </svg>
-
-      <p class="cap">
-        Spent ${Math.round(share * 100)}% of ${money(income)} income
-      </p>
-    </div>
-  `;
-
-
-  /* Key performance indicators */
-
-  const rc = [R.bank,R.grocery]
-    .filter((r) => r && r.reconciled).length;
-
-  const kpis = `
-    <div class="dk">
-      <div class="kpis">
-
-        ${[
-          ['Burn / day',T.burnPerDay == null ? '—' : money(T.burnPerDay)],
-          ['Days',se.days ?? '—'],
-          ['Transactions',exps.length],
-          ['Reconciled',rc + '/2']
-        ].map((k) => `
-          <div class="k">
-            <small>${k[0]}</small>
-            <b>${esc(k[1])}</b>
-          </div>
-        `).join('')}
-
-      </div>
-    </div>
-  `;
-
-
-  /* Where it went */
-
-  const parts = [
-    ['Out of pocket',n(T.outOfPocket),'#3b82f6'],
-    ['Bank initiated',n(T.bankInitiated),'#8b5cf6'],
-    ['Gas',n(T.estGas),'#fb923c'],
-    ['Groceries',n(T.estGroceries),'#f472b6'],
-    ['Remaining',Math.max(0,income-spent),'#2dd4bf']
-  ];
-
-  const where = `
-    <div class="dk">
-      <h3>Where it went</h3>
-      ${stack(parts,Math.max(income,spent))}
-    </div>
-  `;
-
-
-  /* Biggest expenses */
-
-  const top = exps
-    .filter((e) => n(e.amount) > 0)
-    .sort((a,b) => n(b.amount)-n(a.amount))
-    .slice(0,5);
-
-  const mx = n(top[0]?.amount) || 1;
-
-  const biggest = `
-    <div class="dk">
-      <h3>Biggest expenses</h3>
-
-      ${
-        top.length
-          ? top.map((e) => `
-              <div class="rw">
-                <div class="rl">
-                  <span>${esc(e.name)}</span>
-                  <b>${money(e.amount)}</b>
-                </div>
-
-                <div class="bar">
-                  <i
-                    class="fill"
-                    data-w="${(n(e.amount)/mx*100).toFixed(1)}%">
-                  </i>
-                </div>
-              </div>
-            `).join('')
-          : '<p class="cap">No expenses logged.</p>'
-      }
-    </div>
-  `;
-
-
-  /* Spending over time */
-
-  const byDay = {};
-
-  exps.forEach((e) => {
-    if (DAY.test(e.date)) {
-      byDay[e.date] =
-        (byDay[e.date] || 0) + n(e.amount);
-    }
-  });
-
-  const days = Object.keys(byDay).sort();
-
-  let run = 0;
-
-  const pts = days.map((d) => (
-    run += byDay[d]
-  ));
-
-  let trend = `
-    <p class="cap">
-      ${pts.length ? 'All spending was logged on one day.' : 'No dated expenses.'}
-    </p>
-  `;
-
-  if (pts.length > 1 && run > 0) {
-
-    const xy = pts.map((v,i) => [
-      12 + i * 296 / (pts.length - 1),
-      122 - v / run * 104
-    ]);
-
-    const line = xy.map((p,i) =>
-      (i ? 'L' : 'M') +
-      p[0].toFixed(1) + ' ' +
-      p[1].toFixed(1)
-    ).join(' ');
-
-    const last = xy[xy.length-1];
-
-    trend = `
-      <svg
-        class="area"
-        viewBox="0 0 320 140"
-        role="img"
-        aria-label="Cumulative spending over the session">
-
-        <path
-          d="${line} L${last[0].toFixed(1)} 122 L12 122 Z"
-          fill="url(#ga)"/>
-
-        <path
-          d="${line}"
-          fill="none"
-          stroke="url(#gr)"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          filter="url(#gl)"/>
-
-        <circle
-          cx="${last[0].toFixed(1)}"
-          cy="${last[1].toFixed(1)}"
-          r="5"
-          fill="#fff"
-          filter="url(#gl)"/>
-      </svg>
-
-      <div class="axis">
-        <span>${day(days[0])}</span>
-        <span>${money(run)}</span>
-        <span>${day(days[days.length-1])}</span>
-      </div>
-    `;
+/* ---------- DOM: text nodes only, never innerHTML ---------- */
+const $ = (id) => document.getElementById(id);
+function add(n, kids) { for (const k of kids) { if (k == null || k === false) continue; if (Array.isArray(k)) add(n, k); else n.append(k instanceof Node ? k : String(k)); } return n; }
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'class') n.className = v; else n.setAttribute(k, v === true ? '' : String(v)); }
+  return add(n, kids);
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, String(attrs[k])); return add(n, kids); }
+const infoIcon = () => sv('svg', { class: 'ico', viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false' },
+  sv('circle', { cx: 8, cy: 8, r: 7, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 }), sv('circle', { cx: 8, cy: 4.6, r: 1, fill: 'currentColor' }), sv('path', { d: 'M8 7v5', stroke: 'currentColor', 'stroke-width': 1.5 }));
+/* Info buttons open a note in the page flow (works on touch). Session-page blocks can be hidden; the choice applies to that block in every session. */
+const HID_KEY = 'aggregate.hidden.v1';
+const HID = new Set((() => { try { const v = JSON.parse(localStorage.getItem(HID_KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.startsWith('ds:')) : []; } catch (e) { return []; } })());
+const saveHid = () => { try { localStorage.setItem(HID_KEY, JSON.stringify([...HID])); } catch (e) { /* storage blocked: hiding still works for this visit */ } };
+const secEl = (k) => document.querySelector(`[data-sec="${k}"]`);
+function applySec(k) {
+  const hid = HID.has(k);
+  for (const sec of document.querySelectorAll(`[data-sec="${k}"]`)) {
+    const label = sec.dataset.label || '';
+    sec.classList.toggle('collapsed', hid);
+    for (const b of sec.querySelectorAll(`[data-hide="${k}"]`)) { b.textContent = hid ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', String(!hid)); b.setAttribute('aria-label', `${hid ? 'Show' : 'Hide'} ${label}`); }
   }
+}
+const infoOpen = new Set();
+function secHead(k, lines) {
+  const sec = secEl(k), label = sec ? sec.dataset.label : '', open = infoOpen.has(k);
+  if (!lines) return [];
+  return [el('div', { class: 'bar' }, el('button', { type: 'button', class: 'ib', 'data-info': k, 'aria-expanded': String(open), 'aria-controls': `info-${k}`, 'aria-label': `About ${label}` }, infoIcon())),
+    el('div', { class: 'info', id: `info-${k}`, hidden: !open }, lines.map((t) => el('p', null, t)))];
+}
+document.addEventListener('click', (e) => {
+  const t = e.target; if (!t || !t.closest) return;
+  if (typeof onDocClick === 'function') onDocClick(t);
+  const ib = t.closest('[data-info]');
+  if (ib) { const k = ib.dataset.info, p = $(`info-${k}`); if (!p) return; const open = p.hidden; p.hidden = !open; ib.setAttribute('aria-expanded', String(open)); if (open) infoOpen.add(k); else infoOpen.delete(k); return; }
+  const hb = t.closest('[data-hide]');
+  if (hb) { const k = hb.dataset.hide; if (HID.has(k)) HID.delete(k); else HID.add(k); saveHid(); applySec(k); return; }
+  const dot = t.closest('[data-card]');
+  if (dot) { st.manualAt = Date.now(); showCard(+dot.dataset.card); return; }
+});
+const btn = (label, fn) => { const b = el('button', { type: 'button', class: 'btn' }, label); b.addEventListener('click', fn); return b; };
 
-  const trendCard = `
-    <div class="dk">
-      <h3>Spending over time</h3>
-      ${trend}
-    </div>
-  `;
+/* ---------- formatting ---------- */
+const MINUS = '\u2212';
+const NF2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const NF0 = new Intl.NumberFormat('en-US');
+const fin = (v) => typeof v === 'number' && Number.isFinite(v);
+const cents = (v) => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
+const money = (v) => { if (!fin(v)) return '—'; const r = cents(v); return (r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
+const signed = (v) => { if (!fin(v)) return '—'; const r = cents(v); return (r > 0 ? '+' : r < 0 ? MINUS : '') + '$' + NF2.format(Math.abs(r)); };
+const pct = (v, d = 1) => { if (!fin(v)) return '—'; const t = (Math.abs(v) * 100).toFixed(d); return (v < 0 && Number(t) !== 0 ? MINUS : '') + t + '%'; };
+const plural = (n, w, p) => `${NF0.format(n)} ${n === 1 ? w : (p || w + 's')}`;
 
+/* ---------- dates: YYYY-MM-DD read as calendar days, never through Date(string) ---------- */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAY_MS = 864e5;
+function dayNum(s) {
+  if (typeof s !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return null;
+  const y = +m[1], mo = +m[2] - 1, d = +m[3], t = Date.UTC(y, mo, d), dt = new Date(t);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo || dt.getUTCDate() !== d) return null;
+  return t / DAY_MS;
+}
+const ymd = (n) => { const d = new Date(n * DAY_MS); return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()]; };
+const fmtDay = (n) => { const [y, m, d] = ymd(n); return `${MON[m]} ${d}, ${y}`; };
+const fmtMonth = (n) => { const [y, m] = ymd(n); return `${MON[m]} ${y}`; };
+function fmtSpan(a, b) {
+  if (a === b) return fmtDay(a);
+  const [ya, ma, da] = ymd(a), [yb, mb, db] = ymd(b);
+  return ya === yb ? `${MON[ma]} ${da} – ${MON[mb]} ${db}, ${yb}` : `${fmtDay(a)} – ${fmtDay(b)}`;
+}
+const monthSpan = (a, b) => { const A = fmtMonth(a), B = fmtMonth(b); return A === B ? A : `${A} – ${B}`; };
+const isTs = (v) => !!v && typeof v === 'object' && typeof v.toDate === 'function' && typeof v.seconds === 'number';
+const tsMs = (v) => { try { return isTs(v) ? v.toDate().getTime() : null; } catch (e) { return null; } };
+const localDay = (ms) => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS; };
+const stamp = (ms) => new Date(ms).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 
-  /* Paid vs owed */
+/* ---------- reading the stored session (fintech.session.v1) ---------- */
+const plainObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && !isTs(v);
+const obj = (v) => (plainObj(v) ? v : {});
+function num(v) {
+  if (fin(v)) return v;
+  if (typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+  return null;
+}
+const BUCKETS = [
+  { k: 'oop', f: 'outOfPocket', label: 'Out of pocket' },
+  { k: 'bank', f: 'bankInitiated', label: 'Bank initiated' },
+  { k: 'gas', f: 'estGas', label: 'Gas', est: true },
+  { k: 'groc', f: 'estGroceries', label: 'Groceries', est: true }
+];
+function norm(id, raw) {
+  raw = plainObj(raw) ? raw : {};
+  const S = obj(raw.session), T = obj(raw.totals);
+  const start = dayNum(S.start), end = dayNum(S.end), dated = start != null && end != null && end >= start;
+  const savedMs = tsMs(raw.savedAt);
+  const b = {}; for (const B of BUCKETS) b[B.k] = num(T[B.f]);
+  const s = {
+    id, raw, start, end, dated, savedMs, days: num(S.days),
+    income: num(T.spendableIncome), net: num(T.trueNetRevenue), b,
+    spent: BUCKETS.every((B) => b[B.k] != null) ? BUCKETS.reduce((t, B) => t + b[B.k], 0) : null
+  };
+  s.order = dated ? end : savedMs != null ? localDay(savedMs) : null;
+  s.label = dated ? fmtSpan(start, end) : savedMs != null ? `Undated · sent ${fmtDay(localDay(savedMs))}` : 'Undated · no send date';
+  s.lo = dated ? start : savedMs != null ? localDay(savedMs) : null;
+  s.hi = dated ? end : s.lo;
+  return s;
+}
 
-  const paid = sum(
-    exps.filter((e) => e.status === 'PAID'),
-    (e) => e.amount
-  );
+/* ---------- the three answers, computed once per snapshot ---------- */
+const sumBy = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const avg = (a) => (a.length ? a.reduce((t, x) => t + x, 0) / a.length : null);
+function compute(sorted) {
+  const A = { n: sorted.length };
+  const hasNet = sorted.filter((s) => s.net != null), hasInc = sorted.filter((s) => s.income != null);
+  const hasSp = sorted.filter((s) => s.spent != null), both = sorted.filter((s) => s.net != null && s.income != null);
+  A.net = sumBy(hasNet, (s) => s.net); A.nNet = hasNet.length;
+  A.income = sumBy(hasInc, (s) => s.income); A.nInc = hasInc.length;
+  A.spent = sumBy(hasSp, (s) => s.spent); A.nSp = hasSp.length;
+  const bi = sumBy(both, (s) => s.income);
+  A.kept = bi > 0 ? sumBy(both, (s) => s.net) / bi : null; A.nBoth = both.length;
+  const dated = sorted.filter((s) => s.dated); A.nDated = dated.length;
+  A.first = dated.length ? Math.min(...dated.map((s) => s.start)) : null;
+  A.last = dated.length ? Math.max(...dated.map((s) => s.end)) : null;
+  A.avgNet = hasNet.length ? A.net / hasNet.length : null;
+  A.series = sorted.filter((s) => s.order != null && s.net != null);
+  const nets = A.series.map((s) => s.net);
+  A.cmp = nets.length >= 6 ? { last: avg(nets.slice(-3)), prior: avg(nets.slice(-6, -3)) } : null;
+  A.cats = BUCKETS.map((B) => {
+    const has = sorted.filter((s) => s.b[B.k] != null);
+    const seq = sorted.filter((s) => s.order != null && s.b[B.k] != null).map((s) => s.b[B.k]);
+    let rise = null;
+    if (seq.length >= 6) { const last = avg(seq.slice(-3)), prior = avg(seq.slice(-6, -3)); if (last - prior >= RISE_FLOOR && last >= prior * RISE_RATIO) rise = { last, prior }; }
+    return { ...B, total: sumBy(has, (s) => s.b[B.k]), n: has.length, seqN: seq.length, rise };
+  });
+  A.catSum = sumBy(A.cats, (c) => c.total);
+  A.cats.sort((a, b) => b.total - a.total);
+  A.riseReady = A.cats.some((c) => c.seqN >= 6);
+  return A;
+}
 
-  const owed = sum(
-    exps.filter((e) => e.status === 'UNPAID'),
-    (e) => e.amount
-  );
+/* ---------- rendering the answers ---------- */
+/* ---------- Spotlight search: plain-language date ranges, or / to pick sessions ---------- */
+const monthIdx = (w) => (w && w.length >= 3 ? MONTH_FULL.findIndex((n) => n.startsWith(w) || (w === 'sept' && n === 'september')) : -1);
+function parseSide(t) {
+  t = t.trim(); if (!t) return null; let r;
+  if ((r = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?$/.exec(t))) return { m: +r[1] - 1, d: +r[2], y: r[3] ? (r[3].length === 2 ? 2000 + +r[3] : +r[3]) : null };
+  if ((r = /^([a-z]+)\.?(?: (\d{1,2}))?(?: (\d{4}))?$/.exec(t))) { const m = monthIdx(r[1]); return m < 0 ? null : { m, d: r[2] ? +r[2] : null, y: r[3] ? +r[3] : null }; }
+  if ((r = /^(\d{1,2}) ([a-z]+)\.?(?: (\d{4}))?$/.exec(t))) { const m = monthIdx(r[2]); return m < 0 ? null : { m, d: +r[1], y: r[3] ? +r[3] : null }; }
+  if ((r = /^(\d{4})$/.exec(t))) return { y: +r[1], m: null, d: null };
+  if ((r = /^(\d{1,2})(?: (\d{4}))?$/.exec(t))) return { d: +r[1], m: null, y: r[2] ? +r[2] : null };
+  return null;
+}
+/* Day bounds of one side: a whole year, a whole month, or one day. null if the date does not exist. */
+function sideDay(p, y, end) {
+  if (p.m == null) return end ? Date.UTC(y, 11, 31) / DAY_MS : Date.UTC(y, 0, 1) / DAY_MS;
+  if (p.d == null) return end ? Date.UTC(y, p.m + 1, 1) / DAY_MS - 1 : Date.UTC(y, p.m, 1) / DAY_MS;
+  const t = Date.UTC(y, p.m, p.d), dt = new Date(t);
+  return p.d >= 1 && dt.getUTCMonth() === p.m ? t / DAY_MS : null;
+}
+function parseRange(q, sessions) {
+  let t = q.toLowerCase().trim()
+    .replace(/(\d{4})-(\d{1,2})-(\d{1,2})/g, (_, y, m, d) => `${+m}/${+d}/${y}`)
+    .replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/[,.]/g, ' ')
+    .replace(/\b(from|between|sessions?|on|the|of|dates?|in|show|me|my)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  const today = localDay(Date.now()), [ty, tm] = ymd(today), mk = (lo, hi) => ({ lo, hi, label: lo === hi ? fmtDay(lo) : fmtSpan(lo, hi) });
+  if (t === 'today') return mk(today, today);
+  if (t === 'yesterday') return mk(today - 1, today - 1);
+  if (t === 'this month') return mk(Date.UTC(ty, tm, 1) / DAY_MS, Date.UTC(ty, tm + 1, 1) / DAY_MS - 1);
+  if (t === 'last month') return mk(Date.UTC(ty, tm - 1, 1) / DAY_MS, Date.UTC(ty, tm, 1) / DAY_MS - 1);
+  if (t === 'this year') return mk(Date.UTC(ty, 0, 1) / DAY_MS, Date.UTC(ty, 11, 31) / DAY_MS);
+  if (t === 'last year') return mk(Date.UTC(ty - 1, 0, 1) / DAY_MS, Date.UTC(ty - 1, 11, 31) / DAY_MS);
+  let r = /^(?:last|past) (\d{1,3}) days?$/.exec(t); if (r) return mk(today - +r[1] + 1, today);
+  const sep = /\s*(?:–|—|-|\bthrough\b|\bthru\b|\buntil\b|\btill\b|\bto\b|\band\b)\s*/.exec(t);
+  const A = parseSide(sep ? t.slice(0, sep.index) : t), B = sep ? parseSide(t.slice(sep.index + sep[0].length)) : (A ? { ...A } : null);
+  if (!A || !B) return null;
+  if (B.m == null && B.d != null && A.m != null) B.m = A.m;
+  if (A.m == null && A.d != null && B.m != null) A.m = B.m;
+  if ((A.d != null && A.m == null) || (B.d != null && B.m == null)) return null;
+  const bYear = B.y != null;
+  if (A.y == null && B.y != null) A.y = B.y;
+  if (B.y == null && A.y != null) B.y = A.y;
+  const build = (ya, yb) => {
+    const lo = sideDay(A, ya, false); let hi = sideDay(B, yb, true);
+    if (lo == null || hi == null) return null;
+    if (hi < lo && !bYear) hi = sideDay(B, yb + 1, true);
+    return hi != null && hi >= lo ? mk(lo, hi) : null;
+  };
+  if (A.y != null) return build(A.y, B.y);
+  /* No year typed: use the latest year in which the range touches a session, else this year. */
+  const years = new Set([ty]); for (const s of sessions) if (s.lo != null) { years.add(ymd(s.lo)[0]); years.add(ymd(s.hi)[0]); }
+  for (const y of [...years].sort((a, b) => b - a)) { const g = build(y, y); if (g && sessions.some((s) => s.lo != null && s.lo <= g.hi && s.hi >= g.lo)) return g; }
+  return build(ty, ty);
+}
+const sparkle = () => sv('svg', { class: 'spark', viewBox: '0 0 24 24', width: 22, height: 22, 'aria-hidden': 'true', focusable: 'false' },
+  sv('defs', null, sv('linearGradient', { id: 'spark-g', x1: 0, y1: 0, x2: 1, y2: 1 }, sv('stop', { offset: 0, 'stop-color': '#7c3aed' }), sv('stop', { offset: 0.55, 'stop-color': '#a855f7' }), sv('stop', { offset: 1, 'stop-color': '#d946ef' }))),
+  sv('path', { fill: 'url(#spark-g)', d: 'M10 3c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5C7.1 9.9 9.4 7.6 10 3Z' }),
+  sv('path', { fill: 'url(#spark-g)', d: 'M18.5 1.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z' }),
+  sv('path', { fill: 'url(#spark-g)', d: 'M18 15.5c.25 1.5.95 2.25 2.5 2.5-1.55.25-2.25.95-2.5 2.5-.25-1.55-.95-2.25-2.5-2.5 1.55-.25 2.25-1 2.5-2.5Z' }));
+let SP = null;
+const SCOPED = () => !!st.view && st.view.length < st.sorted.length;
+function spot() {
+  if (SP) return SP.root;
+  const input = el('input', { type: 'text', class: 'spot-in', id: 'spot', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'spot-list', 'aria-autocomplete': 'list', 'aria-label': 'Search by dates, or type / to pick sessions', placeholder: 'Try “Dec 6 through Dec 7”, or type /' });
+  const chips = el('span', { class: 'spot-chips' });
+  const clear = el('button', { type: 'button', class: 'spot-x', 'aria-label': 'Clear the search and go back to the top', hidden: true }, '×');
+  const list = el('div', { class: 'spot-list', id: 'spot-list', role: 'listbox', 'aria-multiselectable': 'true', 'aria-label': 'Your sessions', hidden: true });
+  const msg = el('p', { class: 'spot-msg', 'aria-live': 'polite' });
+  const bar = el('div', { class: 'spot' }, sparkle(), chips, input, clear);
+  const root = el('div', { class: 'spot-w', role: 'search' }, bar, list, msg);
+  SP = { root, input, chips, clear, list, msg, tmr: 0 };
+  input.addEventListener('input', () => { clearTimeout(SP.tmr); syncPicker(); SP.tmr = setTimeout(applySearch, 220); });
+  input.addEventListener('focus', syncPicker);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); if (!list.hidden) closePicker(); else clearSearch(); }
+    else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(SP.tmr); const f = !list.hidden && list.querySelector('.spot-o'); if (f) f.click(); else applySearch(); }
+    else if (e.key === 'ArrowDown' && !list.hidden) { e.preventDefault(); list.querySelector('.spot-o')?.focus(); }
+    else if (e.key === 'Backspace' && input.value === '' && st.picks.size) { st.picks.delete([...st.picks].pop()); presentView(true); }
+  });
+  list.addEventListener('keydown', (e) => {
+    const os = [...list.querySelectorAll('.spot-o')], i = os.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); os[Math.min(os.length - 1, i + 1)]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) input.focus(); else os[i - 1].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePicker(); input.focus(); }
+  });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[data-pick]'); if (o) togglePick(o.dataset.pick); });
+  chips.addEventListener('click', (e) => { const x = e.target.closest('[data-unpick]'); if (x) { st.picks.delete(x.dataset.unpick); presentView(true); input.focus(); } });
+  clear.addEventListener('click', clearSearch);
+  bar.addEventListener('click', (e) => { if (e.target === bar) input.focus(); });
+  return root;
+}
+function syncPicker() { if (!SP) return; if (SP.input.value.startsWith('/')) openPicker(); else closePicker(); syncClear(); }
+function closePicker() { if (!SP) return; SP.list.hidden = true; SP.input.setAttribute('aria-expanded', 'false'); }
+function openPicker() {
+  const f = SP.input.value.replace(/^\/\s*/, '').toLowerCase(), L = SP.list;
+  const ss = st.sorted.slice().reverse().filter((s) => !f || s.label.toLowerCase().includes(f));
+  L.replaceChildren(el('p', { class: 'spot-h' }, 'Your sessions · pick one or more'),
+    ...(ss.length ? ss.map((s) => el('button', { type: 'button', class: 'spot-o', role: 'option', 'data-pick': s.id, 'aria-selected': String(st.picks.has(s.id)) },
+      el('span', { class: 'o-c', 'aria-hidden': 'true' }, st.picks.has(s.id) ? '✓' : ''), el('span', null, s.label), el('span', { class: 'o-n' }, signed(s.net))))
+      : [el('p', { class: 'spot-none' }, 'No session matches.')]));
+  L.hidden = false; SP.input.setAttribute('aria-expanded', 'true');
+}
+function togglePick(id) {
+  if (st.picks.has(id)) st.picks.delete(id); else st.picks.add(id);
+  presentView(true); openPicker();
+  const o = [...SP.list.querySelectorAll('[data-pick]')].find((x) => x.dataset.pick === id); if (o) o.focus({ preventScroll: true });
+}
+function syncClear() { if (SP) SP.clear.hidden = !(SP.input.value || st.picks.size || st.range); }
+function applySearch() {
+  const t = SP.input.value.trim();
+  if (t.startsWith('/')) return;
+  const r = t ? parseRange(t, st.sorted) : null;
+  st.rangeBad = !!t && !r;
+  const key = r ? `${r.lo}:${r.hi}` : '', was = st.range ? `${st.range.lo}:${st.range.hi}` : '';
+  st.range = r;
+  if (key !== was) presentView(true); else renderSpotMsg();
+}
+function clearSearch() {
+  clearTimeout(SP.tmr);
+  SP.input.value = ''; st.picks.clear(); st.range = null; st.rangeBad = false; closePicker();
+  $('q').value = '';
+  presentView(true); SP.input.blur();
+  window.scrollTo({ top: 0, behavior: REDUCED() ? 'auto' : 'smooth' });
+}
+function renderSpotMsg() {
+  if (!SP) return;
+  const ch = [...st.picks].map((id) => st.sorted.find((s) => s.id === id)).filter(Boolean);
+  SP.chips.replaceChildren(...ch.map((s) => el('span', { class: 'chip' }, s.label, el('button', { type: 'button', class: 'chip-x', 'data-unpick': s.id, 'aria-label': `Remove ${s.label}` }, '×'))));
+  const R = st.range, parts = [];
+  if (R) parts.push(R.label); if (ch.length) parts.push(plural(ch.length, 'picked session'));
+  SP.msg.replaceChildren(...(st.noMatch ? [`No session has dates in ${R ? R.label : 'that range'}. Showing everything.`]
+    : st.rangeBad && !ch.length ? ['Try a date like “Dec 6 – Dec 7”, “December 6th through 7th”, “Nov 2026”, or type / to pick sessions.']
+    : st.view.length < st.sorted.length || R || ch.length ? ['Showing ', el('b', null, `${st.view.length} of ${plural(st.sorted.length, 'session')}`), ` · ${parts.join(' + ')}. Everything on this page follows the search; exports still hold every session.`] : []));
+  syncClear();
+}
+function filterView() {
+  st.noMatch = false;
+  const R = st.range, P = st.picks;
+  if (!R && !P.size) return st.sorted;
+  const v = st.sorted.filter((s) => P.has(s.id) || (R && s.lo != null && s.lo <= R.hi && s.hi >= R.lo));
+  if (!v.length) { st.noMatch = true; return st.sorted; }
+  return v;
+}
+/* Everything on the main page is recomputed from the sessions the search keeps, the same way the full record is. */
+function presentView(animate) {
+  st.view = filterView();
+  st.A = compute(st.view);
+  renderQ1(st.A); renderQ2(st.A); renderQ3(st.A); renderArchive(); renderSpotMsg();
+  if (animate && st.introDone && !$('v-app').hidden) drawChart(true);
+}
+function onDocClick(t) { if (SP && !SP.list.hidden && t.isConnected && !SP.root.contains(t)) closePicker(); }
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const a = document.activeElement;
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return;
+  if (!SP || $('v-app').hidden || $('dlg').open) return;
+  e.preventDefault();
+  SP.input.value = '/'; SP.input.focus({ preventScroll: true }); syncPicker();
+  SP.root.scrollIntoView({ block: 'center', behavior: REDUCED() ? 'auto' : 'smooth' });
+});
+/* ---------- Overview: five rotating cards ---------- */
+const CARD_MS = 5500;
+const monthOf = (s) => (s.dated ? s.end : s.order);
+function firstName() {
+  const u = st.user; if (!u) return 'Ledger Owner';
+  const d = (u.displayName || '').trim(); if (d) return d.split(/\s+/)[0];
+  const m = (u.email || '').split('@')[0].split(/[._+\-]/)[0];
+  return m ? m.charAt(0).toUpperCase() + m.slice(1) : 'Ledger Owner';
+}
+function monthOop(A) {
+  /* Out of pocket for the current month; if nothing is recorded yet this month, the latest month that has it. */
+  const now = new Date(), cur = now.getFullYear() * 12 + now.getMonth(), by = new Map();
+  for (const s of st.view) {
+    const n = monthOf(s); if (n == null || s.b.oop == null) continue;
+    const [y, m] = ymd(n), key = y * 12 + m; by.set(key, (by.get(key) || 0) + s.b.oop);
+  }
+  if (!by.size) return null;
+  const past = [...by.keys()].filter((k) => k <= cur);
+  const key = by.has(cur) ? cur : past.length ? Math.max(...past) : Math.max(...by.keys());
+  const y = Math.floor(key / 12), m = key % 12, name = MONTH_FULL[m].charAt(0).toUpperCase() + MONTH_FULL[m].slice(1);
+  return { total: by.get(key), label: key === cur ? name : `${name} ${y}` };
+}
+function buildCards(A) {
+  const g = (t) => el('span', { class: 'grad' }, t);
+  const card = (kick, big, sub, bigCls) => [kick ? el('p', { class: 'ck' }, kick) : null, el('p', { class: 'cv' + (bigCls ? ' ' + bigCls : '') }, big), sub ? el('p', { class: 'cs' }, sub) : null];
+  const cards = [];
+  cards.push([el('p', { class: 'cv name' }, 'Hello'), el('p', { class: 'cv name' }, g(firstName()))]);
+  const mo = monthOop(A), oopLife = A.cats.find((c) => c.k === 'oop');
+  cards.push(mo ? card('You spent', g(money(mo.total)), `out of pocket in ${mo.label}.`)
+    : card('Out of pocket', g(money(oopLife ? oopLife.total : 0)), 'Lifetime, recorded.'));
+  if (A.nNet) {
+    const lt = signed(A.net), dp = lt.lastIndexOf('.');
+    cards.push([el('p', { class: 'lead', id: 'lead' }, el('span', { class: 'sr' }, lt),
+      el('span', { 'aria-hidden': 'true' }, el('span', { id: 'lead-h' }, lt.slice(0, dp + 1)), el('span', { class: 'cents', id: 'lead-c' }, lt.slice(dp + 1)))),
+      el('p', { class: 'verdict' }, `${A.net > 0.004 ? 'Ahead' : A.net < -0.004 ? 'Behind' : 'Even'}. ${SCOPED() ? 'True net in this search.' : 'Lifetime true net.'}`)]);
+  } else cards.push(card('Lifetime true net', g('—'), 'No session in the record carries a true net.'));
+  cards.push(A.kept != null ? card('You kept', g(pct(A.kept)), SCOPED() ? 'of your spendable income in this search.' : 'of your spendable income, lifetime.')
+    : card('Income recorded', g(money(A.income)), 'Lifetime, spendable income.'));
+  const top = A.catSum > 0 ? A.cats[0] : null;
+  cards.push(top ? card('Most of it went to', g(top.label + (top.est ? ' (est.)' : '')), `${money(top.total)} · ${pct(top.total / A.catSum, 0)} of all spending.`, 'name')
+    : card('Sessions on record', g(NF0.format(A.n)), A.first != null ? monthSpan(A.first, A.last) : 'No dated sessions yet.'));
+  return cards;
+}
+function renderQ1(A) {
+  cancelAnimationFrame(st.leadRaf);
+  const cards = buildCards(A), n = cards.length;
+  if (st.card >= n) st.card = 0;
+  const deck = el('div', { class: 'deck', id: 'deck', role: 'region', 'aria-roledescription': 'carousel', 'aria-label': 'Highlights' },
+    el('div', { class: 'deck-v', id: 'deck-v' }, cards.map((kids, i) => el('div', { class: 'card' + (i === st.card ? ' on' : ''), role: 'group', 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${n}`, 'aria-hidden': i === st.card ? null : 'true' }, kids))),
+    el('div', { class: 'deck-c' },
+      cards.map((_, i) => el('button', { type: 'button', class: 'dot', 'data-card': i, 'aria-label': `Show card ${i + 1} of ${n}`, 'aria-current': i === st.card ? 'true' : null }))));
+  deck.addEventListener('mouseenter', () => { st.hover = true; });
+  deck.addEventListener('mouseleave', () => { st.hover = false; st.lastAdvance = Date.now(); });
+  let px = null, py = null;
+  const v = deck.firstChild;
+  v.addEventListener('pointerdown', (e) => { px = e.clientX; py = e.clientY; });
+  v.addEventListener('pointerup', (e) => {
+    if (px == null) return; const dx = e.clientX - px, dy = e.clientY - py; px = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { st.manualAt = Date.now(); showCard(st.card + (dx < 0 ? 1 : -1)); }
+  });
+  v.addEventListener('pointercancel', () => { px = null; });
+  st.hover = false;
+  const L = el('div', null, deck);
+  L.append(el('p', { class: 'basis' }, [plural(A.n, 'session'), A.first != null ? monthSpan(A.first, A.last) : 'no dated sessions'].join(' · ')));
+  const fig = (t, val, b) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, val), el('p', { class: 'basis' }, b));
+  const figs = el('dl', { class: 'figs' },
+    fig('Income recorded', money(A.income), SCOPED() ? 'In this search, spendable income' : 'Lifetime, spendable income'),
+    fig('Spent', money(A.spent), SCOPED() ? 'In this search, recorded and estimated' : 'Lifetime, recorded and estimated'),
+    fig('Kept', pct(A.kept), 'Share of income, true net ÷ income'));
+  const gaps = [];
+  if (A.nNet < A.n) gaps.push(`${plural(A.n - A.nNet, 'session')} without a true net, not in the lifetime figure`);
+  if (A.nInc < A.n) gaps.push(`${plural(A.n - A.nInc, 'session')} without income`);
+  if (A.nSp < A.n) gaps.push(`${plural(A.n - A.nSp, 'session')} missing a spending total, not in Spent`);
+  if (A.nDated < A.n) gaps.push(`${plural(A.n - A.nDated, 'session')} without valid dates, not in the date range`);
+  if (gaps.length) L.append(el('p', { class: 'note' }, `Gaps in the record: ${gaps.join('; ')}.`));
+  const ae = document.activeElement, keep = SP && SP.root.contains(ae) ? ae : null;
+  const sel = SP && keep === SP.input ? [SP.input.selectionStart, SP.input.selectionEnd] : null;
+  $('q1').replaceChildren(...secHead('overview', ['The cards rotate on their own and pause while you hover or focus them. Tap a dot to jump to one, or swipe on a phone.', 'Search with plain dates, like “Dec 6 through Dec 7” or “November 2026”; any session with a day in that range is kept. Type / to pick sessions, one or several. Every figure, the chart, the breakdown and the list then follow the search. × clears it.', 'The monthly out-of-pocket figure counts each session in the month it ended. It shows the current month, or the latest month with out-of-pocket spending if nothing is recorded yet this month.']),
+    el('div', { class: 'sb q1g' }, L, el('div', { class: 'q1r' }, spot(), figs)));
+  if (keep && document.contains(keep)) { keep.focus({ preventScroll: true }); if (sel) SP.input.setSelectionRange(sel[0], sel[1]); }
+}
+function showCard(i) {
+  const v = $('deck-v'); if (!v) return;
+  const cs = [...v.children], n = cs.length; if (!n) return;
+  st.card = ((i % n) + n) % n; st.lastAdvance = Date.now();
+  cs.forEach((c, j) => { c.classList.toggle('on', j === st.card); if (j === st.card) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
+  document.querySelectorAll('#deck [data-card]').forEach((d, j) => { if (j === st.card) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  if (st.card === 2 && st.introDone && !st.countDone) { st.countDone = true; countUp(); }
+}
+setInterval(() => {
+  const now = Date.now(), deck = $('deck');
+  if (!deck || st.paused || st.hover || document.hidden || $('v-app').hidden || deck.contains(document.activeElement) || now - st.manualAt < CARD_MS) { st.lastAdvance = Math.max(st.lastAdvance, now - CARD_MS + 1500); return; }
+  if (now - st.lastAdvance >= CARD_MS) showCard(st.card + 1);
+}, 250);
+function renderQ2(A) {
+  const k = [];
+  if (A.cmp) {
+    const { last, prior } = A.cmp, d = last - prior;
+    k.push(el('p', { class: 'sent' }, `The last 3 sessions averaged ${signed(last)} true net; the 3 before them averaged ${signed(prior)}. ` +
+      (Math.abs(d) < 0.005 ? 'No change.' : `Recent sessions are ${d > 0 ? 'better' : 'worse'} by ${money(Math.abs(d))} per session.`)));
+  } else if (A.nNet) {
+    k.push(el('p', { class: 'sent' }, `${plural(A.nNet, 'session')} ${SCOPED() ? 'in this search' : 'recorded so far'}, averaging ${signed(A.avgNet)} true net per session.`));
+  }
+  const slot = el('div', { class: 'chart', id: 'chart' });
+  k.push(slot);
+  const notIn = A.nNet - A.series.length;
+  k.push(el('p', { class: 'basis' }, `Cumulative true net, session by session, oldest to newest.${notIn ? ` ${plural(notIn, 'session')} with no date or send time cannot be placed in order and ${notIn === 1 ? 'is' : 'are'} left off the line.` : ''}`));
+  $('q2').replaceChildren(...secHead('direction', !A.cmp && A.nNet ? ['The last-3 against prior-3 comparison begins at 6 sessions.'] : null), el('div', { class: 'sb' }, k));
+  drawChart();
+}
+function drawChart(animate) {
+  const slot = $('chart'); if (!slot || !st.A) return;
+  cancelAnimationFrame(st.chartRaf); st.chartRaf = 0;
+  const P = st.A.series; slot.replaceChildren();
+  if (!P.length) { slot.append(el('p', { class: 'note' }, 'No session can be placed on the line yet.')); return; }
+  const W = Math.max(240, Math.floor(slot.clientWidth)), H = Math.round(Math.min(190, Math.max(140, W * 0.36)));
+  const pad = { l: 2, r: 92, t: 14, b: 22 };
+  const pts = [0]; let c = 0; for (const s of P) pts.push(c += s.net);
+  pad.r = Math.max(48, Math.ceil(signed(c).length * 7.4) + 18);
+  const n = pts.length, lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / (n - 1);
+  const Y = (v) => pad.t + ((hi - v) * (H - pad.t - pad.b)) / span;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const svg = sv('svg', { class: 'ch', width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}` });
+  svg.append(sv('title', null, `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}`));
+  svg.append(sv('defs', null, sv('linearGradient', { id: 'ln-grad', gradientUnits: 'userSpaceOnUse', x1: pad.l, y1: 0, x2: W - pad.r, y2: 0 },
+    sv('stop', { offset: 0, 'stop-color': '#7c3aed' }), sv('stop', { offset: 0.5, 'stop-color': '#a855f7' }), sv('stop', { offset: 1, 'stop-color': '#d946ef' }))));
+  const y0 = r1(Y(0)), fy = pts.map(Y), ex = r1(X(n - 1)), ey = r1(fy[n - 1]);
+  svg.append(sv('line', { x1: 0, x2: W - pad.r + 4, y1: y0, y2: y0, class: 'zl' }));
+  const path = sv('path', { class: 'ln' }), mk = sv('rect', { x: ex - 3, width: 6, height: 6, fill: '#000' });
+  const tv = sv('text', { x: ex + 10, y: ey + 4, class: 'tv' }, signed(c));
+  const zl = Math.abs(ey - y0) >= 16 ? sv('text', { x: ex + 10, y: y0 + 4, class: 'tx' }, '$0') : null;
+  svg.append(path, mk, tv); if (zl) svg.append(zl);
+  const set = (yAt) => {
+    path.setAttribute('d', pts.map((v, i) => `${i ? 'L' : 'M'}${r1(X(i))},${r1(yAt(i))}`).join(''));
+    mk.setAttribute('y', r1(yAt(n - 1)) - 3);
+  };
+  const a = P[0], z = P.at(-1);
+  const dlab = (s, end) => (s.dated ? fmtMonth(end ? s.end : s.start) : fmtMonth(s.order));
+  svg.append(sv('text', { x: 0, y: H - 4, class: 'tx' }, dlab(a, false)));
+  if (P.length > 1 || a.dated) svg.append(sv('text', { x: W - pad.r, y: H - 4, 'text-anchor': 'end', class: 'tx' }, dlab(z, true)));
+  slot.append(svg);
+  st.chartW = slot.clientWidth;
+  if (!animate || REDUCED()) { set((i) => fy[i]); return; }
+  /* Landing: every point rises from $0 to its value, left to right, staggered. */
+  tv.setAttribute('opacity', '0'); if (zl) zl.setAttribute('opacity', '0');
+  set(() => y0);
+  const D = 1100, S = 0.45, ease = (t) => 1 - Math.pow(1 - t, 3); let t0 = null;
+  const step = (now) => {
+    if (t0 == null) t0 = now;
+    const t = Math.min(1, (now - t0) / D);
+    set((i) => y0 + (fy[i] - y0) * ease(Math.min(1, Math.max(0, (t - (S * i) / (n - 1)) / (1 - S)))));
+    if (t < 1) { st.chartRaf = requestAnimationFrame(step); return; }
+    st.chartRaf = 0; set((i) => fy[i]); tv.setAttribute('opacity', '1'); if (zl) zl.setAttribute('opacity', '1');
+  };
+  st.chartRaf = requestAnimationFrame(step);
+}
+/* Header figure: counts up from $0.00 to the lifetime true net, fast, then snaps into place. */
+function countUp() {
+  const L = $('lead'), H = $('lead-h'), C = $('lead-c'); if (!L || !H || !C || !st.A || REDUCED()) return;
+  cancelAnimationFrame(st.leadRaf);
+  const target = st.A.net, D = 650; let t0 = null;
+  const put = (v) => { const t = signed(v), dp = t.lastIndexOf('.'); H.textContent = t.slice(0, dp + 1); C.textContent = t.slice(dp + 1); };
+  const step = (now) => {
+    if (t0 == null) t0 = now;
+    const t = Math.min(1, (now - t0) / D);
+    if (t < 1) { put(target * (1 - Math.pow(2, -10 * t))); st.leadRaf = requestAnimationFrame(step); return; }
+    st.leadRaf = 0; put(target); L.classList.remove('set'); void L.offsetWidth; L.classList.add('set');
+  };
+  put(0); st.leadRaf = requestAnimationFrame(step);
+}
+function renderQ3(A) {
+  const info = ['Lifetime totals, ranked. Share of all spending, recorded and estimated. Gas and groceries are Fintech estimates.',
+    A.riseReady ? `Rising: the last 3 sessions averaged at least ${Math.round((RISE_RATIO - 1) * 100)}% and $${RISE_FLOOR} more than the 3 before.` : 'Rising marks begin at 6 sessions.'];
+  const k = [];
+  if (!(A.catSum > 0)) k.push(el('p', { class: 'sent' }, 'No spending is recorded yet.'));
+  else {
+    const ns = new Set(A.cats.map((c) => c.n)), same = ns.size === 1;
+    k.push(el('ul', { class: 'cats' }, A.cats.map((c) => el('li', null,
+      el('span', null, c.label + (c.est ? ' (est.)' : ''),
+        !same && c.n < A.n ? el('span', { class: 'rise' }, `in ${NF0.format(c.n)} of ${plural(A.n, 'session')}`) : null,
+        c.rise ? el('span', { class: 'rise' }, el('b', null, 'Rising'), ` ${money(c.rise.last)} vs ${money(c.rise.prior)} per session`) : null),
+      el('span', { class: 'amt r' }, money(c.total)),
+      el('span', { class: 'sh' }, pct(c.total / A.catSum, 0))))));
+    if (same && A.cats[0].n < A.n) k.push(el('p', { class: 'note' }, `From ${NF0.format(A.cats[0].n)} of ${plural(A.n, 'session')}; the rest carry no category totals.`));
+  }
+  $('q3').replaceChildren(...secHead('where', info), el('div', { class: 'sb' }, k));
+}
 
-  const status = `
-    <div class="dk">
-      <h3>Paid vs still owed</h3>
-      ${stack([
-        ['Paid',paid,'#2dd4bf'],
-        ['Still owed',owed,'#fb923c']
-      ],paid+owed)}
-    </div>
-  `;
+/* ---------- the archive ---------- */
+const LABELS = {
+  session: { start: 'Start', end: 'End', days: 'Days' },
+  totals: { spendableIncome: 'Total spendable income', outOfPocket: 'Out of pocket', bankInitiated: 'Bank initiated', totalExpenses: 'Total expenses', actualRevenue: 'Actual total revenue', estGas: 'Est. gas', estGroceries: 'Est. groceries', trueNetRevenue: 'True net revenue', burnPerDay: 'Burn per day' },
+  split: { savings: 'Savings (50%)', fun: 'Fun (30%)', invest: 'Invest (20%)' },
+  goal: { name: 'Name', current: 'Current', target: 'Target' },
+  recon: { startingBalance: 'Starting balance', deducted: 'Deducted', endingBalance: 'Ending balance', reconciled: 'Reconciled' }
+};
+const ENTRY_LISTS = { outOfPocket: 'Out of pocket', bankInitiated: 'Bank initiated', fillUps: 'Fill ups', bankReconciliation: 'Bank reconciliation', groceryBudget: 'Grocery budget' };
+const RECONS = { bank: 'Bank reconciliation balance', grocery: 'Grocery budget balance' };
+const RECON_MONEY = new Set(['startingBalance', 'deducted', 'endingBalance']);
+const KNOWN_TOP = ['schema', 'exportedAt', 'savedAt', 'session', 'totals', 'entries', 'reconciliation', 'goal', 'split', 'scratchpad'];
+const json = (v) => JSON.stringify(plain(v), null, 2);
+/* ID fields are not shown in the session ledgers. They stay in the stored document, the raw JSON, and every export. */
+const isIdKey = (k) => /^(_?id|uid|uuid)$/i.test(k) || /(Id|_id|ID)$/.test(k);
+function valText(v) {
+  if (v === null) return 'null';
+  if (v === undefined) return '';
+  if (typeof v === 'string') return v === '' ? '(empty)' : v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (isTs(v)) { const ms = tsMs(v); return ms != null ? stamp(ms) : '(invalid timestamp)'; }
+  return JSON.stringify(plain(v));
+}
+function cell(v, isMoney) {
+  if (isMoney && fin(v)) return el('td', { class: 'r', title: String(v) }, money(v));
+  return el('td', { class: v === null || v === '' ? 'muted' : null }, valText(v));
+}
+const ordered = (o, pref) => { const ks = Object.keys(o); return [...pref.filter((k) => ks.includes(k)), ...ks.filter((k) => !pref.includes(k))]; };
+function kv(o, labels, isMoney) {
+  if (!plainObj(o)) return el('pre', null, json(o));
+  const keys = ordered(o, Object.keys(labels)).filter((k) => !isIdKey(k));
+  if (!keys.length) return el('p', { class: 'note' }, 'Empty.');
+  return el('table', { class: 't' }, el('tbody', null, keys.map((k) => el('tr', null,
+    el('th', { scope: 'row' }, labels[k] || k, labels[k] ? el('span', { class: 'k' }, k) : null), cell(o[k], isMoney(k))))));
+}
+function entryTable(rows) {
+  if (!Array.isArray(rows)) return el('pre', null, json(rows));
+  if (!rows.length) return el('p', { class: 'note' }, 'None.');
+  const objs = rows.map((x) => (plainObj(x) ? x : { '(value)': x }));
+  const pref = ['date', 'name', 'amount', 'status'], keys = [];
+  for (const o of objs) for (const k of Object.keys(o)) if (!keys.includes(k) && !isIdKey(k)) keys.push(k);
+  if (!keys.length) return el('p', { class: 'note' }, `${plural(rows.length, 'entry', 'entries')}, ID fields only.`);
+  keys.sort((a, b) => (pref.indexOf(a) + 1 || 99) - (pref.indexOf(b) + 1 || 99));
+  return el('div', { class: 'scroll' }, el('table', { class: 't' },
+    el('thead', null, el('tr', null, keys.map((k) => el('th', { scope: 'col', class: k === 'amount' ? 'r' : null }, k)))),
+    el('tbody', null, objs.map((o) => el('tr', null, keys.map((k) => (Object.prototype.hasOwnProperty.call(o, k) ? cell(o[k], k === 'amount') : el('td', null))))))));
+}
+function renderDetail(s) {
+  const raw = s.raw, has = (k) => Object.prototype.hasOwnProperty.call(raw, k), box = el('div', { class: 'body' }), missing = [];
+  const sec = (t, ...kids) => {
+    const label = t.replace(/ · [\d,]+$/, ''), key = 'ds:' + label, hid = HID.has(key);
+    return el('section', { class: 'ds' + (hid ? ' collapsed' : ''), 'data-sec': key, 'data-label': label },
+      el('h3', null, el('span', null, t), el('button', { type: 'button', class: 'hb', 'data-hide': key, 'aria-expanded': String(!hid), 'aria-label': `${hid ? 'Show' : 'Hide'} ${label}` }, hid ? 'Show' : 'Hide')),
+      el('div', { class: 'sb' }, kids));
+  };
+  box.append(el('dl', { class: 'meta' }, [
+    ['Schema', has('schema') ? valText(raw.schema) : 'not recorded'],
+    ['Sent to Aggregate', s.savedMs != null ? stamp(s.savedMs) : 'not recorded'], ['Built in Fintech', has('exportedAt') ? valText(raw.exportedAt) : 'not recorded']
+  ].map(([k, v]) => el('div', null, el('dt', { class: 'lbl' }, k), el('dd', null, v)))));
+  if (has('session')) box.append(sec('Session', kv(raw.session, LABELS.session, () => false))); else missing.push('session');
+  if (has('totals')) box.append(sec('Totals', kv(raw.totals, LABELS.totals, (k) => k in LABELS.totals))); else missing.push('totals');
+  if (has('entries')) {
+    const E = raw.entries;
+    if (plainObj(E)) for (const k of ordered(E, Object.keys(ENTRY_LISTS))) box.append(sec(`${ENTRY_LISTS[k] || k}${Array.isArray(E[k]) ? ' · ' + NF0.format(E[k].length) : ''}`, entryTable(E[k])));
+    else box.append(sec('Entries', el('pre', null, json(E))));
+  } else missing.push('entries');
+  if (has('reconciliation')) {
+    const R = raw.reconciliation;
+    if (plainObj(R)) for (const k of ordered(R, Object.keys(RECONS))) box.append(sec(RECONS[k] || k, kv(R[k], LABELS.recon, (f) => RECON_MONEY.has(f))));
+    else box.append(sec('Reconciliation', el('pre', null, json(R))));
+  } else missing.push('reconciliation');
+  if (has('goal')) box.append(sec('Goal', kv(raw.goal, LABELS.goal, (f) => f === 'current' || f === 'target'))); else missing.push('goal');
+  if (has('split')) box.append(sec('Safe to spend split', kv(raw.split, LABELS.split, (f) => f in LABELS.split))); else missing.push('split');
+  if (has('scratchpad')) {
+    const p = raw.scratchpad;
+    box.append(sec('Pending / uncleared scratchpad', typeof p === 'string' ? (p === '' ? el('p', { class: 'note' }, '(empty)') : el('pre', null, p)) : el('pre', null, json(p))));
+  } else missing.push('scratchpad');
+  for (const k of Object.keys(raw).filter((x) => !KNOWN_TOP.includes(x))) box.append(sec(k, el('pre', null, json(raw[k]))));
+  if (missing.length) box.append(el('p', { class: 'note' }, `Not in this record: ${missing.join(', ')}.`));
+  box.append(sec('This record',
+    el('details', { class: 'raw' }, el('summary', null, 'Stored document, as JSON'), el('pre', null, json(raw))),
+    el('div', { class: 'tools' }, btn('Download this session (JSON)', () => exportOne(s)), btn('Delete…', () => openDelete(s)))));
+  return box;
+}
+function renderArchive() {
+  const list = $('list'), items = [];
+  for (const s of st.view.slice().reverse()) {
+    const days = s.days != null ? plural(s.days, 'day') : 'days not recorded';
+    const r = el('a', { class: 'rec', href: `#s/${encodeURIComponent(s.id)}`, 'aria-label': `${s.label}: ${days}, income ${money(s.income)}, spent ${money(s.spent)}, true net ${signed(s.net)}` },
+      el('span', { class: 'c-d' }, s.label),
+      el('span', { class: 'c-y r' }, s.days != null ? NF0.format(s.days) : '—'),
+      el('span', { class: 'c-i r' }, money(s.income)),
+      el('span', { class: 'c-s r' }, money(s.spent)),
+      el('span', { class: 'c-n r' }, signed(s.net)),
+      el('span', { class: 'c-go', 'aria-hidden': 'true' }, '›'),
+      el('span', { class: 'c-x' }, [days, `income ${money(s.income)}`, `spent ${money(s.spent)}`].join(' · ')));
+    r.addEventListener('click', () => { st.fromList = true; st.listY = window.scrollY; });
+    items.push({ s, node: r });
+  }
+  st.items = items;
+  list.replaceChildren(...items.map((i) => i.node));
+  $('arch-count').textContent = `${plural(st.sorted.length, 'session')} on permanent record. Days as Fintech counted them.`;
+  applyFilter();
+}
+/* ---------- a session, as its own page (#s/<id>) ---------- */
+function renderSession(s) {
+  $('ses-h').textContent = s.label;
+  const fig = (t, v) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, v));
+  $('ses-figs').replaceChildren(fig('Days', s.days != null ? NF0.format(s.days) : '—'), fig('Income', money(s.income)), fig('Spent', money(s.spent)), fig('True net', signed(s.net)));
+  $('ses-body').replaceChildren(renderDetail(s));
+  document.title = `${s.label} · Σ Aggregate`;
+}
+const MONTH_FULL = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+/* Month and year in any common form: "March 2026", "mar 2026", "2026 mar", "3/2026", "03-2026", "2026-03". Month index 0-11. */
+function parseMonth(q) {
+  q = q.trim().toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ');
+  let m = null, y = null, r;
+  if ((r = /^(\d{4})\s?[-/. ]\s?(\d{1,2})$/.exec(q))) { y = +r[1]; m = +r[2] - 1; }
+  else if ((r = /^(\d{1,2})\s?[-/. ]\s?(\d{4})$/.exec(q))) { m = +r[1] - 1; y = +r[2]; }
+  else if ((r = /^([a-z]+)\.? ?(\d{4})$/.exec(q)) || (r = /^(\d{4}) ?([a-z]+)\.?$/.exec(q))) {
+    const w = /^\d/.test(r[1]) ? r[2] : r[1]; y = +(/^\d/.test(r[1]) ? r[1] : r[2]);
+    if (w.length < 3) return null;
+    m = MONTH_FULL.findIndex((n) => n.startsWith(w) || (w === 'sept' && n === 'september'));
+  } else return null;
+  if (!(m >= 0 && m <= 11) || y < 1900 || y > 2999) return null;
+  return { m, y, lo: Date.UTC(y, m, 1) / DAY_MS, hi: Date.UTC(y, m + 1, 1) / DAY_MS - 1, label: `${MON[m]} ${y}` };
+}
+function applyFilter() {
+  const q = $('q').value.trim(), M = q ? parseMonth(q) : null;
+  let shown = 0;
+  for (const it of st.items) { const s = it.s, ok = !M || (s.lo != null && s.lo <= M.hi && s.hi >= M.lo); it.node.hidden = !ok; if (ok) shown++; }
+  $('arch-shown').textContent = !q ? '' : M ? `${shown} of ${plural(st.items.length, 'session')} in ${M.label}.` : 'Type a month and year, e.g. Mar 2026.';
+  $('arch-none').textContent = M ? `No session falls in ${M.label}.` : 'No session matches.';
+  $('arch-none').hidden = shown > 0 || !st.items.length;
+}
 
-
-  /* Goal progress */
-
-  const goal = n(G.target) > 0
-    ? `
-      <div class="dk">
-        <h3>Σ ${esc(G.name || 'Goal')}</h3>
-
-        <div class="rl">
-          <span>${money(G.current)}</span>
-          <b>of ${money(G.target)}</b>
-        </div>
-
-        <div class="bar">
-          <i
-            class="fill"
-            data-w="${Math.min(n(G.current)/n(G.target),1)*100}%">
-          </i>
-        </div>
-      </div>
-    `
-    : '';
-
-
-  /* Render analysis */
-
-  const root = $('p-ana');
-
-  root.innerHTML =
-    hero +
-    kpis +
-    where +
-    biggest +
-    trendCard +
-    status +
-    goal;
-
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-
-      root.querySelectorAll('[data-w]').forEach((el) => {
-        el.style.width = el.dataset.w;
+/* ---------- export: the complete archive, always ---------- */
+function plain(v) {
+  if (v === undefined) return null;
+  if (v === null || typeof v !== 'object') return typeof v === 'number' && !Number.isFinite(v) ? String(v) : v;
+  if (Array.isArray(v)) return v.map(plain);
+  if (isTs(v)) { const ms = tsMs(v); return { __type: 'timestamp', seconds: v.seconds, nanoseconds: v.nanoseconds, iso: ms != null ? new Date(ms).toISOString() : null }; }
+  if (typeof v.toBase64 === 'function') return { __type: 'bytes', base64: v.toBase64() };
+  if (typeof v.latitude === 'number' && typeof v.longitude === 'number' && typeof v.isEqual === 'function') return { __type: 'geopoint', latitude: v.latitude, longitude: v.longitude };
+  if (typeof v.path === 'string' && v.firestore) return { __type: 'reference', path: v.path };
+  const o = {}; for (const k of Object.keys(v)) o[k] = plain(v[k]); return o;
+}
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = el('a', { href: url, download: name, hidden: true });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+const envelope = (list) => ({ format: 'sigma-aggregate-export/1', exportedAt: new Date().toISOString(), source: 'users/{uid}/sessions', account: st.user?.email || null, firebaseSdk: FIREBASE_VERSION, count: list.length, sessions: list.map((s) => ({ id: s.id, data: plain(s.raw) })) });
+function exportJSON() { download(`aggregate-history-${today()}.json`, JSON.stringify(envelope(st.sorted), null, 2), 'application/json'); status(`Exported ${plural(st.sorted.length, 'session')} as JSON.`); }
+function exportOne(s) { download(`aggregate-session-${s.id.replace(/[^\w.-]+/g, '_')}.json`, JSON.stringify(envelope([s]), null, 2), 'application/json'); status('Session exported as JSON.'); }
+/* CSV: text that a spreadsheet could run as a formula gets a leading apostrophe; real numbers stay numbers. */
+const RISKY = /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/;
+function csvCell(v) {
+  if (v == null) return '';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '';
+  if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+  let s = String(v); if (RISKY.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function flat(o, pre, out) {
+  for (const k of Object.keys(o)) {
+    const v = o[k], key = pre ? `${pre}.${k}` : k;
+    if (isTs(v)) { const ms = tsMs(v); out[key] = ms != null ? new Date(ms).toISOString() : ''; }
+    else if (Array.isArray(v)) out[key] = JSON.stringify(plain(v));
+    else if (plainObj(v) && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null)) flat(v, key, out);
+    else if (v && typeof v === 'object') out[key] = JSON.stringify(plain(v));
+    else out[key] = v;
+  }
+  return out;
+}
+const colsOf = (rows, first) => { const cols = first.filter((c) => rows.some((r) => c in r)); for (const r of rows) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k); return cols; };
+const toCSV = (cols, rows) => '\uFEFF' + [cols.map(csvCell).join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\r\n') + '\r\n';
+function exportSessionsCSV() {
+  const rows = st.sorted.map((s) => { const o = { ...s.raw }; delete o.entries; return flat(o, '', { id: s.id }); });
+  const first = ['id', 'schema', 'savedAt', 'exportedAt', 'session.start', 'session.end', 'session.days', ...Object.keys(LABELS.totals).map((k) => 'totals.' + k)];
+  download(`aggregate-sessions-${today()}.csv`, toCSV(colsOf(rows, first), rows), 'text/csv;charset=utf-8');
+  status(`Exported ${plural(rows.length, 'session')} as CSV. Entries are in the Entries CSV.`);
+}
+function exportEntriesCSV() {
+  const rows = [];
+  for (const s of st.sorted) {
+    const E = obj(s.raw.entries), S = obj(s.raw.session);
+    for (const list of Object.keys(E)) {
+      const v = E[list];
+      if (!Array.isArray(v)) { rows.push({ session_id: s.id, session_start: S.start ?? '', session_end: S.end ?? '', list, index: '', value: JSON.stringify(plain(v)) }); continue; }
+      v.forEach((x, i) => {
+        const base = { session_id: s.id, session_start: S.start ?? '', session_end: S.end ?? '', list, index: i };
+        rows.push(plainObj(x) ? flat(x, '', base) : { ...base, value: typeof x === 'object' && x !== null ? JSON.stringify(plain(x)) : x });
       });
-
-      const a = $('arc');
-
-      if (a) {
-        a.style.strokeDashoffset = a.dataset.to;
-      }
-    })
-  );
-}
-
-
-/* ---------- Application state ---------- */
-
-let sessions = [];
-let curId = null;
-let tab = 'data';
-let unsub = null;
-
-const cur = () =>
-  sessions.find((s) => s.id === curId) || null;
-
-
-function paint() {
-
-  const s = cur();
-
-  if (!s) return;
-
-  if (tab === 'data') {
-    $('p-data').innerHTML = renderData(s);
-  } else {
-    renderAna(s);
-  }
-}
-
-
-function show(t) {
-
-  tab = t;
-
-  ['data','ana'].forEach((k) => {
-
-    $('t-' + k).setAttribute(
-      'aria-selected',
-      String(k === t)
-    );
-
-    $('t-' + k).tabIndex =
-      k === t ? 0 : -1;
-
-    $('p-' + k).hidden =
-      k !== t;
-  });
-
-  paint();
-}
-
-
-/* ---------- Tab interactions ---------- */
-
-$('t-data').addEventListener('click',() => show('data'));
-
-$('t-ana').addEventListener('click',() => show('ana'));
-
-document.querySelector('.tabs').addEventListener('keydown',(e) => {
-
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
-    return;
-  }
-
-  const t = tab === 'data' ? 'ana' : 'data';
-
-  show(t);
-
-  $('t-' + t).focus();
-});
-
-
-/* ---------- Session selector ---------- */
-
-$('pick').addEventListener('change',(e) => {
-
-  curId = e.target.value;
-
-  paint();
-});
-
-
-/* ---------- Google authentication ---------- */
-
-$('in').addEventListener('click',async () => {
-
-  $('err').textContent = '';
-
-  try {
-
-    await signInWithPopup(
-      auth,
-      new GoogleAuthProvider()
-    );
-
-  } catch (err) {
-
-    console.error(err);
-
-    $('err').textContent = 'Sign-in failed.';
-  }
-});
-
-
-$('out').addEventListener('click',() => {
-
-  signOut(auth).catch((err) => {
-    console.error('Sign-out failed:',err);
-  });
-
-});
-
-
-/* ---------- Firebase authentication state ---------- */
-
-onAuthStateChanged(auth,(u) => {
-
-  /* Stop previous listener */
-
-  if (unsub) {
-    unsub();
-    unsub = null;
-  }
-
-  /* Reset session state */
-
-  sessions = [];
-  curId = null;
-
-  $('signin').hidden = !!u;
-  $('who').hidden = !u;
-  $('main').hidden = true;
-
-  $('msg').textContent =
-    u ? 'Loading your sessions…' : '';
-
-  if (!u) return;
-
-  $('email').textContent = u.email || '';
-
-
-  /* ---------- Live Firestore session retrieval ---------- */
-
-  const sessionsRef = collection(
-    db,
-    'users',
-    u.uid,
-    'sessions'
-  );
-
-  const sessionsQuery = query(
-    sessionsRef,
-    orderBy('savedAt','desc')
-  );
-
-
-  /* Subscribe to live updates */
-
-  unsub = onSnapshot(
-    sessionsQuery,
-
-    (snap) => {
-
-      sessions = snap.docs.map((d) => ({
-        id:d.id,
-        ...d.data()
-      }));
-
-      /* Preserve selected session when possible */
-
-      if (!sessions.some((s) => s.id === curId)) {
-        curId = sessions[0]?.id ?? null;
-      }
-
-      /* Empty-state message */
-
-      $('msg').textContent = sessions.length
-        ? ''
-        : 'No sessions yet. Tap Σ SUM in FINTECH to send one.';
-
-      $('main').hidden = !sessions.length;
-
-
-      /* Populate session selector */
-
-      $('pick').innerHTML = sessions.map((s) => `
-        <option
-          value="${esc(s.id)}"
-          ${s.id === curId ? 'selected' : ''}>
-          ${esc(label(s))}
-        </option>
-      `).join('');
-
-
-      /* Render selected session */
-
-      paint();
-
-    },
-
-    (err) => {
-
-      console.error('Firestore read error:',err);
-
-      $('main').hidden = true;
-
-      $('msg').textContent =
-        "Couldn't load your sessions. Check your connection and sign in again.";
-
     }
-  );
+  }
+  download(`aggregate-entries-${today()}.csv`, toCSV(colsOf(rows, ['session_id', 'session_start', 'session_end', 'list', 'index', 'date', 'name', 'amount', 'status', 'id']), rows), 'text/csv;charset=utf-8');
+  status(`Exported ${plural(rows.length, 'entry', 'entries')} as CSV.`);
+}
 
+/* ---------- delete: typed, permanent, the only write ---------- */
+function openDelete(s) {
+  st.pending = s;
+  $('dlg-what').textContent = s.label;
+  $('dlg-in').value = ''; $('dlg-go').disabled = true; $('dlg-msg').textContent = '';
+  $('dlg').showModal(); $('dlg-in').focus();
+}
+$('dlg-in').addEventListener('input', () => { $('dlg-go').disabled = $('dlg-in').value.trim() !== 'DELETE'; });
+$('dlg-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!$('dlg-go').disabled) $('dlg-go').click(); } });
+$('dlg-dl').addEventListener('click', () => { if (st.pending) exportOne(st.pending); });
+$('dlg-no').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('close', () => { st.pending = null; });
+$('dlg-go').addEventListener('click', async () => {
+  const s = st.pending; if (!s || !st.user || $('dlg-in').value.trim() !== 'DELETE') return;
+  $('dlg-go').disabled = true; $('dlg-msg').textContent = 'Deleting…';
+  try {
+    await st.fb.deleteDoc(st.fb.doc(st.db, 'users', st.user.uid, 'sessions', s.id));
+    $('dlg').close(); status(`Deleted ${s.label} permanently.`);
+  } catch (err) {
+    $('dlg-msg').textContent = err?.code === 'permission-denied' ? 'Firestore rules refused the delete. Nothing was removed.' : `Delete failed${err?.code ? ` (${err.code})` : ''}. Nothing was removed.`;
+    $('dlg-go').disabled = $('dlg-in').value.trim() !== 'DELETE';
+  }
 });
 
-</script>
+/* ---------- state, views, wiring ---------- */
+const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: [], items: [], A: null, pending: null, chartW: 0, chartRaf: 0, leadRaf: 0, loaded: false, introDone: false, route: null, fromList: false, listY: 0, card: 0, paused: false, hover: false, manualAt: 0, lastAdvance: 0, countDone: false, view: [], picks: new Set(), range: null, rangeBad: false, noMatch: false };
+const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BASE_TITLE = document.title;
+st.paused = REDUCED();
+let statusTimer = 0;
+function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 8000); }
+const VIEWS = ['v-loading', 'v-signin', 'v-error', 'v-empty', 'v-app', 'v-session'];
+const show = (id) => { for (const v of VIEWS) $(v).hidden = v !== id; };
+const fail = (msg) => { $('error-msg').textContent = msg; show('v-error'); };
+function render() {
+  if (!st.sorted.length) { if ($('dlg').open) $('dlg').close(); st.items = []; $('list').replaceChildren(); show('v-empty'); return; }
+  st.picks = new Set([...st.picks].filter((id) => st.sorted.some((s) => s.id === id)));
+  if (st.range && SP) st.range = parseRange(SP.input.value.trim(), st.sorted);
+  presentView(false);
+  route();
+}
+const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+function sessionId() {
+  const m = /^#s\/(.+)$/.exec(location.hash); if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch (e) { return null; }
+}
+function route() {
+  if (!st.user || !st.loaded || !st.sorted.length) return;
+  const id = sessionId(), s = id != null ? st.sorted.find((x) => x.id === id) : null;
+  if (s) {
+    renderSession(s); show('v-session');
+    if (st.route !== id) { window.scrollTo(0, 0); $('ses-h').focus({ preventScroll: true }); }
+    st.route = id; return;
+  }
+  if (location.hash) clearHash();
+  const was = st.route; st.route = null; document.title = BASE_TITLE;
+  show('v-app');
+  if (!st.introDone) { st.introDone = true; st.lastAdvance = Date.now(); drawChart(true); }
+  if (was != null) {
+    const y = st.listY; requestAnimationFrame(() => window.scrollTo(0, y));
+    const it = st.items.find((i) => i.s.id === was); if (it && !it.node.hidden) it.node.focus({ preventScroll: true });
+  }
+}
+function back() { if (st.fromList) { st.fromList = false; history.back(); } else { clearHash(); route(); } }
+$('btn-back').addEventListener('click', back);
+$('btn-back2').addEventListener('click', back);
+window.addEventListener('hashchange', route);
+$('q').addEventListener('input', applyFilter);
+$('btn-json').addEventListener('click', exportJSON);
+$('btn-csv').addEventListener('click', exportSessionsCSV);
+$('btn-csv-e').addEventListener('click', exportEntriesCSV);
+$('btn-reload').addEventListener('click', () => location.reload());
+$('foot-v').textContent = FIREBASE_VERSION;
+let rz = 0;
+new ResizeObserver(() => { if (rz) return; rz = requestAnimationFrame(() => { rz = 0; const c = $('chart'); if (c && Math.abs(c.clientWidth - st.chartW) > 2) drawChart(); }); }).observe($('q2'));
 
+/* ---------- Firebase App, Auth, Firestore: one pinned version ---------- */
+try {
+  const [appM, authM, fsM] = await Promise.all([
+    import(`${FIREBASE_CDN}/firebase-app.js`),
+    import(`${FIREBASE_CDN}/firebase-auth.js`),
+    import(`${FIREBASE_CDN}/firebase-firestore.js`)
+  ]);
+  st.fb = { ...appM, ...authM, ...fsM };
+} catch (err) {
+  console.error('Firebase load failed:', err);
+  fail(`Firebase ${FIREBASE_VERSION} could not be loaded. Check the connection and reload.`);
+}
+if (st.fb) {
+  const fb = st.fb, app = fb.initializeApp(FIREBASE_CONFIG);
+  st.auth = fb.getAuth(app); st.db = fb.getFirestore(app);
+  $('btn-signin').addEventListener('click', async () => {
+    $('signin-msg').textContent = '';
+    try { const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await fb.signInWithPopup(st.auth, p); }
+    catch (e) {
+      const c = e?.code || '';
+      $('signin-msg').textContent = c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? 'Sign-in cancelled.'
+        : c === 'auth/popup-blocked' ? 'The sign-in window was blocked. Allow pop-ups for this site and try again.' : `Sign-in failed${c ? ` (${c})` : ''}.`;
+    }
+  });
+  $('btn-signout').addEventListener('click', () => fb.signOut(st.auth).catch((e) => console.error('Sign-out failed:', e)));
+  fb.onAuthStateChanged(st.auth, (user) => {
+    if (st.unsub) { st.unsub(); st.unsub = null; }
+    if ($('dlg').open) $('dlg').close();
+    Object.assign(st, { user, sorted: [], items: [], A: null, loaded: false, introDone: false, route: null, fromList: false, card: 0, countDone: false, view: [], range: null, rangeBad: false, noMatch: false }); st.picks.clear(); $('q').value = '';
+    if (SP) { SP.input.value = ''; closePicker(); }
+    document.title = BASE_TITLE; if (!user && location.hash) clearHash();
+    $('acct').hidden = !user;
+    if (!user) { show('v-signin'); return; }
+    $('acct-email').textContent = user.email || '';
+    $('empty-email').textContent = user.email || 'this Google account';
+    show('v-loading');
+    /* No orderBy: it would silently drop any session without savedAt. Order is set here instead. */
+    st.unsub = fb.onSnapshot(fb.collection(st.db, 'users', user.uid, 'sessions'), (snap) => {
+      st.loaded = true;
+      st.sorted = snap.docs.map((d) => norm(d.id, d.data())).sort((a, b) =>
+        (a.order ?? -Infinity) - (b.order ?? -Infinity) || (a.savedMs ?? 0) - (b.savedMs ?? 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+      render();
+    }, (err) => {
+      console.error('Firestore read failed:', err);
+      fail(err?.code === 'permission-denied' ? 'Firestore refused access to these sessions. Sign out and use the Google account you use in Fintech.' : 'The sessions could not be loaded. Check the connection and reload.');
+    });
+  });
+}
+</script>
 </body>
 </html>
