@@ -2,251 +2,274 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="https://www.jstafki.com/assets/fintech/favicvon.svg">
-<title>Privacy Policy | Fintech</title>
-<meta name="description" content="Fintech Privacy Policy">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — FINTECH</title>
+<meta name="description" content="FINTECH privacy: a hand-entered ledger, no bank linking, data isolated per account, never sold. What is collected, where it lives, and how to delete it.">
+<link rel="canonical" href="https://www.jstafki.com/fintech/privacy/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FINTECH">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.jstafki.com/fintech/privacy/">
+<meta property="og:title" content="Privacy — FINTECH">
+<meta property="og:description" content="A hand-entered ledger, no bank linking, data isolated per account, never sold. What is collected, where it lives, and how to delete it.">
+<meta property="og:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
+<meta property="og:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy — FINTECH">
+<meta name="twitter:description" content="A hand-entered ledger, no bank linking, data isolated per account, never sold. What is collected, where it lives, and how to delete it.">
+<meta name="twitter:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
+<meta name="twitter:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
+<link rel="icon" type="image/svg+xml" sizes="any" href="https://www.jstafki.com/assets/fintech/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap">
 <style>
-:root{
-    --bg:#07111f;
-    --text:#eaf0ff;
-    --muted:rgba(234,240,255,.72);
-    --accent:#7c9cff;
-    --accent2:#4de1c1;
-    --border:rgba(255,255,255,.12);
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7fb;
+  --ink: #17232d;
+  --muted: #5b6778;
+  --hover: rgba(23, 35, 45, .07);
+  --wordmark-solid: #000000;
+  --brand-gradient: linear-gradient(135deg, #00f2fe 0%, #3a7bd5 60%, #4facfe 85%, #80ffdb 98%);
+  --btn-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  --sans: "Manrope", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --ui: "Product Sans", "Google Sans", "Open Sans", sans-serif;
+  --rule: rgba(23, 35, 45, .14);
+  --link: #1f5fa8;
 }
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0f1c;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --hover: rgba(241, 245, 249, .09);
+    --wordmark-solid: #ffffff;
+    --rule: rgba(241, 245, 249, .14);
+    --link: #7cc4ff;
+  }
 }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 1rem; line-height: 1.55; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-body{
-    font-family:Inter,system-ui,sans-serif;
-    color:var(--text);
+.nav { position: fixed; top: 1.25rem; left: 0; right: 0; z-index: 10; width: max-content; max-width: calc(100vw - 2rem); margin: 0 auto; }
+.nav ul { display: flex; justify-content: center; gap: .15rem; margin: 0; padding: .25rem; list-style: none; background: var(--bg); border: 1px solid var(--rule); border-radius: 9999px; }
+.nav a { display: block; padding: .5rem .85rem; border-radius: 9999px; font-size: .92rem; font-weight: 500; color: var(--muted); text-decoration: none; line-height: 1.3; }
+.nav a:hover { color: var(--ink); background: var(--hover); }
+.nav a[aria-current="page"] { color: var(--ink); }
+a:focus-visible { outline: 2px solid #4facfe; outline-offset: 3px; border-radius: 2px; }
 
-    background:
-        radial-gradient(circle at top left, rgba(124,156,255,.26), transparent 32%),
-        radial-gradient(circle at top right, rgba(77,225,193,.18), transparent 28%),
-        linear-gradient(180deg,#07111f,#050912);
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; width: 100%; }
+.brand { padding-top: 4.85rem; }
+.wordmark { font-family: var(--sans); font-weight: 700; font-size: 1rem; letter-spacing: .22em; color: var(--wordmark-solid); text-decoration: none; }
+.tagline { margin-top: .15rem; color: var(--muted); font-size: .9rem; }
 
-    min-height:100vh;
+main.wrap { padding-top: 2.25rem; padding-bottom: 3rem; }
+.eyebrow { font-family: var(--ui); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+
+.head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-top: .5rem; }
+h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.02em; }
+.effective { color: var(--muted); font-size: .95rem; }
+.rule-brand { height: 1px; border: 0; margin: 1.25rem 0 0; background: var(--brand-gradient); }
+
+.summary div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.summary dt { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.summary dd { font-size: 1rem; }
+.binding { margin-top: 1rem; font-size: .95rem; color: var(--ink); font-weight: 600; }
+
+a.inline, .policy a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a.inline:hover, .policy a:hover { text-decoration-thickness: 2px; }
+
+.contents { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.contents ol { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-top: .5rem; padding: 0; list-style: none; font-size: .95rem; }
+.contents a { color: var(--muted); text-decoration: none; }
+.contents a:hover { color: var(--ink); text-decoration: underline; }
+
+.policy { max-width: 70ch; margin-top: 1.5rem; }
+.policy section { padding: 1.6rem 0; border-top: 1px solid var(--rule); line-height: 1.6; }
+.policy h2 { font-family: var(--sans); font-weight: 600; font-size: 1.15rem; margin-bottom: .6rem; }
+.policy h2 .n { color: var(--muted); margin-right: .5rem; font-variant-numeric: tabular-nums; }
+.policy p + p, .policy p + ul, .policy ul + p { margin-top: .75rem; }
+.policy ul { padding-left: 1.2rem; }
+.policy li + li { margin-top: .4rem; }
+.policy strong { font-weight: 600; }
+.email { overflow-wrap: anywhere; }
+
+.proc { width: 100%; border-collapse: collapse; margin-top: .25rem; font-size: .95rem; }
+.proc th { text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 0 1rem .5rem 0; }
+.proc td { padding: .7rem 1rem .7rem 0; border-top: 1px solid var(--rule); vertical-align: baseline; }
+.proc td:first-child { font-family: var(--sans); font-weight: 600; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; padding-top: 1rem; padding-bottom: 1.25rem; font-size: .85rem; color: var(--muted); }
+footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: reveal 360ms ease-out both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
-
-.container{
-    width:min(900px,calc(100% - 32px));
-    margin:auto;
-    padding:32px 0 80px;
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .nav { top: 1rem; max-width: calc(100vw - 16px); }
+  .nav ul { gap: 0; padding: .15rem; }
+  .nav a { font-size: .8rem; padding: .78rem .35rem; line-height: 1.1; }
+  .brand { padding-top: 4.75rem; }
+  .summary div { grid-template-columns: 1fr; gap: .2rem; }
+  .proc thead { display: none; }
+  .proc, .proc tbody, .proc tr, .proc td { display: block; width: 100%; }
+  .proc tr { padding: .7rem 0; border-top: 1px solid var(--rule); }
+  .proc td { border: 0; padding: .1rem 0; }
 }
-
-.nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:48px;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-weight:700;
-}
-
-.mark{
-    width:44px;
-    height:44px;
-    border-radius:14px;
-    display:grid;
-    place-items:center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #7c9cff,
-            #4de1c1
-        );
-
-    color:#08101d;
-    font-weight:900;
-}
-
-.back{
-    color:var(--muted);
-    text-decoration:none;
-}
-
-.hero{
-    text-align:center;
-    margin-bottom:40px;
-}
-
-.hero h1{
-    font-size:clamp(2.5rem,5vw,4rem);
-    letter-spacing:-0.05em;
-    margin-bottom:12px;
-}
-
-.hero p{
-    color:var(--muted);
-}
-
-.card{
-    background:rgba(255,255,255,.06);
-    backdrop-filter:blur(16px);
-
-    border:1px solid var(--border);
-    border-radius:28px;
-
-    padding:40px;
-}
-
-.card h2{
-    margin-top:32px;
-    margin-bottom:12px;
-}
-
-.card h2:first-child{
-    margin-top:0;
-}
-
-.card p,
-.card li{
-    color:var(--muted);
-    line-height:1.8;
-}
-
-.card ul{
-    padding-left:24px;
-}
-
-.card a{
-    color:var(--accent2);
-}
-
-.links{
-    margin-top:20px;
-}
-
-.links a{
-    display:block;
-    margin-bottom:10px;
-}
-
-.footer{
-    margin-top:32px;
-    text-align:center;
-    color:rgba(234,240,255,.5);
-    font-size:.9rem;
+@media print {
+  :root { --bg: #ffffff; --ink: #000000; --muted: #333333; --rule: rgba(0,0,0,.25); --link: #000000; }
+  body { background: #fff; color: #000; }
+  .nav, .contents, footer ul { display: none !important; }
+  main { animation: none !important; }
+  .brand { padding-top: 0; }
+  .policy { max-width: none; }
+  .policy section { break-inside: avoid; }
+  .policy a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; }
 }
 </style>
 </head>
 <body>
+<header>
+  <nav class="nav" aria-label="FINTECH">
+    <ul>
+      <li><a href="https://www.jstafki.com/fintech/version/">Version</a></li>
+      <li><a href="https://www.jstafki.com/fintech/features/">Features</a></li>
+      <li><a href="https://www.jstafki.com/fintech/pricing/">Pricing</a></li>
+      <li><a href="https://www.jstafki.com/fintech/demo/">Demo</a></li>
+      <li><a href="https://www.jstafki.com/fintech/privacy/" aria-current="page">Privacy</a></li>
+      <li><a href="https://www.jstafki.com/fintech/contact/">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="wrap brand">
+    <a class="wordmark" href="https://www.jstafki.com/fintech/">FINTECH</a>
+    <p class="tagline">Personal. Finance. Reimagined.</p>
+  </div>
+</header>
 
-<div class="container">
+<main class="wrap">
+  <p class="eyebrow">Privacy</p>
+  <div class="head-row">
+    <h1>Privacy, in five lines.</h1>
+    <p class="effective">Effective <time datetime="2026-12-21">December 21, 2026</time></p>
+  </div>
+  <hr class="rule-brand">
 
-    <div class="nav">
-        <div class="brand">
-            <div class="mark">F</div>
-            <span>Fintech</span>
-        </div>
+  <dl class="summary">
+    <div><dt>Collected</dt><dd>Your Google account basics, and the ledger you type in by hand. No bank login, ever.</dd></div>
+    <div><dt>Stored</dt><dd>Firebase, in your account's own subtree. Gate and hosting: Cloudflare. Payments: Stripe.</dd></div>
+    <div><dt>Never</dt><dd>Sold, rented, advertised against, or used to train models. No analytics on these pages.</dd></div>
+    <div><dt>Leaving</dt><dd>Cancel any time; access ends at the end of the paid term. Export before then. All sales final.</dd></div>
+    <div><dt>Delete</dt><dd>Use the support form in <a class="inline" href="#who">section 1</a> with your account email. Your ledger is deleted on request.</dd></div>
+  </dl>
+  <p class="binding">The full policy below is the binding version.</p>
 
-        <a href="https://www.jstafki.com/fintech/" class="back">
-            ← Back to Home
-        </a>
-    </div>
+  <nav class="contents" aria-labelledby="contents-h">
+    <p class="eyebrow" id="contents-h">Contents</p>
+    <ol>
+      <li><a href="#who">1 Who runs FINTECH</a></li>
+      <li><a href="#collected">2 What is collected</a></li>
+      <li><a href="#where">3 Where it lives</a></li>
+      <li><a href="#use">4 How it is used</a></li>
+      <li><a href="#processors">5 Processors</a></li>
+      <li><a href="#retention">6 Retention</a></li>
+      <li><a href="#deletion">7 Deletion and export</a></li>
+      <li><a href="#security">8 Security</a></li>
+      <li><a href="#changes">9 Changes</a></li>
+    </ol>
+  </nav>
 
-    <div class="hero">
-        <h1>Privacy Policy</h1>
-        <p>Transparency. Security. Control.</p>
-    </div>
+  <div class="policy">
+    <section id="who" aria-labelledby="h1s">
+      <h2 id="h1s"><span class="n">1</span>Who runs FINTECH</h2>
+      <p>FINTECH is a hand-entered private finance ledger, built and run by one person, Josh Stafki. Questions, ledger copies, and deletion requests go through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdoNvF4_XXef197FJ05ZgomdBOumgj9B0xTz54KuWUXaHXx9A/viewform?usp=header" rel="noopener noreferrer">FINTECH support form</a>.</p>
+    </section>
 
-    <div class="card">
+    <section id="collected" aria-labelledby="h2s">
+      <h2 id="h2s"><span class="n">2</span>What is collected</h2>
+      <p>This is the complete list.</p>
+      <ul>
+        <li><strong>Your ledger.</strong> Everything you type in by hand: entries, amounts, categories (Out-of-Pocket, Bank-Initiated, Fill-Ups, Bank Reconciliation, Grocery Budget), balances, bills, goals, and the finished sessions you send with Σ SUM to Aggregate, the permanent record. You enter it; nothing is pulled from a bank. FINTECH never requests, sees, or stores bank credentials.</li>
+        <li><strong>Your account.</strong> Name, email address, Google account ID, and profile picture, from Google Sign-In via Firebase Authentication.</li>
+        <li><strong>Your checkout email.</strong> Held on the access list for the access gate. After purchase confirmation it is added to the list, a one-time login code is sent to it, and inside the app you sign in with Google using that same email.</li>
+        <li><strong>Your payment.</strong> Processed by Stripe. FINTECH never sees or stores your card number.</li>
+        <li><strong>Nothing else.</strong> The FINTECH pages carry no analytics, no tracking, and no advertising cookies.</li>
+      </ul>
+    </section>
 
-        <h2>Overview</h2>
+    <section id="where" aria-labelledby="h3s">
+      <h2 id="h3s"><span class="n">3</span>Where it lives</h2>
+      <p>Your account and ledger live in Firebase: Authentication for sign-in, Firestore for the ledger. Each ledger sits in its own per-account subtree, and nothing reads across accounts. The pages and the access gate are hosted on Cloudflare. Payments are handled by Stripe.</p>
+    </section>
 
-        <p>
-            Fintech is committed to protecting your privacy and
-            maintaining transparency regarding how your information
-            is handled.
-        </p>
+    <section id="use" aria-labelledby="h4s">
+      <h2 id="h4s"><span class="n">4</span>How it is used</h2>
+      <p>For five things only: to sign you in, to provide your ledger, to sync it across your signed-in devices, to operate the access gate, and to bill you.</p>
+      <p>Your ledger data is never sold, never rented, never used for advertising, and never used to train models. There is no bank-data aggregation because there is no bank data. No personal information is sold or traded. The three processors in section 5 handle data only to run FINTECH. If the law compels disclosure, only what is compelled is disclosed.</p>
+    </section>
 
-        <h2>Information We Collect</h2>
+    <section id="processors" aria-labelledby="h5s">
+      <h2 id="h5s"><span class="n">5</span>Processors</h2>
+      <p>These three, and no others.</p>
+      <table class="proc">
+        <thead><tr><th scope="col">Processor</th><th scope="col">Handles</th><th scope="col">Policy</th></tr></thead>
+        <tbody>
+          <tr><td>Firebase / Google</td><td>Sign-in, ledger storage, and the support form (Google Forms)</td><td><a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase privacy</a></td></tr>
+          <tr><td>Cloudflare</td><td>Hosting and the access gate</td><td><a href="https://www.cloudflare.com/policies/privacy/" rel="noopener noreferrer">Cloudflare privacy</a></td></tr>
+          <tr><td>Stripe</td><td>Payments; FINTECH never sees card numbers</td><td><a href="https://stripe.com/privacy" rel="noopener noreferrer">Stripe privacy</a></td></tr>
+        </tbody>
+      </table>
+    </section>
 
-        <p>
-            Fintech uses Google Sign-In through Firebase Authentication.
-            When you sign in, Google may provide:
-        </p>
+    <section id="retention" aria-labelledby="h6s">
+      <h2 id="h6s"><span class="n">6</span>Retention</h2>
+      <p>Subscriptions cancel any time; cancellation stops renewal, access continues through the end of the paid term, then the email leaves the access list. Export anything you need before the term ends; a copy of your ledger can be requested through the support form (section 7). Lifetime access is for the life of the product. Cancellation does not refund any amount already paid. All sales final; confirming a purchase is explicit acceptance of the terms stated on Pricing.</p>
+    </section>
 
-        <ul>
-            <li>Name</li>
-            <li>Email Address</li>
-            <li>Google Account ID</li>
-            <li>Profile Picture</li>
-        </ul>
+    <section id="deletion" aria-labelledby="h7s">
+      <h2 id="h7s"><span class="n">7</span>Deletion and export</h2>
+      <p>Submit the support form (section 1) using the email on your account, and ask for a copy of your ledger or for deletion of your account and ledger. The form is the process; there is no export or delete button in the app. Requests are completed within 3 - 5 business days.</p>
+    </section>
 
-        <h2>How We Use Information</h2>
+    <section id="security" aria-labelledby="h8s">
+      <h2 id="h8s"><span class="n">8</span>Security</h2>
+      <ul>
+        <li>Google sign-in. FINTECH holds no password of yours.</li>
+        <li>Per-account data isolation, enforced by database rules.</li>
+        <li>The Cloudflare Access gate in front of the app.</li>
+        <li>Encrypted transport.</li>
+      </ul>
+    </section>
 
-        <ul>
-            <li>Authenticate your account</li>
-            <li>Provide access to Fintech</li>
-            <li>Store your preferences</li>
-            <li>Improve reliability and performance</li>
-        </ul>
+    <section id="changes" aria-labelledby="h9s">
+      <h2 id="h9s"><span class="n">9</span>Changes</h2>
+      <p>Updates are posted on this page with a new effective date. Ledger data collected under one version of this policy is not repurposed under another without your consent.</p>
+    </section>
+  </div>
+</main>
 
-        <h2>Third-Party Services</h2>
-
-        <p>
-            Fintech relies on trusted third-party providers to deliver
-            authentication and hosting services.
-        </p>
-
-        <div class="links">
-            <a href="https://firebase.google.com/support/privacy" target="_blank">
-                Firebase Privacy Policy
-            </a>
-
-            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank">
-                GitHub Privacy Statement
-            </a>
-        </div>
-
-        <h2>Data Sharing</h2>
-
-        <p>
-            Fintech does not sell, rent, or trade personal information.
-        </p>
-
-        <h2>Data Security</h2>
-
-        <p>
-            Reasonable safeguards are used to protect information from
-            unauthorized access, disclosure, or alteration.
-        </p>
-
-        <h2>Changes</h2>
-
-        <p>
-            This Privacy Policy may be updated periodically. Any changes
-            will be reflected on this page.
-        </p>
-
-        <h2>Contact</h2>
-
-        <p>
-            Questions regarding this policy may be directed to the
-            Fintech administrator.
-        </p>
-
-    </div>
-
-    <div class="footer">
-        © 2026 Fintech
-    </div>
-
-</div>
-
+<footer>
+  <div class="wrap">
+    <span>© 2026 FINTECH</span>
+    <ul>
+      <li><a href="https://www.jstafki.com/fintech/">Home</a></li>
+      <li><a href="https://www.jstafki.com/fintech/features/">Features</a></li>
+      <li><a href="https://www.jstafki.com/fintech/pricing/">Pricing</a></li>
+      <li><a href="https://www.jstafki.com/fintech/privacy/">Privacy</a></li>
+      <li><a href="https://www.jstafki.com/fintech/contact/">Contact</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
