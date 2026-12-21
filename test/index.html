@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tVrBBFaIFA3sxseq7k5TXGbyH5r5LdKyaSg2AFPqae0=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-WBB8W0SLVv0NYcPcUPIcGRccjdzZuFdPiRfAkLumt2M='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+zM6KpoIjUFb3egw75zgoHEoBInh1MQn0r3A36cqGs=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-aYVD7QqG6/jodeg6hAxxYWG43TdErfB2deWEim2iiOY='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -81,6 +81,9 @@ button,input{font:inherit;color:inherit;border-radius:0}
 .collapsed .bar-l{display:inline}
 .collapsed .sb,.collapsed .info{display:none!important}
 .collapsed .bar{margin-bottom:0}
+.ds h3{display:flex;align-items:center;gap:8px}
+.ds.collapsed{padding-bottom:0}
+.ds.collapsed h3{color:var(--ink3)}
 .arch-t{display:flex;align-items:center;gap:4px}
 .arch-t .hb{margin-left:10px}
 .arch .info{margin-top:12px}
@@ -220,7 +223,7 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
     </div>
     <section class="arch" id="arch" data-sec="arch" data-label="The record" aria-labelledby="h-arch">
       <div class="arch-h">
-        <div class="arch-t"><h2 id="h-arch">The record</h2><button type="button" class="ib" data-info="arch" aria-expanded="false" aria-controls="info-arch" aria-label="About The record"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="hb" data-hide="arch" aria-expanded="true" aria-label="Hide The record">Hide</button></div>
+        <div class="arch-t"><h2 id="h-arch">The record</h2><button type="button" class="ib" data-info="arch" aria-expanded="false" aria-controls="info-arch" aria-label="About The record"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
         <div class="tools sb"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
       </div>
       <div class="info" id="info-arch" hidden><p id="arch-count"></p><p>Newest first. Open a session to see it as Fintech sent it.</p><p>Exports always hold every session and every stored field, whatever the search shows.</p></div>
@@ -236,13 +239,13 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
       </div>
     </section>
   </div>
-  <section id="v-session" class="ses" aria-labelledby="ses-h" hidden>
-    <p><button type="button" class="link back" id="btn-back">← The record</button></p>
-    <h1 id="ses-h" tabindex="-1"></h1>
-    <dl class="sfigs" id="ses-figs"></dl>
-    <div id="ses-body"></div>
-    <p class="ses-end"><button type="button" class="link back" id="btn-back2">← Back to the record</button></p>
-  </section>
+<section id="v-session" class="ses" aria-labelledby="ses-h" hidden>
+  <p><button type="button" class="link back" id="btn-back">← The record</button></p>
+  <h1 id="ses-h" tabindex="-1"></h1>
+  <dl class="sfigs" id="ses-figs"></dl>
+  <div id="ses-body"></div>
+  <p class="ses-end"><button type="button" class="link back" id="btn-back2">← Back to the record</button></p>
+</section>
 </main>
 <footer class="foot">powered by Firebase <span id="foot-v"></span>, developed by Josh Stafki - aggregate solutions for FINTECH | no tracking, ad-free software</footer>
 </div>
@@ -281,26 +284,27 @@ function el(tag, attrs, ...kids) {
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
 function sv(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, String(attrs[k])); return add(n, kids); }
-/* The 🛈 glyph (U+1F6C8) is missing from some phone fonts, so the icon is drawn as SVG. */
 const infoIcon = () => sv('svg', { class: 'ico', viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false' },
   sv('circle', { cx: 8, cy: 8, r: 7, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 }), sv('circle', { cx: 8, cy: 4.6, r: 1, fill: 'currentColor' }), sv('path', { d: 'M8 7v5', stroke: 'currentColor', 'stroke-width': 1.5 }));
 /* Section bars: an info button that opens a note in the page flow (works on touch), and Hide/Show. */
 const HID_KEY = 'aggregate.hidden.v1';
-const HID = new Set((() => { try { const v = JSON.parse(localStorage.getItem(HID_KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch (e) { return []; } })());
+const HID = new Set((() => { try { const v = JSON.parse(localStorage.getItem(HID_KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.startsWith('ds:')) : []; } catch (e) { return []; } })());
 const saveHid = () => { try { localStorage.setItem(HID_KEY, JSON.stringify([...HID])); } catch (e) { /* storage blocked: hiding still works for this visit */ } };
 const secEl = (k) => document.querySelector(`[data-sec="${k}"]`);
 function applySec(k) {
-  const sec = secEl(k); if (!sec) return;
-  const hid = HID.has(k), label = sec.dataset.label || '';
+  const hid = HID.has(k);
+  for (const sec of document.querySelectorAll(`[data-sec="${k}"]`)) {
+  const label = sec.dataset.label || '';
   sec.classList.toggle('collapsed', hid);
   for (const b of sec.querySelectorAll(`[data-hide="${k}"]`)) { b.textContent = hid ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', String(!hid)); b.setAttribute('aria-label', `${hid ? 'Show' : 'Hide'} ${label}`); }
+  }
 }
 const infoOpen = new Set();
 function secHead(k, lines) {
   const sec = secEl(k), label = sec ? sec.dataset.label : '', hid = HID.has(k), open = infoOpen.has(k);
   return [el('div', { class: 'bar' }, el('span', { class: 'bar-l' }, label),
       lines ? el('button', { type: 'button', class: 'ib', 'data-info': k, 'aria-expanded': String(open), 'aria-controls': `info-${k}`, 'aria-label': `About ${label}` }, infoIcon()) : null,
-      el('button', { type: 'button', class: 'hb', 'data-hide': k, 'aria-expanded': String(!hid), 'aria-label': `${hid ? 'Show' : 'Hide'} ${label}` }, hid ? 'Show' : 'Hide')),
+),
     lines ? el('div', { class: 'info', id: `info-${k}`, hidden: !open }, lines.map((t) => el('p', null, t))) : null].filter(Boolean);
 }
 document.addEventListener('click', (e) => {
@@ -311,7 +315,6 @@ document.addEventListener('click', (e) => {
   if (hb) { const k = hb.dataset.hide; if (HID.has(k)) HID.delete(k); else HID.add(k); saveHid(); applySec(k); return; }
   const dot = t.closest('[data-card]');
   if (dot) { st.manualAt = Date.now(); showCard(+dot.dataset.card); return; }
-  if (t.closest('#deck-p')) { st.paused = !st.paused; st.manualAt = Date.now(); const p = $('deck-p'); p.textContent = st.paused ? 'Play' : 'Pause'; p.setAttribute('aria-label', st.paused ? 'Play the cards' : 'Pause the cards'); }
 });
 const btn = (label, fn) => { const b = el('button', { type: 'button', class: 'btn' }, label); b.addEventListener('click', fn); return b; };
 
@@ -465,8 +468,7 @@ function renderQ1(A) {
   const deck = el('div', { class: 'deck', id: 'deck', role: 'region', 'aria-roledescription': 'carousel', 'aria-label': 'Highlights' },
     el('div', { class: 'deck-v', id: 'deck-v' }, cards.map((kids, i) => el('div', { class: 'card' + (i === st.card ? ' on' : ''), role: 'group', 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${n}`, 'aria-hidden': i === st.card ? null : 'true' }, kids))),
     el('div', { class: 'deck-c' },
-      cards.map((_, i) => el('button', { type: 'button', class: 'dot', 'data-card': i, 'aria-label': `Show card ${i + 1} of ${n}`, 'aria-current': i === st.card ? 'true' : null })),
-      el('button', { type: 'button', class: 'link deck-p', id: 'deck-p', 'aria-label': st.paused ? 'Play the cards' : 'Pause the cards' }, st.paused ? 'Play' : 'Pause')));
+      cards.map((_, i) => el('button', { type: 'button', class: 'dot', 'data-card': i, 'aria-label': `Show card ${i + 1} of ${n}`, 'aria-current': i === st.card ? 'true' : null }))));
   deck.addEventListener('mouseenter', () => { st.hover = true; });
   deck.addEventListener('mouseleave', () => { st.hover = false; st.lastAdvance = Date.now(); });
   let px = null, py = null;
@@ -491,7 +493,7 @@ function renderQ1(A) {
   if (A.nSp < A.n) gaps.push(`${plural(A.n - A.nSp, 'session')} missing a spending total, not in Spent`);
   if (A.nDated < A.n) gaps.push(`${plural(A.n - A.nDated, 'session')} without valid dates, not in the date range`);
   if (gaps.length) L.append(el('p', { class: 'note' }, `Gaps in the record: ${gaps.join('; ')}.`));
-  $('q1').replaceChildren(...secHead('overview', ['The cards rotate on their own. Tap a dot to jump to one, swipe on a phone, or pause them.', 'The monthly out-of-pocket figure counts each session in the month it ended. It shows the current month, or the latest month with out-of-pocket spending if nothing is recorded yet this month.']),
+  $('q1').replaceChildren(...secHead('overview', ['The cards rotate on their own and pause while you hover or focus them. Tap a dot to jump to one, or swipe on a phone.', 'The monthly out-of-pocket figure counts each session in the month it ended. It shows the current month, or the latest month with out-of-pocket spending if nothing is recorded yet this month.']),
     el('div', { class: 'sb q1g' }, L, figs));
 }
 function showCard(i) {
@@ -651,7 +653,12 @@ function entryTable(rows) {
 }
 function renderDetail(s) {
   const raw = s.raw, has = (k) => Object.prototype.hasOwnProperty.call(raw, k), box = el('div', { class: 'body' }), missing = [];
-  const sec = (t, ...kids) => el('section', { class: 'ds' }, el('h3', null, t), kids);
+  const sec = (t, ...kids) => {
+    const key = 'ds:' + t.replace(/ · [\d,]+$/, ''), hid = HID.has(key), label = t.replace(/ · [\d,]+$/, '');
+    return el('section', { class: 'ds' + (hid ? ' collapsed' : ''), 'data-sec': key, 'data-label': label },
+      el('h3', null, el('span', null, t), el('button', { type: 'button', class: 'hb', 'data-hide': key, 'aria-expanded': String(!hid), 'aria-label': `${hid ? 'Show' : 'Hide'} ${label}` }, hid ? 'Show' : 'Hide')),
+      el('div', { class: 'sb' }, kids));
+  };
   box.append(el('dl', { class: 'meta' }, [
     ['Schema', has('schema') ? valText(raw.schema) : 'not recorded'],
     ['Sent to Aggregate', s.savedMs != null ? stamp(s.savedMs) : 'not recorded'], ['Built in Fintech', has('exportedAt') ? valText(raw.exportedAt) : 'not recorded']
@@ -828,7 +835,7 @@ const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: []
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BASE_TITLE = document.title;
 st.paused = REDUCED();
-for (const k of ['overview', 'direction', 'where', 'arch']) applySec(k);
+
 let statusTimer = 0;
 function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 8000); }
 const VIEWS = ['v-loading', 'v-signin', 'v-error', 'v-empty', 'v-app', 'v-session'];
