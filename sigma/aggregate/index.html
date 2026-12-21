@@ -3,19 +3,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-72lA3H+NZJvWcXAldGxny7DLBDfgOkHhx39Y80FMDUc=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-H4y5suq30pstpvl5DU3Hvfob0dVjxzLjG+zrQ/tMIdo='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EtPvjV9/uzzNkvRZXY7ubVU7dNOUROPvBPtcQ5JDwc=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-H4y5suq30pstpvl5DU3Hvfob0dVjxzLjG+zrQ/tMIdo='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>Σ Aggregate · The permanent record of Fintech</title>
+<title>Σ User Records</title>
 <meta name="description" content="The permanent record of every Fintech session sent with Σ SUM: lifetime true net, its direction, and where the money goes.">
 <link rel="canonical" href="https://www.jstafki.com/sigma/aggregate/">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/sigma/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/sigma/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Σ Aggregate">
-<meta property="og:title" content="Σ Aggregate · The permanent record of Fintech">
+<meta property="og:site_name" content="Σ User Records">
+<meta property="og:title" content="Σ User Records">
 <meta property="og:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
 <meta property="og:url" content="https://www.jstafki.com/sigma/aggregate/">
 <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="AGGREGATE in black with Σ Solutions For Fintech above a floor of frozen, glossy white spheres">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Σ Aggregate · The permanent record of Fintech">
+<meta name="twitter:title" content="Σ User Records">
 <meta name="twitter:description" content="Every Fintech session sent with Σ SUM, kept: lifetime true net, its direction, and where the money goes.">
 <meta name="twitter:image" content="https://www.jstafki.com/assets/sigma/og.png">
 <meta name="twitter:image:alt" content="AGGREGATE in black with Σ Solutions For Fintech above a floor of frozen, glossy white spheres">
@@ -955,7 +955,7 @@ function renderSession(s) {
   const fig = (t, v) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, v));
   $('ses-figs').replaceChildren(fig('Days', s.days != null ? NF0.format(s.days) : '—'), fig('Income', money(s.income)), fig('Spent', money(s.spent)), fig('True net', signed(s.net)));
   $('ses-body').replaceChildren(renderDetail(s));
-  document.title = `${s.label} · Σ Aggregate`;
+  document.title = `${s.label} · Σ User Records`;
 }
 const MONTH_FULL = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 /* Month and year in any common form: "March 2026", "mar 2026", "2026 mar", "3/2026", "03-2026", "2026-03". Month index 0-11. */
