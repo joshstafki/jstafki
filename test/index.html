@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aSAzpmZu5Ddppzm03IL0PUqfjQs/URTthlrYWGSJe+c=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-lfW1JYsKOZ5lRCt/F36GHx6B82d/wg/qwD6vMSSeTYc='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Xqls6grda1L0eVX0c4oK+IhAxzJpu55ssTPlYnQeZk=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-oax+jDrMQZDT1cEt6VyTLc2lFEFMcPvci6pj50gL5rE='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -63,16 +63,21 @@ button,input{font:inherit;color:inherit;border-radius:0}
 .qh{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
 .qh .qn{font-size:11px;letter-spacing:.14em;color:var(--ink3);min-width:1.6em}
 .qh h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
-.lead{font-size:clamp(44px,8vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.02}
+.lead{font-size:clamp(38px,11vw,76px);font-weight:300;letter-spacing:-.02em;line-height:1.02;white-space:nowrap}
+.lead.set{animation:snap .2s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes snap{0%{transform:translateY(-4px)}100%{transform:none}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .verdict{font-size:17px;margin-top:10px}
 .cents{color:#9333ea;background:linear-gradient(90deg,#7c3aed,#a855f7 50%,#d946ef);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .tip{position:relative;display:inline-block;vertical-align:baseline}
 .tip-b{min-width:32px;min-height:32px;padding:0 4px;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--ink2)}
 .tip-b:hover,.tip.on .tip-b{color:#000}
+.tip-b .ico{display:block;margin:auto}
 .tip-p{display:none;position:absolute;left:0;top:100%;z-index:5;width:min(320px,calc(100vw - 40px));padding:10px 12px;border:1px solid #000;background:#fff;font-size:13px;line-height:1.45;color:var(--ink2);text-transform:none;letter-spacing:normal;font-weight:400}
 .tip-p .tl{display:block}
 .tip-p .tl+.tl{margin-top:6px}
-.tip:hover .tip-p,.tip.on .tip-p{display:block}
+.tip.on .tip-p{display:block}
+@media (hover:hover){.tip:hover .tip-p{display:block}}
 .qi{margin:-6px 0 8px}
 .arch-h h2{display:flex;align-items:center;gap:6px}
 .figs{border-top:1px solid #000}
@@ -87,6 +92,7 @@ svg.ch{display:block}
 .zl{stroke:#000;stroke-opacity:.22;stroke-width:1}
 .tx{font-family:var(--f);font-size:11px;fill:#4d4d4d}
 .tv{font-family:var(--f);font-size:12px;font-weight:600;fill:#000}
+.tv,.tx{transition:opacity .25s}
 .cats{list-style:none;border-top:1px solid #000}
 .cats li{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;column-gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
 .cats .amt{font-size:17px}
@@ -100,16 +106,25 @@ svg.ch{display:block}
 .find{margin-top:20px}
 .find label{display:block;margin-bottom:6px}
 input[type=search]{min-height:44px;width:100%;max-width:460px;padding:0 12px;border:1px solid #000;background:#fff;-webkit-appearance:none;appearance:none}
-.cols,.rec>summary{display:grid;grid-template-columns:minmax(0,1fr) 3.5em 8.5em 8.5em 8.5em;column-gap:14px;align-items:baseline}
+.cols,.rec{display:grid;grid-template-columns:minmax(0,1fr) 3.5rem 7.5rem 7.5rem 7.5rem 1rem;column-gap:16px;align-items:baseline}
 .cols{margin-top:18px;padding-bottom:6px;border-bottom:1px solid #000}
-.rec{border-bottom:1px solid var(--hair)}
-.rec>summary{list-style:none;cursor:pointer;min-height:48px;padding:13px 0}
-.rec>summary::-webkit-details-marker{display:none}
-.rec>summary:hover .c-d{text-decoration:underline;text-underline-offset:3px}
-.rec[open]>summary{border-bottom:1px solid #000}
+.cols .r{margin-right:-.14em}
+.rec{min-height:52px;padding:14px 0;border-bottom:1px solid var(--hair);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rec:hover{background:#fafafa}
+.rec:hover .c-d{text-decoration:underline;text-underline-offset:3px}
+.rec:active{background:#f2f2f2}
+.c-d{min-width:0;overflow-wrap:anywhere}
+.c-go{color:var(--ink3);text-align:right}
 .c-x{display:none}
-.body{padding:6px 0 32px}
-.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;padding-top:12px}
+.ses{padding-top:12px}
+.ses h1{font-size:clamp(24px,5vw,36px);font-weight:400;line-height:1.15;margin-top:6px}
+.ses h1:focus{outline:none}
+.sfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;margin-top:18px;border-top:1px solid #000}
+.sfigs>div{padding:10px 0;border-bottom:1px solid var(--hair);min-width:0}
+.sfigs dd{font-size:22px;line-height:1.25;margin-top:2px}
+.ses-end{margin-top:28px}
+.body{padding:6px 0 8px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;padding-top:12px}
 .meta dd{font-size:14px;word-break:break-word;margin-top:2px}
 .ds{margin-top:24px}
 .ds h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink2);padding-bottom:6px;border-bottom:1px solid #000}
@@ -141,8 +156,11 @@ dialog input{width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:1px
 dialog .tools{margin-top:18px;justify-content:flex-end}
 .foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px;color:var(--ink2)}
 @media (max-width:860px){.answers{display:block}.q1{grid-template-columns:1fr}.figs{margin-top:20px}.q2,.q3{grid-column:1/-1}.meta{grid-template-columns:1fr 1fr;row-gap:10px}}
-@media (max-width:620px){.figs dd{font-size:18px}.cols{display:none}.rec>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.c-y,.c-i,.c-s{display:none}.c-x{display:block;grid-column:1/-1;font-size:13px;color:var(--ink2)}.arch-h .tools{width:100%}.arch-h .btn{flex:1 1 auto}}
-@media print{.tools,.find,#acct,dialog{display:none!important}}
+@media (max-width:720px){.cols{display:none}.rec{grid-template-columns:minmax(0,1fr) auto 1rem;column-gap:10px;row-gap:2px}.c-y,.c-i,.c-s{display:none}.c-x{display:block;grid-column:1/-1;font-size:13px;color:var(--ink2)}}
+@media (max-width:620px){body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.figs dd{font-size:18px}.arch{padding-top:28px}.arch-h h2{font-size:22px}.arch-h .tools{width:100%}.arch-h .btn{flex:1 1 0;padding:0 6px;font-size:11px;letter-spacing:.06em}.meta{grid-template-columns:1fr}.sfigs{grid-template-columns:1fr 1fr}.sfigs dd{font-size:18px}.k{display:block;margin:2px 0 0}.t{font-size:13px}.t th,.t td{padding-right:10px}.tip-p{position:fixed;left:16px;right:16px;width:auto}.foot{margin-top:40px}}
+@media (pointer:coarse){.tip-b{min-width:44px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){.lead.set{animation:none}.tv,.tx{transition:none}}
+@media print{.tools,.find,#acct,dialog,.back{display:none!important}}
 </style>
 </head>
 <body>
@@ -186,7 +204,7 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
     </div>
     <section class="arch" aria-labelledby="h-arch">
       <div class="arch-h">
-        <div><h2 id="h-arch">The record <span class="tip"><button type="button" class="tip-b" aria-expanded="false" aria-controls="tip-arch" aria-label="About the record">🛈</button><span class="tip-p" id="tip-arch" role="note"><span class="tl" id="arch-count"></span><span class="tl">Newest first. Open a session to see it as Fintech sent it.</span><span class="tl">Exports always hold every session and every stored field, whatever the search shows.</span></span></span></h2></div>
+        <div><h2 id="h-arch">The record <span class="tip"><button type="button" class="tip-b" aria-expanded="false" aria-controls="tip-arch" aria-label="About the record"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="tip-p" id="tip-arch" role="note"><span class="tl" id="arch-count"></span><span class="tl">Newest first. Open a session to see it as Fintech sent it.</span><span class="tl">Exports always hold every session and every stored field, whatever the search shows.</span></span></span></h2></div>
         <div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
       </div>
             <div class="find">
@@ -199,6 +217,13 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
       <p id="arch-none" class="note" hidden>No session matches.</p>
     </section>
   </div>
+  <section id="v-session" class="ses" aria-labelledby="ses-h" hidden>
+    <p><button type="button" class="link back" id="btn-back">← The record</button></p>
+    <h1 id="ses-h" tabindex="-1"></h1>
+    <dl class="sfigs" id="ses-figs"></dl>
+    <div id="ses-body"></div>
+    <p class="ses-end"><button type="button" class="link back" id="btn-back2">← Back to the record</button></p>
+  </section>
 </main>
 <footer class="foot">powered by Firebase <span id="foot-v"></span>, developed by Josh Stafki - aggregate solutions for FINTECH | no tracking, ad-free software</footer>
 </div>
@@ -237,10 +262,13 @@ function el(tag, attrs, ...kids) {
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
 function sv(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, String(attrs[k])); return add(n, kids); }
+/* The 🛈 glyph (U+1F6C8) is missing from some phone fonts, so the icon is drawn as SVG. */
+const infoIcon = () => sv('svg', { class: 'ico', viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false' },
+  sv('circle', { cx: 8, cy: 8, r: 7, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 }), sv('circle', { cx: 8, cy: 4.6, r: 1, fill: 'currentColor' }), sv('path', { d: 'M8 7v5', stroke: 'currentColor', 'stroke-width': 1.5 }));
 let tipN = 0;
 function tip(label, ...lines) {
   const id = `tip-${++tipN}`;
-  return el('span', { class: 'tip' }, el('button', { type: 'button', class: 'tip-b', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': label }, '\u{1F6C8}'),
+  return el('span', { class: 'tip' }, el('button', { type: 'button', class: 'tip-b', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': label }, infoIcon()),
     el('span', { class: 'tip-p', id, role: 'note' }, lines.map((t) => el('span', { class: 'tl' }, t))));
 }
 function closeTips(except) { for (const t of document.querySelectorAll('.tip.on')) if (t !== except) { t.classList.remove('on'); t.querySelector('.tip-b').setAttribute('aria-expanded', 'false'); } }
@@ -359,7 +387,8 @@ function renderQ1(A) {
   if (!A.nNet) L.append(el('p', { class: 'sent' }, 'No session in the record carries a true net.'));
   else {
     const lt = signed(A.net), dp = lt.lastIndexOf('.');
-      L.append(el('p', { class: 'lead' }, lt.slice(0, dp + 1), el('span', { class: 'cents' }, lt.slice(dp + 1))));
+    L.append(el('p', { class: 'lead', id: 'lead' }, el('span', { class: 'sr' }, lt),
+      el('span', { 'aria-hidden': 'true' }, el('span', { id: 'lead-h' }, lt.slice(0, dp + 1)), el('span', { class: 'cents', id: 'lead-c' }, lt.slice(dp + 1)))));
     L.append(el('p', { class: 'verdict' }, `${A.net > 0.004 ? 'Ahead' : A.net < -0.004 ? 'Behind' : 'Even'}. Lifetime true net.`));
   }
   L.append(el('p', { class: 'basis' }, [plural(A.n, 'session'), A.first != null ? monthSpan(A.first, A.last) : 'no dated sessions'].join(' · ')));
@@ -378,13 +407,13 @@ function renderQ1(A) {
 }
 function renderQ2(A) {
   const k = [];
+  if (!A.cmp && A.nNet) k.push(el('div', { class: 'qi' }, tip('About this section', 'The last-3 against prior-3 comparison begins at 6 sessions.')));
   if (A.cmp) {
     const { last, prior } = A.cmp, d = last - prior;
     k.push(el('p', { class: 'sent' }, `The last 3 sessions averaged ${signed(last)} true net; the 3 before them averaged ${signed(prior)}. ` +
       (Math.abs(d) < 0.005 ? 'No change.' : `Recent sessions are ${d > 0 ? 'better' : 'worse'} by ${money(Math.abs(d))} per session.`)));
   } else if (A.nNet) {
     k.push(el('p', { class: 'sent' }, `${plural(A.nNet, 'session')} recorded so far, averaging ${signed(A.avgNet)} true net per session.`));
-    k.push(el('p', { class: 'basis' }, 'The last-3 against prior-3 comparison begins at 6 sessions.'));
   }
   const slot = el('div', { class: 'chart', id: 'chart' });
   k.push(slot);
@@ -393,34 +422,66 @@ function renderQ2(A) {
   $('q2').replaceChildren(...k);
   drawChart();
 }
-function drawChart() {
+function drawChart(animate) {
   const slot = $('chart'); if (!slot || !st.A) return;
+  cancelAnimationFrame(st.chartRaf); st.chartRaf = 0;
   const P = st.A.series; slot.replaceChildren();
   if (!P.length) { slot.append(el('p', { class: 'note' }, 'No session can be placed on the line yet.')); return; }
   const W = Math.max(240, Math.floor(slot.clientWidth)), H = Math.round(Math.min(190, Math.max(140, W * 0.36)));
   const pad = { l: 2, r: 92, t: 14, b: 22 };
   const pts = [0]; let c = 0; for (const s of P) pts.push(c += s.net);
-  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
-  const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / (pts.length - 1);
+  pad.r = Math.max(48, Math.ceil(signed(c).length * 7.4) + 18);
+  const n = pts.length, lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / (n - 1);
   const Y = (v) => pad.t + ((hi - v) * (H - pad.t - pad.b)) / span;
   const r1 = (v) => Math.round(v * 10) / 10;
   const svg = sv('svg', { class: 'ch', width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}` });
   svg.append(sv('title', null, `Cumulative true net across ${plural(P.length, 'session')}, ending at ${signed(c)}`));
   svg.append(sv('defs', null, sv('linearGradient', { id: 'ln-grad', gradientUnits: 'userSpaceOnUse', x1: pad.l, y1: 0, x2: W - pad.r, y2: 0 },
     sv('stop', { offset: 0, 'stop-color': '#7c3aed' }), sv('stop', { offset: 0.5, 'stop-color': '#a855f7' }), sv('stop', { offset: 1, 'stop-color': '#d946ef' }))));
-  const y0 = r1(Y(0));
+  const y0 = r1(Y(0)), fy = pts.map(Y), ex = r1(X(n - 1)), ey = r1(fy[n - 1]);
   svg.append(sv('line', { x1: 0, x2: W - pad.r + 4, y1: y0, y2: y0, class: 'zl' }));
-  svg.append(sv('path', { d: pts.map((v, i) => `${i ? 'L' : 'M'}${r1(X(i))},${r1(Y(v))}`).join(''), class: 'ln' }));
-  const ex = r1(X(pts.length - 1)), ey = r1(Y(c));
-  svg.append(sv('rect', { x: ex - 3, y: ey - 3, width: 6, height: 6, fill: '#000' }));
-  svg.append(sv('text', { x: ex + 10, y: ey + 4, class: 'tv' }, signed(c)));
-  if (Math.abs(ey - y0) >= 16) svg.append(sv('text', { x: ex + 10, y: y0 + 4, class: 'tx' }, '$0'));
+  const path = sv('path', { class: 'ln' }), mk = sv('rect', { x: ex - 3, width: 6, height: 6, fill: '#000' });
+  const tv = sv('text', { x: ex + 10, y: ey + 4, class: 'tv' }, signed(c));
+  const zl = Math.abs(ey - y0) >= 16 ? sv('text', { x: ex + 10, y: y0 + 4, class: 'tx' }, '$0') : null;
+  svg.append(path, mk, tv); if (zl) svg.append(zl);
+  const set = (yAt) => {
+    path.setAttribute('d', pts.map((v, i) => `${i ? 'L' : 'M'}${r1(X(i))},${r1(yAt(i))}`).join(''));
+    mk.setAttribute('y', r1(yAt(n - 1)) - 3);
+  };
   const a = P[0], z = P.at(-1);
   const dlab = (s, end) => (s.dated ? fmtMonth(end ? s.end : s.start) : fmtMonth(s.order));
   svg.append(sv('text', { x: 0, y: H - 4, class: 'tx' }, dlab(a, false)));
   if (P.length > 1 || a.dated) svg.append(sv('text', { x: W - pad.r, y: H - 4, 'text-anchor': 'end', class: 'tx' }, dlab(z, true)));
   slot.append(svg);
   st.chartW = slot.clientWidth;
+  if (!animate || REDUCED()) { set((i) => fy[i]); return; }
+  /* Landing: every point rises from $0 to its value, left to right, staggered. */
+  tv.setAttribute('opacity', '0'); if (zl) zl.setAttribute('opacity', '0');
+  set(() => y0);
+  const D = 1100, S = 0.45, ease = (t) => 1 - Math.pow(1 - t, 3); let t0 = null;
+  const step = (now) => {
+    if (t0 == null) t0 = now;
+    const t = Math.min(1, (now - t0) / D);
+    set((i) => y0 + (fy[i] - y0) * ease(Math.min(1, Math.max(0, (t - (S * i) / (n - 1)) / (1 - S)))));
+    if (t < 1) { st.chartRaf = requestAnimationFrame(step); return; }
+    st.chartRaf = 0; set((i) => fy[i]); tv.setAttribute('opacity', '1'); if (zl) zl.setAttribute('opacity', '1');
+  };
+  st.chartRaf = requestAnimationFrame(step);
+}
+/* Header figure: counts up from $0.00 to the lifetime true net, fast, then snaps into place. */
+function countUp() {
+  const L = $('lead'), H = $('lead-h'), C = $('lead-c'); if (!L || !H || !C || !st.A || REDUCED()) return;
+  cancelAnimationFrame(st.leadRaf);
+  const target = st.A.net, D = 650; let t0 = null;
+  const put = (v) => { const t = signed(v), dp = t.lastIndexOf('.'); H.textContent = t.slice(0, dp + 1); C.textContent = t.slice(dp + 1); };
+  const step = (now) => {
+    if (t0 == null) t0 = now;
+    const t = Math.min(1, (now - t0) / D);
+    if (t < 1) { put(target * (1 - Math.pow(2, -10 * t))); st.leadRaf = requestAnimationFrame(step); return; }
+    st.leadRaf = 0; put(target); L.classList.remove('set'); void L.offsetWidth; L.classList.add('set');
+  };
+  put(0); st.leadRaf = requestAnimationFrame(step);
 }
 function renderQ3(A) {
   const k = [el('div', { class: 'qi' }, tip('About this section', 'Lifetime totals, ranked. Share of all spending, recorded and estimated. Gas and groceries are Fintech estimates.',
@@ -452,6 +513,8 @@ const RECONS = { bank: 'Bank reconciliation balance', grocery: 'Grocery budget b
 const RECON_MONEY = new Set(['startingBalance', 'deducted', 'endingBalance']);
 const KNOWN_TOP = ['schema', 'exportedAt', 'savedAt', 'session', 'totals', 'entries', 'reconciliation', 'goal', 'split', 'scratchpad'];
 const json = (v) => JSON.stringify(plain(v), null, 2);
+/* ID fields are not shown in the session ledgers. They stay in the stored document, the raw JSON, and every export. */
+const isIdKey = (k) => /^(_?id|uid|uuid)$/i.test(k) || /(Id|_id|ID)$/.test(k);
 function valText(v) {
   if (v === null) return 'null';
   if (v === undefined) return '';
@@ -467,7 +530,7 @@ function cell(v, isMoney) {
 const ordered = (o, pref) => { const ks = Object.keys(o); return [...pref.filter((k) => ks.includes(k)), ...ks.filter((k) => !pref.includes(k))]; };
 function kv(o, labels, isMoney) {
   if (!plainObj(o)) return el('pre', null, json(o));
-  const keys = ordered(o, Object.keys(labels));
+  const keys = ordered(o, Object.keys(labels)).filter((k) => !isIdKey(k));
   if (!keys.length) return el('p', { class: 'note' }, 'Empty.');
   return el('table', { class: 't' }, el('tbody', null, keys.map((k) => el('tr', null,
     el('th', { scope: 'row' }, labels[k] || k, labels[k] ? el('span', { class: 'k' }, k) : null), cell(o[k], isMoney(k))))));
@@ -476,8 +539,9 @@ function entryTable(rows) {
   if (!Array.isArray(rows)) return el('pre', null, json(rows));
   if (!rows.length) return el('p', { class: 'note' }, 'None.');
   const objs = rows.map((x) => (plainObj(x) ? x : { '(value)': x }));
-  const pref = ['date', 'name', 'amount', 'status', 'id'], keys = [];
-  for (const o of objs) for (const k of Object.keys(o)) if (!keys.includes(k)) keys.push(k);
+  const pref = ['date', 'name', 'amount', 'status'], keys = [];
+  for (const o of objs) for (const k of Object.keys(o)) if (!keys.includes(k) && !isIdKey(k)) keys.push(k);
+  if (!keys.length) return el('p', { class: 'note' }, `${plural(rows.length, 'entry', 'entries')}, ID fields only.`);
   keys.sort((a, b) => (pref.indexOf(a) + 1 || 99) - (pref.indexOf(b) + 1 || 99));
   return el('div', { class: 'scroll' }, el('table', { class: 't' },
     el('thead', null, el('tr', null, keys.map((k) => el('th', { scope: 'col', class: k === 'amount' ? 'r' : null }, k)))),
@@ -487,7 +551,7 @@ function renderDetail(s) {
   const raw = s.raw, has = (k) => Object.prototype.hasOwnProperty.call(raw, k), box = el('div', { class: 'body' }), missing = [];
   const sec = (t, ...kids) => el('section', { class: 'ds' }, el('h3', null, t), kids);
   box.append(el('dl', { class: 'meta' }, [
-    ['Document', s.id], ['Schema', has('schema') ? valText(raw.schema) : 'not recorded'],
+    ['Schema', has('schema') ? valText(raw.schema) : 'not recorded'],
     ['Sent to Aggregate', s.savedMs != null ? stamp(s.savedMs) : 'not recorded'], ['Built in Fintech', has('exportedAt') ? valText(raw.exportedAt) : 'not recorded']
   ].map(([k, v]) => el('div', null, el('dt', { class: 'lbl' }, k), el('dd', null, v)))));
   if (has('session')) box.append(sec('Session', kv(raw.session, LABELS.session, () => false))); else missing.push('session');
@@ -518,24 +582,30 @@ function renderDetail(s) {
 function renderArchive() {
   const list = $('list'), items = [];
   for (const s of st.sorted.slice().reverse()) {
-    const d = el('details', { class: 'rec' }, el('summary', null,
+    const days = s.days != null ? plural(s.days, 'day') : 'days not recorded';
+    const r = el('a', { class: 'rec', href: `#s/${encodeURIComponent(s.id)}`, 'aria-label': `${s.label}: ${days}, income ${money(s.income)}, spent ${money(s.spent)}, true net ${signed(s.net)}` },
       el('span', { class: 'c-d' }, s.label),
       el('span', { class: 'c-y r' }, s.days != null ? NF0.format(s.days) : '—'),
       el('span', { class: 'c-i r' }, money(s.income)),
       el('span', { class: 'c-s r' }, money(s.spent)),
       el('span', { class: 'c-n r' }, signed(s.net)),
-      el('span', { class: 'c-x' }, [s.days != null ? plural(s.days, 'day') : 'days not recorded', `income ${money(s.income)}`, `spent ${money(s.spent)}`].join(' · '))));
-    d.addEventListener('toggle', () => {
-      if (d.open) { st.open.add(s.id); if (!d.dataset.r) { d.dataset.r = '1'; d.append(renderDetail(s)); } }
-      else st.open.delete(s.id);
-    });
-    if (st.open.has(s.id)) d.open = true;
-    items.push({ s, node: d });
+      el('span', { class: 'c-go', 'aria-hidden': 'true' }, '›'),
+      el('span', { class: 'c-x' }, [days, `income ${money(s.income)}`, `spent ${money(s.spent)}`].join(' · ')));
+    r.addEventListener('click', () => { st.fromList = true; st.listY = window.scrollY; });
+    items.push({ s, node: r });
   }
   st.items = items;
   list.replaceChildren(...items.map((i) => i.node));
   $('arch-count').textContent = `${plural(st.sorted.length, 'session')} on permanent record. Days as Fintech counted them.`;
   applyFilter();
+}
+/* ---------- a session, as its own page (#s/<id>) ---------- */
+function renderSession(s) {
+  $('ses-h').textContent = s.label;
+  const fig = (t, v) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, v));
+  $('ses-figs').replaceChildren(fig('Days', s.days != null ? NF0.format(s.days) : '—'), fig('Income', money(s.income)), fig('Spent', money(s.spent)), fig('True net', signed(s.net)));
+  $('ses-body').replaceChildren(renderDetail(s));
+  document.title = `${s.label} · Σ Aggregate`;
 }
 const MONTH_FULL = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 /* Month and year in any common form: "March 2026", "mar 2026", "2026 mar", "3/2026", "03-2026", "2026-03". Month index 0-11. */
@@ -630,7 +700,7 @@ function exportEntriesCSV() {
 /* ---------- delete: typed, permanent, the only write ---------- */
 function openDelete(s) {
   st.pending = s;
-  $('dlg-what').textContent = `${s.label} (document ${s.id})`;
+  $('dlg-what').textContent = s.label;
   $('dlg-in').value = ''; $('dlg-go').disabled = true; $('dlg-msg').textContent = '';
   $('dlg').showModal(); $('dlg-in').focus();
 }
@@ -644,7 +714,7 @@ $('dlg-go').addEventListener('click', async () => {
   $('dlg-go').disabled = true; $('dlg-msg').textContent = 'Deleting…';
   try {
     await st.fb.deleteDoc(st.fb.doc(st.db, 'users', st.user.uid, 'sessions', s.id));
-    st.open.delete(s.id); $('dlg').close(); status(`Deleted ${s.label} permanently.`);
+    $('dlg').close(); status(`Deleted ${s.label} permanently.`);
   } catch (err) {
     $('dlg-msg').textContent = err?.code === 'permission-denied' ? 'Firestore rules refused the delete. Nothing was removed.' : `Delete failed${err?.code ? ` (${err.code})` : ''}. Nothing was removed.`;
     $('dlg-go').disabled = $('dlg-in').value.trim() !== 'DELETE';
@@ -652,18 +722,47 @@ $('dlg-go').addEventListener('click', async () => {
 });
 
 /* ---------- state, views, wiring ---------- */
-const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: [], items: [], open: new Set(), A: null, pending: null, chartW: 0 };
+const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: [], items: [], A: null, pending: null, chartW: 0, chartRaf: 0, leadRaf: 0, loaded: false, introDone: false, route: null, fromList: false, listY: 0 };
+const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BASE_TITLE = document.title;
 let statusTimer = 0;
 function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 8000); }
-const VIEWS = ['v-loading', 'v-signin', 'v-error', 'v-empty', 'v-app'];
+const VIEWS = ['v-loading', 'v-signin', 'v-error', 'v-empty', 'v-app', 'v-session'];
 const show = (id) => { for (const v of VIEWS) $(v).hidden = v !== id; };
 const fail = (msg) => { $('error-msg').textContent = msg; show('v-error'); };
 function render() {
   if (!st.sorted.length) { if ($('dlg').open) $('dlg').close(); st.items = []; $('list').replaceChildren(); show('v-empty'); return; }
-  show('v-app');
   st.A = compute(st.sorted);
   renderQ1(st.A); renderQ2(st.A); renderQ3(st.A); renderArchive();
+  route();
 }
+const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+function sessionId() {
+  const m = /^#s\/(.+)$/.exec(location.hash); if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch (e) { return null; }
+}
+function route() {
+  if (!st.user || !st.loaded || !st.sorted.length) return;
+  const id = sessionId(), s = id != null ? st.sorted.find((x) => x.id === id) : null;
+  if (s) {
+    renderSession(s); show('v-session'); closeTips(null);
+    if (st.route !== id) { window.scrollTo(0, 0); $('ses-h').focus({ preventScroll: true }); }
+    st.route = id; return;
+  }
+  if (location.hash) clearHash();
+  const was = st.route; st.route = null; document.title = BASE_TITLE;
+  show('v-app');
+  if (!st.introDone) { st.introDone = true; drawChart(true); countUp(); }
+  if (was != null) {
+    const y = st.listY; requestAnimationFrame(() => window.scrollTo(0, y));
+    const it = st.items.find((i) => i.s.id === was); if (it && !it.node.hidden) it.node.focus({ preventScroll: true });
+  }
+}
+function back() { if (st.fromList) { st.fromList = false; history.back(); } else { clearHash(); route(); } }
+$('btn-back').addEventListener('click', back);
+$('btn-back2').addEventListener('click', back);
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', () => { if (document.querySelector('.tip.on')) closeTips(null); }, { passive: true });
 $('q').addEventListener('input', applyFilter);
 $('btn-json').addEventListener('click', exportJSON);
 $('btn-csv').addEventListener('click', exportSessionsCSV);
@@ -701,7 +800,8 @@ if (st.fb) {
   fb.onAuthStateChanged(st.auth, (user) => {
     if (st.unsub) { st.unsub(); st.unsub = null; }
     if ($('dlg').open) $('dlg').close();
-    Object.assign(st, { user, sorted: [], items: [], A: null }); st.open.clear(); $('q').value = '';
+    Object.assign(st, { user, sorted: [], items: [], A: null, loaded: false, introDone: false, route: null, fromList: false }); $('q').value = '';
+    document.title = BASE_TITLE; if (!user && location.hash) clearHash();
     $('acct').hidden = !user;
     if (!user) { show('v-signin'); return; }
     $('acct-email').textContent = user.email || '';
@@ -709,6 +809,7 @@ if (st.fb) {
     show('v-loading');
     /* No orderBy: it would silently drop any session without savedAt. Order is set here instead. */
     st.unsub = fb.onSnapshot(fb.collection(st.db, 'users', user.uid, 'sessions'), (snap) => {
+      st.loaded = true;
       st.sorted = snap.docs.map((d) => norm(d.id, d.data())).sort((a, b) =>
         (a.order ?? -Infinity) - (b.order ?? -Infinity) || (a.savedMs ?? 0) - (b.savedMs ?? 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
       render();
