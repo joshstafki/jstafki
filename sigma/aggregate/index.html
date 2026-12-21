@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xaPn7VELVZlc1zCLC0HHH6lQECDx/TvbbclEjY2QyYo=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-NCaFCxRQhqHDLkLjYaBGh8KQGpLmsyvseqOr5FFVvfA='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-72lA3H+NZJvWcXAldGxny7DLBDfgOkHhx39Y80FMDUc=' https://www.gstatic.com/firebasejs/13.5.1/ https://apis.google.com; style-src 'sha256-H4y5suq30pstpvl5DU3Hvfob0dVjxzLjG+zrQ/tMIdo='; img-src 'self' data:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://fintech-dashboard-ff65f.firebaseapp.com https://apis.google.com; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -30,7 +30,7 @@
 <style>
 :root{--hair:#d4d4d4;--ink2:#4d4d4d;--ink3:#6e6e6e;--f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#fff;color:#000;color-scheme:light;-webkit-text-size-adjust:100%}
+html{background:#fff;color:#000;color-scheme:light;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{font:16px/1.5 var(--f);font-variant-numeric:tabular-nums lining-nums;padding:0 max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .wrap{max-width:1080px;margin:0 auto}
 [hidden]{display:none!important}
@@ -144,6 +144,8 @@ svg.ch{display:block}
 .arch-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;border-bottom:1px solid #000;padding-bottom:14px}
 .arch-h h2{font-size:26px;font-weight:400;line-height:1.15}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
+.exp>summary{display:none}
+.exp>summary::-webkit-details-marker{display:none}
 .find{margin-top:20px}
 .find label{display:block;margin-bottom:6px}
 input[type=search]{min-height:44px;width:100%;max-width:460px;padding:0 12px;border:1px solid #000;background:#fff;-webkit-appearance:none;appearance:none}
@@ -151,8 +153,7 @@ input[type=search]{min-height:44px;width:100%;max-width:460px;padding:0 12px;bor
 .cols{margin-top:18px;padding-bottom:6px;border-bottom:1px solid #000}
 .cols .r{margin-right:-.14em}
 .rec{min-height:52px;padding:14px 0;border-bottom:1px solid var(--hair);text-decoration:none;-webkit-tap-highlight-color:transparent}
-.rec:hover{background:#fafafa}
-.rec:hover .c-d{text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.rec:hover{background:#fafafa}.rec:hover .c-d{text-decoration:underline;text-underline-offset:3px}}
 .rec:active{background:#f2f2f2}
 .c-d{min-width:0;overflow-wrap:anywhere}
 .c-go{color:var(--ink3);text-align:right}
@@ -199,6 +200,58 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
 @media (max-width:860px){.answers{display:block}.q1g{grid-template-columns:1fr}.q1r{display:contents}.spot-w{order:-1;margin-bottom:20px}.figs{margin-top:20px}.q2,.q3{grid-column:1/-1}.meta{grid-template-columns:1fr 1fr;row-gap:10px}}
 @media (max-width:720px){.cols{display:none}.rec{grid-template-columns:minmax(0,1fr) auto 1rem;column-gap:10px;row-gap:2px}.c-y,.c-i,.c-s{display:none}.c-x{display:block;grid-column:1/-1;font-size:13px;color:var(--ink2)}}
 @media (max-width:620px){body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.figs dd{font-size:18px}.arch{padding-top:28px}.arch-h h2{font-size:22px}.arch-h .tools{width:100%}.arch-h .btn{flex:1 1 0;padding:0 6px;font-size:11px;letter-spacing:.06em}.meta{grid-template-columns:1fr}.sfigs{grid-template-columns:1fr 1fr}.sfigs dd{font-size:18px}.k{display:block;margin:2px 0 0}.t{font-size:13px}.t th,.t td{padding-right:10px}.foot{margin-top:40px}}
+@media (max-width:620px){
+.mast{min-height:56px}
+#acct-email{display:none}
+.status:empty{min-height:0;padding:0}
+.q{padding:18px 0;position:relative}
+.q1 .bar,.q1 .info{display:none}
+.q2 .bar,.q3 .bar{position:absolute;top:6px;right:-10px;margin:0;z-index:2}
+.q2 .info,.q3 .info{margin:4px 36px 12px 0}
+.spot-w{margin-bottom:22px}
+.spot{min-height:50px}
+.spot-more{display:none}
+.card .ck,.card .cs,.verdict{font-size:16px}
+.deck-c{margin-top:6px}
+.q1 .basis{margin-top:2px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:1px solid #000;border-bottom:1px solid var(--hair)}
+.figs>div{display:block;padding:10px 0;border-bottom:0}
+.figs>div+div{padding-left:12px;border-left:1px solid var(--hair)}
+.figs dt{font-size:10px;letter-spacing:.12em}
+.figs dd{font-size:17px;text-align:left;margin-top:4px;white-space:nowrap}
+.figs .basis{display:none}
+.sent{font-size:15px;padding-right:28px}
+.chart{margin-top:10px}
+.q3 .cats{margin-top:24px}
+.cats li{padding:10px 0}
+.dt-x{display:none}
+.cats .amt{font-size:16px}
+.arch{padding-top:26px}
+.arch-h{flex-wrap:nowrap;align-items:center;padding-bottom:10px}
+.arch-h h2{font-size:22px}
+.arch-h .exp{position:relative;margin-left:auto}
+.exp>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #000;border-radius:999px;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;list-style:none}
+.exp[open]>summary{background:#000;color:#fff}
+.exp .tools{position:absolute;right:0;top:calc(100% + 6px);z-index:10;flex-direction:column;gap:0;width:max-content;min-width:180px;padding:6px;border:1px solid #000;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.exp .tools .btn{border:0;border-radius:10px;text-align:left;width:100%}
+.find{display:none}
+.rec{min-height:60px;padding:12px 0}
+.c-x{font-size:12px}
+.foot{margin-top:36px;font-size:11px;line-height:1.5}
+.ses>p:first-child{position:sticky;top:0;z-index:5;margin:0 -16px;padding:0 16px;background:#fff;border-bottom:1px solid var(--hair)}
+.ses h1{margin-top:14px}
+.ses-end{display:none}
+.meta{grid-template-columns:1fr;row-gap:0;padding-top:8px}
+.meta>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.meta dd{margin:0;text-align:right;font-size:13px}
+.k{display:none}
+.ds{margin-top:20px}
+.ds .tools{flex-direction:column}
+.ds .tools .btn{width:100%}
+dialog{margin:auto 0 0;width:100%;max-width:100%;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-width:1px 0 0}
+dialog .tools{flex-direction:column-reverse}
+dialog .btn{width:100%}
+}
 @media (pointer:coarse){.ib,.hb,.dot{min-width:44px;min-height:44px}.deck-c{margin-left:-14px}}
 @media (prefers-reduced-motion:reduce){.card,.card.on{transition:none;transform:none}.lead.set{animation:none}.tv,.tx{transition:none}}
 @media print{.tools,.find,#acct,dialog,.back{display:none!important}}
@@ -246,7 +299,7 @@ dialog .tools{margin-top:18px;justify-content:flex-end}
     <section class="arch" id="arch" data-sec="arch" data-label="The record" aria-labelledby="h-arch">
       <div class="arch-h">
         <div class="arch-t"><h2 id="h-arch">The record</h2><button type="button" class="ib" data-info="arch" aria-expanded="false" aria-controls="info-arch" aria-label="About The record"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-        <div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div>
+        <details class="exp" id="exp" open><summary>Export</summary><div class="tools"><button type="button" class="btn" id="btn-json">Export JSON</button><button type="button" class="btn" id="btn-csv">Sessions CSV</button><button type="button" class="btn" id="btn-csv-e">Entries CSV</button></div></details>
       </div>
       <div class="info" id="info-arch" hidden><p id="arch-count"></p><p>Newest first. Open a session to see it as Fintech sent it.</p><p>Exports always hold every session and every stored field, whatever the search shows.</p></div>
       <div class="find">
@@ -508,6 +561,7 @@ function spot() {
   const bar = el('div', { class: 'spot' }, sparkle(), chips, input, clear);
   const root = el('div', { class: 'spot-w', role: 'search' }, bar, list, msg);
   SP = { root, input, chips, clear, list, msg, tmr: 0 };
+  if (PHONE.matches) input.placeholder = 'Search dates, or type /';
   input.addEventListener('input', () => { clearTimeout(SP.tmr); syncPicker(); SP.tmr = setTimeout(applySearch, 220); });
   input.addEventListener('focus', syncPicker);
   input.addEventListener('keydown', (e) => {
@@ -569,7 +623,7 @@ function renderSpotMsg() {
   if (R) parts.push(R.label); if (ch.length) parts.push(plural(ch.length, 'picked session'));
   SP.msg.replaceChildren(...(st.noMatch ? [`No session has dates in ${R ? R.label : 'that range'}. Showing everything.`]
     : st.rangeBad && !ch.length ? ['Try a date like “Dec 6 – Dec 7”, “December 6th through 7th”, “Nov 2026”, or type / to pick sessions.']
-    : st.view.length < st.sorted.length || R || ch.length ? ['Showing ', el('b', null, `${st.view.length} of ${plural(st.sorted.length, 'session')}`), ` · ${parts.join(' + ')}. Everything on this page follows the search; exports still hold every session.`] : []));
+    : st.view.length < st.sorted.length || R || ch.length ? ['Showing ', el('b', null, `${st.view.length} of ${plural(st.sorted.length, 'session')}`), ` · ${parts.join(' + ')}.`, el('span', { class: 'spot-more' }, ' Everything on this page follows the search; exports still hold every session.')] : []));
   syncClear();
 }
 function filterView() {
@@ -587,7 +641,10 @@ function presentView(animate) {
   renderQ1(st.A); renderQ2(st.A); renderQ3(st.A); renderArchive(); renderSpotMsg();
   if (animate && st.introDone && !$('v-app').hidden) drawChart(true);
 }
-function onDocClick(t) { if (SP && !SP.list.hidden && t.isConnected && !SP.root.contains(t)) closePicker(); }
+function onDocClick(t) {
+  if (SP && !SP.list.hidden && t.isConnected && !SP.root.contains(t)) closePicker();
+  const x = document.getElementById('exp'); if (x && x.open && PHONE.matches && !x.contains(t)) x.open = false;
+}
 document.addEventListener('keydown', (e) => {
   if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
   const a = document.activeElement;
@@ -663,7 +720,7 @@ function renderQ1(A) {
   L.append(el('p', { class: 'basis' }, [plural(A.n, 'session'), A.first != null ? monthSpan(A.first, A.last) : 'no dated sessions'].join(' · ')));
   const fig = (t, val, b) => el('div', null, el('dt', { class: 'lbl' }, t), el('dd', null, val), el('p', { class: 'basis' }, b));
   const figs = el('dl', { class: 'figs' },
-    fig('Income recorded', money(A.income), SCOPED() ? 'In this search, spendable income' : 'Lifetime, spendable income'),
+    fig(['Income', el('span', { class: 'dt-x' }, ' recorded')], money(A.income), SCOPED() ? 'In this search, spendable income' : 'Lifetime, spendable income'),
     fig('Spent', money(A.spent), SCOPED() ? 'In this search, recorded and estimated' : 'Lifetime, recorded and estimated'),
     fig('Kept', pct(A.kept), 'Share of income, true net ÷ income'));
   const gaps = [];
@@ -1016,6 +1073,15 @@ $('dlg-go').addEventListener('click', async () => {
 const st = { fb: null, auth: null, db: null, user: null, unsub: null, sorted: [], items: [], A: null, pending: null, chartW: 0, chartRaf: 0, leadRaf: 0, loaded: false, introDone: false, route: null, fromList: false, listY: 0, card: 0, paused: false, hover: false, manualAt: 0, lastAdvance: 0, countDone: false, view: [], picks: new Set(), range: null, rangeBad: false, noMatch: false };
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BASE_TITLE = document.title;
+/* Phones: exports sit behind one Export button; the search hint is shorter. */
+const PHONE = window.matchMedia('(max-width: 620px)');
+function fitPhone() {
+  $('exp').open = !PHONE.matches;
+  if (SP) SP.input.placeholder = PHONE.matches ? 'Search dates, or type /' : 'Try “Dec 6 through Dec 7”, or type /';
+}
+PHONE.addEventListener('change', fitPhone);
+fitPhone();
+for (const id of ['btn-json', 'btn-csv', 'btn-csv-e']) $(id).addEventListener('click', () => { if (PHONE.matches) $('exp').open = false; });
 st.paused = REDUCED();
 let statusTimer = 0;
 function status(msg) { $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { $('status').textContent = ''; }, 8000); }
