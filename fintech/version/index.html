@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://www.jstafki.com; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Release history — FINTECH</title>
-<meta name="description" content="Every FINTECH version and what changed.">
+<meta name="description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
 <link rel="canonical" href="https://www.jstafki.com/fintech/version/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.jstafki.com/fintech/version/">
 <meta property="og:site_name" content="FINTECH">
 <meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://www.jstafki.com/fintech/version/">
 <meta property="og:title" content="Release history — FINTECH">
-<meta property="og:description" content="Every FINTECH version and what changed.">
+<meta property="og:description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
 <meta property="og:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,340 +23,328 @@
 <meta property="og:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Release history — FINTECH">
-<meta name="twitter:description" content="Every FINTECH version and what changed.">
+<meta name="twitter:description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
 <meta name="twitter:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
 <meta name="twitter:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
-<link rel="icon" type="image/svg+xml" sizes="any" href="https://www.jstafki.com/assets/fintech/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="https://www.jstafki.com/assets/fintech/apple-touch-icon.png">
+<link rel="icon" href="https://www.jstafki.com/assets/fintech/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="https://www.jstafki.com/assets/fintech/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap">
 <style>
 :root {
-  --bg: #fff;
-  --text: #172235;
-  --muted: #6b7789;
-  --line: #e6eaf0;
-  --soft: #f6f8fb;
-  --accent: #244b80;
+  color-scheme: light dark;
+  --bg: #f5f7fb;
+  --ink: #17232d;
+  --muted: #5b6778;
+  --hover: rgba(23, 35, 45, .07);
+  --rule: rgba(23, 35, 45, .14);
+  --wordmark-solid: #000000;
+  --brand-gradient: linear-gradient(135deg, #00f2fe 0%, #3a7bd5 60%, #4facfe 85%, #80ffdb 98%);
+  --btn-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  --sans: "Manrope", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --ui: "Product Sans", "Google Sans", "Open Sans", sans-serif;
 }
-* { box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0f1c;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --hover: rgba(241, 245, 249, .09);
+    --rule: rgba(241, 245, 249, .14);
+    --wordmark-solid: #ffffff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.6 Inter, system-ui, sans-serif;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--ui); font-size: 1rem; line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { width: min(880px, 100%); margin: 0 auto; padding: 0 24px; }
-
-header { border-bottom: 1px solid var(--line); }
-header .wrap {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: -.3px;
-}
-.brand img { width: 28px; height: 28px; display: block; }
-.back { color: var(--muted); font-size: 13px; text-decoration: none; }
-.back:hover, .brand:focus-visible, .back:focus-visible { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 
-main { padding: 56px 0 72px; }
-h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); letter-spacing: -1.5px; line-height: 1.1; }
-.lede { margin: 12px 0 40px; color: var(--muted); }
-
-.current {
-  padding: 24px 28px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 12px;
-  background: var(--soft);
+/* Nav — fixed centered pill row */
+.site-nav {
+  position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%);
+  z-index: 10; max-width: calc(100vw - 32px);
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 9999px;
+  padding: .25rem;
 }
-.current .label { color: var(--muted); font-size: 13px; }
-.current .version {
-  margin: 2px 0 10px;
-  color: var(--accent);
-  font-size: clamp(28px, 5vw, 36px);
-  font-weight: 700;
-  letter-spacing: -1px;
-  overflow-wrap: anywhere;
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .1rem; }
+.site-nav a {
+  display: block; font-family: var(--ui); font-size: .92rem; font-weight: 500;
+  color: var(--muted); text-decoration: none; padding: .5rem .85rem;
+  border-radius: 9999px; white-space: nowrap; line-height: 1.4;
 }
-.current .desc { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.current .desc.empty { color: var(--muted); }
+.site-nav a:hover { color: var(--ink); background: var(--hover); }
+.site-nav a[aria-current="page"] { color: var(--ink); }
+a:focus-visible { outline: 2px solid #4facfe; outline-offset: 3px; }
 
-.history { margin-top: 56px; }
-.history-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 14px;
+/* Stage */
+.wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+main { padding-top: 6.25rem; }
+.brand { margin-bottom: 2.25rem; }
+.wordmark {
+  font-family: var(--sans); font-weight: 700; font-size: 1rem; letter-spacing: .24em;
+  color: var(--wordmark-solid); text-decoration: none;
 }
-h2 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
-.count { color: var(--muted); font-size: 13px; }
-
-.search {
-  width: 100%;
-  height: 42px;
-  margin-bottom: 16px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-}
-.search:focus-visible, th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.table-frame { overflow-x: auto; border-top: 1px solid var(--line); }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-th { padding: 12px 16px 12px 0; color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; }
-th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-th button:hover { color: var(--accent); }
-td {
-  padding: 14px 16px 14px 0;
-  border-top: 1px solid var(--line);
-  vertical-align: top;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-td:first-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
-.empty-state { padding: 32px 0; color: var(--muted); text-align: center; }
-
-.error {
-  display: none;
-  margin-bottom: 24px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: #fff0f0;
-  color: #a63838;
-  font-size: 14px;
+.tagline { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+.eyebrow {
+  font-family: var(--ui); font-size: .72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--muted); margin: 0 0 .75rem; line-height: 1.4;
 }
 
-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-footer .wrap { padding-top: 20px; padding-bottom: 20px; }
+.upper {
+  display: grid; grid-template-columns: 5fr 7fr; column-gap: 48px;
+  padding-bottom: 2.25rem; border-bottom: 1px solid var(--rule);
+}
+h1 {
+  font-family: var(--sans); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1rem;
+}
+.statement p.lede { margin: 0; color: var(--muted); font-size: 1rem; max-width: 34em; }
 
+.current { border-left: 1px solid var(--rule); padding-left: 48px; margin-left: -24px; }
+.current-version {
+  font-family: var(--sans); font-weight: 700; font-size: 2rem; line-height: 1.15;
+  margin: 0; letter-spacing: -.01em;
+}
+.current-date { margin: .25rem 0 0; color: var(--muted); font-size: 1rem; }
+.accent-rule { height: 1px; border: 0; margin: 1.25rem 0; background: var(--brand-gradient); }
+.changes-label { margin-bottom: .5rem; }
+.change-lines { list-style: none; margin: 0; padding: 0; }
+.change-lines li { margin: 0 0 .35rem; font-size: 1rem; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Ledger */
+.history { padding-top: 2.25rem; }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { text-align: left; vertical-align: top; padding: .8rem .75rem; }
+.ledger tbody tr { border-top: 1px solid var(--rule); }
+.ledger tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+.ledger thead th { padding-top: 0; padding-bottom: .5rem; }
+.ledger thead th:first-child, .ledger td:first-child { padding-left: 0; }
+.col-version { width: 11rem; }
+.col-marker { width: 6rem; text-align: right !important; padding-right: 0 !important; }
+.row-version {
+  font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.45;
+  font-variant-numeric: tabular-nums lining-nums; white-space: nowrap;
+}
+.row-date { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; font-family: var(--ui); }
+.row-changes { font-size: .95rem; white-space: pre-line; overflow-wrap: anywhere; }
+.row-marker { color: var(--muted); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .ledger tbody tr:hover { background: var(--hover); }
+}
+.closing { margin: 1.75rem 0 0; color: var(--muted); font-size: .95rem; }
+
+footer { margin-top: 2.5rem; }
+.foot {
+  border-top: 1px solid var(--rule); padding: 1.25rem 0 2rem;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline;
+  color: var(--muted); font-size: .85rem;
+}
+.foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; }
+.foot a { text-decoration: none; color: var(--muted); }
+.foot a:hover { color: var(--ink); }
+.foot .foot-tag { margin-left: auto; }
+
+@media (max-width: 1023px) {
+  .upper { grid-template-columns: 1fr; row-gap: 2rem; }
+  .current { border-left: 0; padding-left: 0; margin-left: 0; }
+  .col-version { width: 9rem; }
+}
 @media (max-width: 600px) {
-  .wrap { padding: 0 18px; }
-  main { padding-top: 36px; }
-  .current { padding: 20px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .site-nav { top: 1rem; max-width: calc(100vw - 16px); padding: .2rem; }
+  .site-nav ul { gap: 0; }
+  .site-nav a { font-size: .8rem; padding: .7rem .3rem; }
+  main { padding-top: 5.25rem; }
+  .current-version { font-size: 1.6rem; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger tbody tr { display: grid; grid-template-columns: 1fr auto; padding: .8rem 0; }
+  .ledger td { padding: 0 !important; }
+  .ledger td.row-changes { grid-column: 1 / -1; grid-row: 2; margin-top: .35rem; }
+  .ledger td.col-marker { grid-column: 2; grid-row: 1; width: auto; align-self: baseline; }
+  .row-date { display: inline; margin-left: .5rem; }
+  .foot .foot-tag { margin-left: 0; width: 100%; }
 }
 </style>
 </head>
-
 <body>
 <header>
-  <div class="wrap">
-    <a class="brand" href="https://www.jstafki.com/fintech/" aria-label="FINTECH home">
-      <img src="https://www.jstafki.com/assets/fintech/favicon.svg" alt="">
-      <span>FINTECH</span>
-    </a>
-    <a class="back" href="https://www.jstafki.com/fintech/">Back to FINTECH</a>
-  </div>
+  <nav class="site-nav" aria-label="FINTECH">
+    <ul>
+      <li><a href="https://www.jstafki.com/fintech/version/" aria-current="page">Version</a></li>
+      <li><a href="https://www.jstafki.com/fintech/features/">Features</a></li>
+      <li><a href="https://www.jstafki.com/fintech/pricing/">Pricing</a></li>
+      <li><a href="https://www.jstafki.com/fintech/demo/">Demo</a></li>
+      <li><a href="https://www.jstafki.com/fintech/privacy/">Privacy</a></li>
+      <li><a href="https://www.jstafki.com/fintech/contact/">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main class="wrap">
-  <h1>Release history</h1>
-  <p class="lede">Every FINTECH version and what changed.</p>
+  <div class="brand">
+    <a class="wordmark" href="https://www.jstafki.com/fintech/">FINTECH</a>
+    <p class="tagline">Personal. Finance. Reimagined.</p>
+  </div>
 
-  <div class="error" id="errorBox" role="alert"></div>
+  <div class="upper">
+    <section class="statement" aria-labelledby="headline">
+      <p class="eyebrow">Version</p>
+      <h1 id="headline">Current release.</h1>
+      <p class="lede">FINTECH is a hand-entered private finance ledger, built and run by one person. This page records what shipped, newest first. Nothing here is a promise of what comes next.</p>
+    </section>
 
-  <section class="current" aria-label="Current release">
-    <div class="label">Current version</div>
-    <div class="version" id="currentVersion">—</div>
-    <p class="desc empty" id="currentDescription">Loading…</p>
-  </section>
+    <section class="current" aria-labelledby="current-h">
+      <h2 id="current-h" class="sr-only">Current version</h2>
+      <!-- STATIC SNAPSHOT: current release (owner-supplied, §1). JS replaces from the sheet when available. -->
+      <p class="current-version num" id="cur-version"><span aria-hidden="true">v1.2.0</span><span class="sr-only">version 1.2.0,</span></p>
+      <p class="current-date num" id="cur-date"><time datetime="2026-12-18">December 18, 2026</time></p>
+      <hr class="accent-rule" aria-hidden="true">
+      <div id="cur-changes" hidden>
+        <p class="eyebrow changes-label">Latest changes</p>
+        <ul class="change-lines" id="cur-change-lines"></ul>
+      </div>
+    </section>
+  </div>
 
-  <section class="history">
-    <div class="history-head">
-      <h2>All releases</h2>
-      <span class="count" id="recordCount"></span>
-    </div>
-    <input class="search" id="searchInput" type="search" placeholder="Search releases" aria-label="Search releases">
-    <div class="table-frame">
-      <table>
-        <thead id="tableHead"></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
+  <section class="history" aria-labelledby="history-h">
+    <h2 id="history-h" class="eyebrow">Release history</h2>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th scope="col" class="eyebrow col-version">Version</th>
+          <th scope="col" class="eyebrow">Changes</th>
+          <th scope="col" class="eyebrow col-marker"><span class="sr-only">Status</span></th>
+        </tr>
+      </thead>
+      <!-- STATIC SNAPSHOT: ledger as of build time. Only the current release was available to the builder. -->
+      <tbody id="ledger-body">
+        <tr>
+          <td class="row-version col-version"><span aria-hidden="true">v1.2.0</span><span class="sr-only">version 1.2.0,</span> <time class="row-date" datetime="2026-12-18">December 18, 2026</time></td>
+          <td class="row-changes"></td>
+          <td class="row-marker col-marker">Current</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="closing">Features, Pricing, and the free Demo are in the navigation above.</p>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">FINTECH</div>
+<footer class="wrap">
+  <div class="foot">
+    <span>© 2026 FINTECH</span>
+    <ul>
+      <li><a href="https://www.jstafki.com/fintech/features/">Features</a></li>
+      <li><a href="https://www.jstafki.com/fintech/pricing/">Pricing</a></li>
+      <li><a href="https://www.jstafki.com/fintech/privacy/">Privacy</a></li>
+      <li><a href="https://www.jstafki.com/fintech/contact/">Contact</a></li>
+    </ul>
+    <span class="foot-tag">Personal. Finance. Reimagined.</span>
+  </div>
 </footer>
 
 <script>
-const SHEET_URL =
-  "https://docs.google.com/spreadsheets/d/e/" +
-  "2PACX-1vSg3xBLpEFJwGqCLDx8dmfTQ0Q2F3eQz5Nz3axaUDb75-hdpTjJ-EKtDO8jX5bniXvnQmZB_oPI_B8l/" +
-  "pub?output=csv";
+(function () {
+  "use strict";
+  var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSg3xBLpEFJwGqCLDx8dmfTQ0Q2F3eQz5Nz3axaUDb75-hdpTjJ-EKtDO8jX5bniXvnQmZB_oPI_B8l/pub?output=csv";
+  // Owner-stated release dates. The sheet has no date column; only dates listed here are shown.
+  var DATES = { "v1.2.0": { text: "December 18, 2026", iso: "2026-12-18" } };
 
-const HEADER_ROW = 3;      // Spreadsheet row 4
-const FIRST_DATA_ROW = 4;  // Spreadsheet row 5
-const REFRESH_MS = 60000;
-
-let headers = [];
-let records = [];
-let sortColumn = 0;
-let sortDirection = -1;
-let loading = false;
-let hasLoaded = false;
-
-const $ = id => document.getElementById(id);
-const clean = value => String(value ?? "").trim();
-const cell = (rows, row, col) => clean(rows[row]?.[col]);
-
-function findLastValue(rows, column) {
-  for (let i = rows.length - 1; i >= FIRST_DATA_ROW; i--) {
-    const value = cell(rows, i, column);
-    if (value) return value;
-  }
-  return "";
-}
-
-function updateCurrent(rows) {
-  // B1 (version) and D1 (description); fall back to the history columns
-  // because merged cells don't always serialize as expected.
-  const version = cell(rows, 0, 1) || findLastValue(rows, 0);
-  const description = cell(rows, 0, 3) || findLastValue(rows, 1);
-
-  $("currentVersion").textContent = version || "—";
-  const node = $("currentDescription");
-  node.textContent = description || "No release description available.";
-  node.classList.toggle("empty", !description);
-}
-
-function renderHeaders() {
-  const tr = document.createElement("tr");
-  headers.forEach((header, index) => {
-    const th = document.createElement("th");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = header + (sortColumn === index ? (sortDirection === 1 ? " ↑" : " ↓") : "");
-    button.addEventListener("click", () => {
-      if (sortColumn === index) {
-        sortDirection *= -1;
-      } else {
-        sortColumn = index;
-        sortDirection = 1;
-      }
-      renderHeaders();
-      renderRecords();
-    });
-    th.appendChild(button);
-    tr.appendChild(th);
-  });
-  $("tableHead").replaceChildren(tr);
-}
-
-function renderRecords() {
-  const tbody = $("tableBody");
-  tbody.replaceChildren();
-
-  const query = clean($("searchInput").value).toLowerCase();
-  const filtered = records
-    .filter(row => row.some(value => value.toLowerCase().includes(query)))
-    .sort((a, b) =>
-      clean(a[sortColumn]).localeCompare(clean(b[sortColumn]), undefined, {
-        numeric: true,
-        sensitivity: "base"
-      }) * sortDirection
-    );
-
-  $("recordCount").textContent = query
-    ? `${filtered.length} of ${records.length}`
-    : `${records.length} releases`;
-
-  if (!filtered.length) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = Math.max(headers.length, 1);
-    td.className = "empty-state";
-    td.textContent = records.length ? "No releases match your search." : "No releases yet.";
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-    return;
-  }
-
-  filtered.forEach(row => {
-    const tr = document.createElement("tr");
-    row.forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value || "—";
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-}
-
-function processCSV(csv) {
-  const rows = Papa.parse(csv, { skipEmptyLines: false }).data;
-
-  if (!rows || rows.length <= HEADER_ROW) {
-    throw new Error("Spreadsheet row 4 could not be found.");
-  }
-
-  updateCurrent(rows);
-
-  const rawHeaders = (rows[HEADER_ROW] || []).map(clean);
-  while (rawHeaders.length && !rawHeaders[rawHeaders.length - 1]) rawHeaders.pop();
-  if (!rawHeaders.length) throw new Error("No column headers were found on row 4.");
-
-  headers = rawHeaders.map((value, index) => value || `Column ${index + 1}`);
-  records = rows.slice(FIRST_DATA_ROW)
-    .filter(row => row.some(value => clean(value) !== ""))
-    .map(row => headers.map((_, index) => clean(row[index])));
-
-  renderHeaders();
-  renderRecords();
-}
-
-async function loadSheet() {
-  if (loading) return;
-  loading = true;
-
-  try {
-    const url = new URL(SHEET_URL);
-    url.searchParams.set("_", String(Date.now()));
-
-    const response = await fetch(url.toString());
-    if (!response.ok) throw new Error(`Request failed (HTTP ${response.status}).`);
-
-    const csv = await response.text();
-    if (!csv.trim() || /<html[\s>]/i.test(csv.slice(0, 500))) {
-      throw new Error("Google Sheets did not return CSV data.");
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", q = false, i, c;
+    text = text.replace(/^\uFEFF/, "");
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { q = false; } }
+        else { field += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else { field += c; }
     }
-
-    processCSV(csv);
-    hasLoaded = true;
-    $("errorBox").style.display = "none";
-  } catch (error) {
-    console.error("FINTECH release history:", error);
-    // Keep showing the last good data; only surface an error if nothing has loaded.
-    if (!hasLoaded) {
-      $("errorBox").textContent = "Release data couldn't be loaded. " + error.message + " Try again shortly.";
-      $("errorBox").style.display = "block";
-      $("currentDescription").textContent = "Unavailable right now.";
-    }
-  } finally {
-    loading = false;
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows;
   }
-}
+  function cell(r, i) { return (r && r[i] != null) ? String(r[i]).trim() : ""; }
 
-$("searchInput").addEventListener("input", renderRecords);
-loadSheet();
-setInterval(loadSheet, REFRESH_MS);
+  function mapSheet(rows) {
+    var h = -1, i, data = [];
+    for (i = 0; i < rows.length; i++) {
+      if (cell(rows[i], 0).toLowerCase() === "version" && cell(rows[i], 1).toLowerCase() === "description") { h = i; break; }
+    }
+    if (h < 0) return null;
+    for (i = h + 1; i < rows.length; i++) {
+      var v = cell(rows[i], 0), d = cell(rows[i], 1);
+      if (v && d) data.push({ version: v, description: d });
+    }
+    if (!data.length) return null;
+    var last = data[data.length - 1];
+    var curV = cell(rows[0], 1) || last.version;
+    var curD = cell(rows[0], 3) || (curV === last.version ? last.description : "");
+    return { current: { version: curV, description: curD }, ledger: data.slice().reverse() };
+  }
+
+  function versionNode(v) {
+    var frag = document.createDocumentFragment();
+    var vis = document.createElement("span"); vis.setAttribute("aria-hidden", "true"); vis.textContent = v;
+    var sr = document.createElement("span"); sr.className = "sr-only";
+    sr.textContent = "version " + v.replace(/^v/i, "") + ",";
+    frag.appendChild(vis); frag.appendChild(sr);
+    return frag;
+  }
+  function timeNode(v, cls) {
+    var d = DATES[v]; if (!d) return null;
+    var t = document.createElement("time"); t.dateTime = d.iso; t.textContent = d.text;
+    if (cls) t.className = cls;
+    return t;
+  }
+
+  function render(m) {
+    var cv = document.getElementById("cur-version");
+    cv.textContent = ""; cv.appendChild(versionNode(m.current.version));
+    var cd = document.getElementById("cur-date"); cd.textContent = "";
+    var t = timeNode(m.current.version); if (t) { cd.appendChild(t); cd.hidden = false; } else { cd.hidden = true; }
+
+    var box = document.getElementById("cur-changes"), ul = document.getElementById("cur-change-lines");
+    ul.textContent = "";
+    var lines = m.current.description.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    lines.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+    box.hidden = lines.length === 0;
+
+    var body = document.getElementById("ledger-body");
+    var frag = document.createDocumentFragment();
+    m.ledger.forEach(function (r, idx) {
+      var tr = document.createElement("tr");
+      var tdV = document.createElement("td"); tdV.className = "row-version col-version";
+      tdV.appendChild(versionNode(r.version));
+      if (idx === 0) { var rt = timeNode(r.version, "row-date"); if (rt) { tdV.appendChild(document.createTextNode(" ")); tdV.appendChild(rt); } }
+      var tdC = document.createElement("td"); tdC.className = "row-changes"; tdC.textContent = r.description;
+      var tdM = document.createElement("td"); tdM.className = "row-marker col-marker"; tdM.textContent = idx === 0 ? "Current" : "";
+      tr.appendChild(tdV); tr.appendChild(tdC); tr.appendChild(tdM);
+      frag.appendChild(tr);
+    });
+    body.textContent = ""; body.appendChild(frag);
+  }
+
+  if (!window.fetch) return;
+  fetch(CSV_URL, { cache: "no-store", credentials: "omit" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) { var m = mapSheet(parseCSV(txt)); if (m) render(m); })
+    .catch(function () { /* silent: static snapshot stays */ });
+})();
 </script>
 </body>
 </html>
