@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://www.jstafki.com; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Release history — FINTECH</title>
-<meta name="description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
+<meta name="description" content="FINTECH release history. What shipped, newest first — recorded, not promised.">
 <link rel="canonical" href="https://www.jstafki.com/fintech/version/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="FINTECH">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Release history — FINTECH">
-<meta property="og:description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
+<meta property="og:description" content="FINTECH release history. What shipped, newest first — recorded, not promised.">
 <meta property="og:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Release history — FINTECH">
-<meta name="twitter:description" content="FINTECH release history: current version v1.2.0, released December 18, 2026. What shipped, newest first — recorded, not promised.">
+<meta name="twitter:description" content="FINTECH release history. What shipped, newest first — recorded, not promised.">
 <meta name="twitter:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
 <meta name="twitter:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
 <link rel="icon" href="https://www.jstafki.com/assets/fintech/favicon.svg" type="image/svg+xml" sizes="any">
@@ -110,12 +110,11 @@ h1 {
 }
 .statement p.lede { margin: 0; color: var(--muted); font-size: 1rem; max-width: 34em; }
 
-.current { border-left: 1px solid var(--rule); padding-left: 48px; margin-left: -24px; }
+.current { min-height: 9rem; border-left: 1px solid var(--rule); padding-left: 48px; margin-left: -24px; }
 .current-version {
   font-family: var(--sans); font-weight: 700; font-size: 2rem; line-height: 1.15;
   margin: 0; letter-spacing: -.01em;
 }
-.current-date { margin: .25rem 0 0; color: var(--muted); font-size: 1rem; }
 .accent-rule { height: 1px; border: 0; margin: 1.25rem 0; background: var(--brand-gradient); }
 .changes-label { margin-bottom: .5rem; }
 .change-lines { list-style: none; margin: 0; padding: 0; }
@@ -135,12 +134,12 @@ h1 {
   font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.45;
   font-variant-numeric: tabular-nums lining-nums; white-space: nowrap;
 }
-.row-date { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; font-family: var(--ui); }
 .row-changes { font-size: .95rem; white-space: pre-line; overflow-wrap: anywhere; }
 .row-marker { color: var(--muted); font-size: .85rem; font-weight: 600; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .ledger tbody tr:hover { background: var(--hover); }
 }
+.history-status { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
 .closing { margin: 1.75rem 0 0; color: var(--muted); font-size: .95rem; }
 
 footer { margin-top: 2.5rem; }
@@ -156,7 +155,7 @@ footer { margin-top: 2.5rem; }
 
 @media (max-width: 1023px) {
   .upper { grid-template-columns: 1fr; row-gap: 2rem; }
-  .current { border-left: 0; padding-left: 0; margin-left: 0; }
+  .current { min-height: 9rem; border-left: 0; padding-left: 0; margin-left: 0; }
   .col-version { width: 9rem; }
 }
 @media (max-width: 600px) {
@@ -172,7 +171,6 @@ footer { margin-top: 2.5rem; }
   .ledger td { padding: 0 !important; }
   .ledger td.row-changes { grid-column: 1 / -1; grid-row: 2; margin-top: .35rem; }
   .ledger td.col-marker { grid-column: 2; grid-row: 1; width: auto; align-self: baseline; }
-  .row-date { display: inline; margin-left: .5rem; }
   .foot .foot-tag { margin-left: 0; width: 100%; }
 }
 </style>
@@ -206,8 +204,7 @@ footer { margin-top: 2.5rem; }
 
     <section class="current" aria-labelledby="current-h">
       <h2 id="current-h" class="sr-only">Current version</h2>
-      <!-- STATIC SNAPSHOT: current release (owner-supplied, §1). JS replaces from the sheet when available. -->
-      <p class="current-version num" id="cur-version"><span aria-hidden="true">v1.2.0</span><span class="sr-only">version 1.2.0,</span></p>
+      <p class="current-version num" id="cur-version"></p>
       <hr class="accent-rule" aria-hidden="true">
       <div id="cur-changes" hidden>
         <p class="eyebrow changes-label">Latest changes</p>
@@ -226,15 +223,10 @@ footer { margin-top: 2.5rem; }
           <th scope="col" class="eyebrow col-marker"><span class="sr-only">Status</span></th>
         </tr>
       </thead>
-      <!-- STATIC SNAPSHOT: ledger as of build time. Only the current release was available to the builder. -->
-      <tbody id="ledger-body">
-        <tr>
-          <td class="row-version col-version"><span aria-hidden="true">v1.2.0</span><span class="sr-only">version 1.2.0,</span> <time class="row-date" datetime="2026-12-18">December 18, 2026</time></td>
-          <td class="row-changes"></td>
-          <td class="row-marker col-marker">Current</td>
-        </tr>
-      </tbody>
+      <tbody id="ledger-body"></tbody>
     </table>
+    <p class="history-status" id="history-status">Loading release history…</p>
+    <noscript><p class="history-status">Release history requires JavaScript.</p></noscript>
     <p class="closing">Features, Pricing, and the free Demo are in the navigation above.</p>
   </section>
 </main>
@@ -257,8 +249,6 @@ footer { margin-top: 2.5rem; }
 (function () {
   "use strict";
   var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSg3xBLpEFJwGqCLDx8dmfTQ0Q2F3eQz5Nz3axaUDb75-hdpTjJ-EKtDO8jX5bniXvnQmZB_oPI_B8l/pub?output=csv";
-  // Owner-stated release dates. The sheet has no date column; only dates listed here are shown.
-  var DATES = { "v1.2.0": { text: "December 18, 2026", iso: "2026-12-18" } };
 
   function parseCSV(text) {
     var rows = [], row = [], field = "", q = false, i, c;
@@ -305,18 +295,10 @@ footer { margin-top: 2.5rem; }
     frag.appendChild(vis); frag.appendChild(sr);
     return frag;
   }
-  function timeNode(v, cls) {
-    var d = DATES[v]; if (!d) return null;
-    var t = document.createElement("time"); t.dateTime = d.iso; t.textContent = d.text;
-    if (cls) t.className = cls;
-    return t;
-  }
 
   function render(m) {
     var cv = document.getElementById("cur-version");
     cv.textContent = ""; cv.appendChild(versionNode(m.current.version));
-    var cd = document.getElementById("cur-date"); cd.textContent = "";
-    var t = timeNode(m.current.version); if (t) { cd.appendChild(t); cd.hidden = false; } else { cd.hidden = true; }
 
     var box = document.getElementById("cur-changes"), ul = document.getElementById("cur-change-lines");
     ul.textContent = "";
@@ -330,20 +312,24 @@ footer { margin-top: 2.5rem; }
       var tr = document.createElement("tr");
       var tdV = document.createElement("td"); tdV.className = "row-version col-version";
       tdV.appendChild(versionNode(r.version));
-      if (idx === 0) { var rt = timeNode(r.version, "row-date"); if (rt) { tdV.appendChild(document.createTextNode(" ")); tdV.appendChild(rt); } }
       var tdC = document.createElement("td"); tdC.className = "row-changes"; tdC.textContent = r.description;
       var tdM = document.createElement("td"); tdM.className = "row-marker col-marker"; tdM.textContent = idx === 0 ? "Current" : "";
       tr.appendChild(tdV); tr.appendChild(tdC); tr.appendChild(tdM);
       frag.appendChild(tr);
     });
     body.textContent = ""; body.appendChild(frag);
+    var status = document.getElementById("history-status"); if (status) status.hidden = true;
+  }
+  function fail() {
+    var status = document.getElementById("history-status");
+    if (status) { status.textContent = "Release history could not be loaded."; status.hidden = false; }
   }
 
-  if (!window.fetch) return;
+  if (!window.fetch) { fail(); return; }
   fetch(CSV_URL, { cache: "no-store", credentials: "omit" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (txt) { var m = mapSheet(parseCSV(txt)); if (m) render(m); })
-    .catch(function () { /* silent: static snapshot stays */ });
+    .then(function (txt) { var m = mapSheet(parseCSV(txt)); if (m) render(m); else fail(); })
+    .catch(fail);
 })();
 </script>
 </body>
