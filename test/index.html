@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINTECH — Personal. Finance. Reimagined.</title>
+  <meta name="description" content="A private, manual-entry personal finance dashboard — no bank linking, real-time sync, fully isolated per account.">
+  <link rel="canonical" href="https://www.jstafki.com/fintech/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="https://www.jstafki.com/assets/fintech/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.jstafki.com/assets/fintech/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FINTECH">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.jstafki.com/fintech/">
+  <meta property="og:title" content="FINTECH — Personal. Finance. Reimagined.">
+  <meta property="og:description" content="A private, manual-entry personal finance dashboard — no bank linking, real-time sync, fully isolated per account.">
+  <meta property="og:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FINTECH — Personal. Finance. Reimagined.">
+  <meta name="twitter:description" content="A private, manual-entry personal finance dashboard — no bank linking, real-time sync, fully isolated per account.">
+  <meta name="twitter:image" content="https://www.jstafki.com/assets/fintech/FINTECH.png">
+  <meta name="twitter:image:alt" content="FINTECH wordmark with the tagline Personal. Finance. Reimagined.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Single request. Manrope gains 800 for the sentence-case H1; Open Sans kept only so the animated tagline renders exactly as before. -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       LAYER 1 — FINTECH IDENTITY (UNCHANGED)
+    ========================================= */
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --ink: #17232d;
+      --muted: #5b6778;
+      --hover: rgba(23, 35, 45, .07);
+      --wordmark-solid: #000000;
+      --brand-gradient: linear-gradient(135deg, #00f2fe 0%, #3a7bd5 60%, #4facfe 85%, #80ffdb 98%);
+      --btn-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --sans: "Manrope", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+      --ui: "Product Sans", "Google Sans", "Open Sans", sans-serif;
+
+      /* =========================================
+         LAYER 2 — SUPPORTING NEUTRALS (FDD §2)
+         Fills gaps only; never overrides Layer 1.
+      ========================================= */
+      --card: #FFFEFA;
+      --wash: #EAF2F2;
+      --tint: #DFF2F0;
+      --hairline: #DCE6E6;
+      --focus: #3a7bd5;            /* gradient stop; 3.9:1 on --bg (non-text AA) */
+      --r-card: 24px;
+      --r-inner: 16px;
+      --r-pill: 999px;
+      --shadow-card: 0 18px 48px rgba(12, 43, 51, 0.10), 0 2px 8px rgba(12, 43, 51, 0.06);
+      --gutter: 20px;
+      --card-pad: 24px;
+      --section-y: 80px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f1c;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --hover: rgba(241, 245, 249, .09);
+        --wordmark-solid: #ffffff;
+        /* Dark neutrals: derived, not in FDD */
+        --card: #111827;
+        --wash: #0f1a26;
+        --tint: #12303a;
+        --hairline: #1f2b3a;
+        --focus: #4facfe;
+        --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    /* =========================================
+       GLOBAL
+    ========================================= */
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* =========================================
+       HEADER — solid, sticky, hairline
+    ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: 600 1.35rem/1 var(--sans);
+      letter-spacing: .1em;
+      color: var(--wordmark-solid);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .logo .g {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .top-nav { display: flex; align-items: center; gap: .25rem; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--ui);
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: .5rem .85rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      transition: background .2s, color .2s;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--hover); }
+    .menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-pill);
+      background: var(--card);
+      color: var(--ink);
+      font: 600 16px/1 var(--sans);
+      cursor: pointer;
+    }
+    .mobile-panel { display: none; }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    .hero { padding: var(--section-y) 0; text-align: center; }
+    .hero-head { max-width: 640px; margin: 0 auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 14px;
+      border-radius: var(--r-pill);
+      background: var(--tint);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .h1 {
+      margin: 24px 0 0;
+      font-size: clamp(36px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .lede { margin: 20px 0 0; font-size: 18px; color: var(--muted); }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 30px;
+      border-radius: var(--r-pill);
+      font: 700 16.5px/1 var(--sans);
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    /* Existing primary treatment: --btn-gradient with existing #17232d text (white fails AA on #00f2fe/#4facfe) */
+    .btn-primary { background: var(--btn-gradient); color: #17232d; }
+    .btn-primary:hover { filter: brightness(1.04); }
+    .btn-secondary { background: var(--card); color: var(--ink); border: 1px solid var(--hairline); }
+    .btn-secondary:hover { background: var(--hover); }
+    .reassure { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+
+    /* =========================================
+       HERO CARD — frames the animation
+    ========================================= */
+    .hero-card {
+      container-type: inline-size;
+      margin: 48px auto 0;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+      min-height: clamp(260px, 42cqi, 440px);
+      padding: 7cqi 5cqi;
+    }
+
+    /* =========================================
+       FINTECH WORDMARK — frozen (only font-size
+       re-based from vw to card width, cqi)
+    ========================================= */
+    .wordmark {
+      --track: .1em;
+      --cap-gap: .117em;
+      --arrow-h: .82em;
+      display: inline-flex;
+      margin: 0;
+      font: 600 clamp(2rem, 12cqi, 9rem)/1 var(--sans);
+      letter-spacing: var(--track);
+      padding: 0 calc(var(--arrow-h) * 1.167) 0 var(--track);
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      filter: drop-shadow(0 10px 18px rgba(23, 35, 45, .12));
+    }
+    .word { display: flex; }
+    .char {
+      display: block;
+      color: var(--wordmark-solid);
+      -webkit-text-fill-color: var(--wordmark-solid);
+      opacity: 0;
+      transform: translateY(.14em);
+      animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards;
+      animation-delay: calc(.15s + var(--char-index) * .07s);
+    }
+    .char:nth-child(6),
+    .h-anchor .char {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .h-anchor { position: relative; display: block; }
+    .jagged-arrow {
+      position: absolute;
+      left: calc(100% - .02em);
+      bottom: calc(var(--cap-gap) - var(--arrow-h) * .0625);
+      height: var(--arrow-h);
+      width: calc(var(--arrow-h) * 1.167);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .jagged-arrow path {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      animation: draw 1.1s cubic-bezier(.4, 0, .2, 1) 1.3s forwards;
+    }
+    .jagged-arrow .head { animation-duration: .25s; animation-delay: 2.3s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .tagline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .35em;
+      margin: 0;
+      font-family: var(--ui);
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .tagline span {
+      opacity: 0;
+      animation: word-fade .8s ease forwards;
+      animation-delay: calc(2.75s + var(--word-index) * .65s);
+    }
+    @keyframes word-fade { to { opacity: 1; } }
+
+    /* =========================================
+       NEXT BUTTON — unchanged
+    ========================================= */
+    .next-btn {
+      position: fixed;
+      right: 2.5rem;
+      bottom: 2.5rem;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--btn-gradient);
+      color: #17232d;
+      box-shadow: 0 12px 30px rgba(0, 242, 254, .35);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .next-btn:hover { transform: translateX(3px); box-shadow: 0 16px 36px rgba(0, 242, 254, .5); }
+    .next-btn svg { width: 24px; height: 24px; }
+
+    /* =========================================
+       VIDEO SECTION (FDD §8)
+    ========================================= */
+    .video-section {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+    }
+    .h2 {
+      margin: 24px 0 0;
+      font-size: clamp(30px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .video-card {
+      position: relative;
+      max-width: 960px;
+      margin: 40px auto 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--wash);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+    }
+    .video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--wash);
+      cursor: pointer;
+      border-radius: inherit;
+    }
+    .video-poster:focus-visible { outline-offset: -4px; }
+    .video-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 20px 24px;
+      font: 600 1.1rem/1 var(--sans);
+      letter-spacing: .1em;
+      color: var(--wordmark-solid);
+    }
+    .poster-fallback .g {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 84px;
+      margin: -42px 0 0 -42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--btn-gradient);
+      transition: opacity .2s;
+    }
+    .play svg { width: 30px; height: 30px; margin-left: 4px; }
+    .video-poster:hover .play { opacity: .92; }
+    .duration {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .duration:empty { display: none; }
+    .video-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+
+    /* =========================================
+       SHARED SECTION HEAD
+    ========================================= */
+    .section { padding: var(--section-y) 0; border-top: 1px solid var(--hairline); }
+    .section-head { max-width: 640px; margin: 0 auto; text-align: center; }
+    .ok-ink { --tint-track: #C4E6E2; --amber: #F7D774; --amber-ink: #8A6408; }
+    @media (prefers-color-scheme: dark) { .ok-ink { --tint-track: #1d3d47; --amber: #F7D774; --amber-ink: #8A6408; } }
+
+    /* =========================================
+       SAMPLE DASHBOARD PREVIEW (FDD §6)
+    ========================================= */
+    .dash {
+      max-width: 960px; margin: 40px auto 0; padding: var(--card-pad);
+      background: var(--card); border: 1px solid var(--hairline);
+      border-radius: var(--r-card); box-shadow: var(--shadow-card); text-align: left;
+    }
+    .dash-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .dash-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); }
+    .caption { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+    .summary {
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: center;
+      margin-top: 20px; padding: 20px; background: var(--wash); border-radius: var(--r-inner);
+    }
+    .fig-label { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+    .fig { margin-top: 4px; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; color: var(--ink);
+      font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ring { width: 88px; height: 88px; }
+    .ring text { font: 700 17px var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
+    .rows { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+    .row {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 6px 16px; align-items: center;
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r-inner);
+    }
+    .row-label { font-weight: 600; color: var(--ink); min-width: 0; }
+    .row-sub { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .amt { font-size: 17px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums;
+      white-space: nowrap; text-align: right; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .status svg { width: 18px; height: 18px; flex: none; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 1px var(--amber-ink) inset; }
+    .bar { grid-column: 1 / -1; height: 6px; border-radius: var(--r-pill); background: var(--tint-track); overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: #3a7bd5; }
+
+    /* =========================================
+       FEATURES (FDD §6)
+    ========================================= */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); margin-top: 40px; }
+    .card {
+      padding: var(--card-pad); background: var(--card); border: 1px solid var(--hairline);
+      border-radius: var(--r-card); text-align: left;
+    }
+    .card h3 { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .card p { margin: 10px 0 0; color: var(--muted); }
+    .card.washed { background: var(--wash); }
+
+    /* =========================================
+       PRICING (FDD §9)
+    ========================================= */
+    .tier { display: flex; flex-direction: column; }
+    .tier.highlight { background: var(--tint); }
+    .price { margin-top: 12px; font-size: 40px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .per { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .tier .btn { margin-top: 24px; width: 100%; }
+
+    @media (max-width: 720px) {
+      .grid3 { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      .summary .ring-wrap { grid-column: 1 / -1; }
+      .row { grid-template-columns: 1fr auto; }
+      .row .status { grid-column: 1 / -1; }
+    }
+    @media (max-width: 440px) { .summary { grid-template-columns: 1fr; } }
+
+
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+    .legend li { display: inline-flex; align-items: center; gap: 6px; }
+    .key { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: 20px; }
+    .group { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .group-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mini { padding: 16px 18px; background: var(--wash); border-radius: var(--r-inner); }
+    .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 0; }
+    .split dt { font-size: 14px; color: var(--muted); }
+    .split dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .goal-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .burn { padding: 3px 10px; border-radius: var(--r-pill); background: var(--tint); color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .goal-amt { margin: 8px 0 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .goal-amt strong { color: var(--ink); font-size: 20px; }
+    .mini .bar { grid-column: auto; }
+    .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+    .facts .card h3 { font-size: 20px; }
+    @media (max-width: 720px) { .dash-cols, .facts { grid-template-columns: 1fr; } }
+    @media (max-width: 400px) { .split { grid-template-columns: 1fr; } }
+
+
+    /* =========================================
+       PRODUCT PREVIEW — mirrors software.html styles (blue accent, auto theme)
+    ========================================= */
+    .preview-shell { max-width: 1120px; margin: 40px auto 0; background: var(--card); border: 1px solid var(--hairline);
+      border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden; text-align: left; }
+    .preview-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 16px var(--card-pad); border-bottom: 1px solid var(--hairline); }
+    .preview-top .caption { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .preview-more { display: none; justify-content: center; padding: 16px; border-top: 1px solid var(--hairline); }
+    .app-preview {
+      --bg-color: #f4f7f9; --card-bg: #ffffff; --text-main: #333333; --text-muted: #6b7280; --success-green: #10b981;
+      --danger-red: #ef4444; --border-color: #e5e7eb; --header-blue: #eff6ff; --header-red: #fef2f2; --header-green: #ecfdf5;
+      --header-purple: #faf5ff; --row-alt: #f9fafb; --accent: #3b82f6; --accent-text: #3b82f6; --accent-soft: rgba(59,130,246,.10);
+      --goal-gradient: linear-gradient(90deg, #3b82f6, #2dd4bf);
+      --hb: #1d4ed8; --hr: #b91c1c; --hg: #047857; --hp: #6d28d9;
+      background: var(--bg-color); color: var(--text-main); padding: 2rem; font-size: 16px; line-height: normal;
+    }
+    @media (prefers-color-scheme: dark) {
+      .app-preview { --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155;
+        --header-blue: rgba(59,130,246,.15); --header-red: rgba(239,68,68,.15); --header-green: rgba(16,185,129,.15);
+        --header-purple: rgba(139,92,246,.15); --row-alt: #0f172a; --accent-text: #60a5fa; --accent-soft: rgba(59,130,246,.18);
+        --hb: #60a5fa; --hr: #f87171; --hg: #34d399; --hp: #a78bfa; }
+      .app-preview .badge-paid { background: rgba(16,185,129,.2); color: #34d399; }
+      .app-preview .badge-unpaid { background: rgba(239,68,68,.2); color: #f87171; }
+      .app-preview .inline-input { background: #0f172a; }
+    }
+    .app-preview * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .app-preview .dashboard-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+    .app-preview h1 { font-size: 2em; font-weight: 700; color: var(--text-main); }
+    .app-preview .ver { color: var(--text-muted); margin-top: .25rem; }
+    .app-preview .hard-reset { display: inline-block; background: var(--danger-red); color: #fff; padding: .5rem 1rem; border-radius: 6px; font-weight: 700; margin-top: 1rem; font-size: 13.33px; }
+    .app-preview .account-bar { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+    .app-preview .account-email { color: var(--text-muted); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-preview .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); color: var(--text-main); }
+    .app-preview .menu-bars { position: relative; display: block; width: 18px; height: 12px; }
+    .app-preview .menu-bars span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
+    .app-preview .menu-bars span:nth-child(2) { top: 5px; } .app-preview .menu-bars span:nth-child(3) { top: 10px; }
+    .app-preview .dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+    .app-preview .dashboard-grid > div { min-width: 0; }
+    .app-preview .card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -1px rgba(0,0,0,.03); overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 1.5rem; }
+    .app-preview .card.rel { position: relative; }
+    .app-preview .card-header { padding: 1rem 1.25rem; font-weight: 600; font-size: 1.1rem; border-bottom: 1px solid var(--border-color); }
+    .app-preview .table-title-with-sigma { display: flex; justify-content: space-between; gap: .75rem; }
+    .app-preview .header-blue { background: var(--header-blue); color: var(--hb); }
+    .app-preview .header-red { background: var(--header-red); color: var(--hr); }
+    .app-preview .header-green { background: var(--header-green); color: var(--hg); }
+    .app-preview .header-purple { background: var(--header-purple); color: var(--hp); }
+    .app-preview table { width: 100%; border-collapse: collapse; text-align: left; }
+    .app-preview th, .app-preview td { padding: .75rem 1.25rem; border-bottom: 1px solid var(--border-color); font-size: 16px; }
+    .app-preview th { font-size: .85rem; text-transform: uppercase; color: var(--text-muted); background: var(--row-alt); font-weight: 500; }
+    .app-preview tr:last-child td { border-bottom: none; }
+    .app-preview .badge { padding: .25rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 600; display: inline-block; }
+    .app-preview .badge-paid { background: #d1fae5; color: #065f46; }
+    .app-preview .badge-unpaid { background: #fee2e2; color: #991b1b; }
+    .app-preview .highlight-row, .app-preview .total-row { background: var(--row-alt); }
+    .app-preview .total-row { font-weight: 700; font-size: 1.1rem; }
+    .app-preview .total-row td { font-size: 1.1rem; }
+    .app-preview .amount-cell, .app-preview .amount-cell * { font-family: "Courier New", Courier, monospace; font-weight: 600; white-space: nowrap; }
+    .app-preview .amount-red { color: var(--danger-red); } .app-preview .amount-green { color: var(--success-green); }
+    .app-preview .add-row-btn td { color: var(--accent-text); font-weight: 600; text-align: center; }
+    .app-preview .delete-btn { color: #d1d5db; font-size: 1.2rem; padding-left: .75rem; font-weight: 700; line-height: 1; }
+    .app-preview .sb { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .app-preview .fe { display: flex; align-items: center; justify-content: flex-end; }
+    .app-preview .scratch { padding: 1.5rem; height: 148px; font-size: .95rem; line-height: 1.5; color: var(--text-main); }
+    .app-preview .summary-card { padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
+    .app-preview .summary-card.tight { padding: 1rem 1.5rem; }
+    .app-preview .summary-title { font-size: .85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .app-preview .summary-title.small { font-size: .75rem; }
+    .app-preview .summary-value { font-size: 2rem; font-weight: 700; }
+    .app-preview .amount-title-row { display: flex; justify-content: space-between; align-items: center; }
+    .app-preview .eye { color: var(--text-muted); }
+    .app-preview .big { font-size: 2rem; font-weight: 700; }
+    .app-preview .cur { color: var(--text-muted); margin-right: 4px; }
+    .app-preview .cur.sm { font-size: 1rem; margin-right: 2px; }
+    .app-preview .est { display: flex; gap: 1rem; margin-top: .25rem; font-size: .75rem; color: #f87171; }
+    .app-preview .est u { text-decoration: none; font-size: .85rem; font-weight: 700; border-bottom: 1px dashed rgba(248,113,113,.5); padding: 0 12px 0 2px; }
+    .app-preview .tiny { position: absolute; bottom: 8px; right: 12px; font-size: 8pt; color: #f87171; font-weight: 700; }
+    .app-preview .split3 { display: flex; justify-content: space-between; gap: .5rem; margin-top: .25rem; }
+    .app-preview .lbl { font-size: .7rem; color: var(--text-muted); text-transform: uppercase; }
+    .app-preview .v { font-weight: 700; font-size: 1.1rem; color: var(--text-main); white-space: nowrap; }
+    .app-preview .v.green { color: var(--success-green); } .app-preview .v.accent { color: var(--accent-text); }
+    .app-preview .goal-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .5rem; }
+    .app-preview .g1 { font-size: 1.5rem; font-weight: 700; }
+    .app-preview .g2 { color: var(--text-muted); font-size: 1rem; }
+    .app-preview .goal-track { height: 8px; background: var(--border-color); border-radius: 4px; margin-top: .5rem; overflow: hidden; }
+    .app-preview .goal-fill { height: 100%; background: var(--goal-gradient); }
+    .app-preview .chart { padding: 1.5rem; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .app-preview .donut { width: 200px; max-width: 100%; height: auto; }
+    .app-preview .chart-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; color: var(--text-muted); font-size: 12px; }
+    .app-preview .chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .app-preview .summary-lines { list-style: none; }
+    .app-preview .summary-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--border-color); font-size: 16px; }
+    .app-preview .summary-lines li.summary-total { border-top: 2px solid var(--border-color); font-weight: 700; }
+    .app-preview .summary-run-wrap { padding: 1rem 1.25rem; }
+    .app-preview .summary-run { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .app-preview .b { font-weight: 700; } .app-preview .r { text-align: right; }
+    .app-preview .muted { color: var(--text-muted); }
+    .app-preview .status-no { font-size: .8rem; color: var(--danger-red); }
+    .app-preview .burn-badge { background: var(--accent-soft); color: var(--accent-text); font-size: .7rem; }
+    .app-preview .dates { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; }
+    .app-preview .dates b { color: var(--text-muted); }
+    .app-preview .inline-input { flex: 1; padding: .4rem; border: 1px solid var(--border-color); border-radius: 4px; font-size: .9rem; background: var(--card-bg); }
+    @media (max-width: 1000px) { .app-preview .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) {
+      .app-preview { padding: 1rem; }
+      .app-preview .dashboard-grid { grid-template-columns: 1fr; }
+      .app-preview .dashboard-header { flex-direction: column; align-items: stretch; }
+      .app-preview .account-bar { order: -1; justify-content: space-between; }
+      .app-preview th, .app-preview td { padding: .75rem; }
+      .app-preview.is-collapsed { max-height: 1100px; overflow: hidden; }
+      .preview-more { display: flex; }
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .site-footer { border-top: 1px solid var(--hairline); background: var(--bg); padding: 56px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .footer-brand p { margin: 12px 0 0; max-width: 340px; font-size: 15px; color: var(--muted); }
+    .footer-col h2 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: 15px; border-radius: 6px; }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--muted); }
+    .footer-base a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+
+    /* Calm entrance for shell only (≤8px, ≤250ms) */
+    .fade-in { animation: shell-in .25s ease both; }
+    @keyframes shell-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+    @media (max-width: 720px) {
+      :root { --section-y: 64px; --gutter: 16px; }
+      .top-nav { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; }
+      .mobile-panel[data-open="true"] {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px var(--gutter) 16px;
+        background: var(--bg);
+        border-top: 1px solid var(--hairline);
+      }
+      .mobile-panel .nav-link { font-size: 17px; padding: 0 14px; }
+      .cta-row .btn { width: 100%; }
+      .hero-card, .video-card { border-radius: 20px; }
+      .next-btn { right: 1.5rem; bottom: 1.5rem; width: 52px; height: 52px; }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+    ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .char, .tagline span { animation: none; opacity: 1; transform: none; }
+      .jagged-arrow path { animation: none; stroke-dashoffset: 0; }
+      .next-btn:hover { transform: none; }
+      .fade-in { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="https://www.jstafki.com/fintech/" class="logo" aria-label="FINTECH home">FINTE<span class="g">CH</span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="https://www.jstafki.com/fintech/version/" class="nav-link">Version</a>
+        <a href="https://www.jstafki.com/fintech/features/" class="nav-link">Features</a>
+        <a href="https://www.jstafki.com/fintech/pricing/" class="nav-link">Pricing</a>
+        <a href="https://www.jstafki.com/fintech/demo/" class="nav-link">Demo</a>
+        <a href="https://www.jstafki.com/fintech/privacy" class="nav-link">Privacy</a>
+        <a href="https://www.jstafki.com/fintech/contact/" class="nav-link" target="_blank" rel="noopener noreferrer">Contact</a>
+      </nav>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
+    </div>
+    <nav class="mobile-panel" id="mobile-panel" data-open="false" aria-label="Main navigation (mobile)">
+      <a href="https://www.jstafki.com/fintech/version/" class="nav-link">Version</a>
+      <a href="https://www.jstafki.com/fintech/features/" class="nav-link">Features</a>
+      <a href="https://www.jstafki.com/fintech/pricing/" class="nav-link">Pricing</a>
+      <a href="https://www.jstafki.com/fintech/demo/" class="nav-link">Demo</a>
+      <a href="https://www.jstafki.com/fintech/privacy" class="nav-link">Privacy</a>
+      <a href="https://www.jstafki.com/fintech/contact/" class="nav-link" target="_blank" rel="noopener noreferrer">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-head fade-in">
+          <span class="badge">Manual-entry personal finance</span>
+          <h1 class="h1" id="hero-title">Plan where every dollar lands.</h1>
+          <p class="lede">A personal finance dashboard you fill in yourself. Enter your spendable income and expenses, and it shows what's left, what's unpaid, and what's safe to spend.</p>
+          <div class="cta-row">
+            <a href="https://www.jstafki.com/fintech/tech/" class="btn btn-primary">Open the dashboard</a>
+            <a href="#demo" class="btn btn-secondary">Watch the walkthrough</a>
+          </div>
+          <p class="reassure">Manual entry. No bank linking. Your ledger stays private.</p>
+        </div>
+
+        <div class="hero-card">
+          <div class="stage" role="group" aria-label="FINTECH brand animation">
+            <div class="wordmark" role="img" aria-label="FINTECH">
+              <span class="word" aria-hidden="true">
+                <span class="char" style="--char-index: 0;">F</span>
+                <span class="char" style="--char-index: 1;">I</span>
+                <span class="char" style="--char-index: 2;">N</span>
+                <span class="char" style="--char-index: 3;">T</span>
+                <span class="char" style="--char-index: 4;">E</span>
+                <span class="char" style="--char-index: 5;">C</span>
+                <span class="h-anchor">
+                  <span class="char" style="--char-index: 6;">H</span>
+                  <svg class="jagged-arrow" viewBox="0 0 70 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="arrow-gradient" gradientUnits="userSpaceOnUse" x1="4" y1="54" x2="64" y2="6">
+                        <stop offset="0%" stop-color="#00f2fe" />
+                        <stop offset="60%" stop-color="#3a7bd5" />
+                        <stop offset="85%" stop-color="#4facfe" />
+                        <stop offset="98%" stop-color="#80ffdb" />
+                      </linearGradient>
+                    </defs>
+                    <g stroke="url(#arrow-gradient)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="line" pathLength="1" d="M 4 54 L 16 38 L 23 45 L 36 24 L 43 31 L 64 6" />
+                      <path class="head" pathLength="1" d="M 49.33 9.12 L 64 6 L 63.48 20.99" />
+                    </g>
+                  </svg>
+                </span>
+              </span>
+            </div>
+            <p class="tagline" aria-label="Personal. Finance. Reimagined.">
+              <span style="--word-index: 0;">Personal.</span>
+              <span style="--word-index: 1;">Finance.</span>
+              <span style="--word-index: 2;">Reimagined.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="badge">Inside the dashboard</span>
+          <h2 class="h2" id="preview-title">See where the paycheck went.</h2>
+          <p class="lede">Enter your spendable income and each expense. The dashboard works out what's left, what's still unpaid, and your daily burn for the session.</p>
+        </div>
+        <div class="preview-shell">
+          <div class="preview-top">
+            <span class="badge">Sample preview</span>
+            <p class="caption">Illustrative sample figures — your ledger stays private until you sign in.</p>
+          </div>
+          <p class="sr-only">Sample of the FINTECH financial dashboard: total spendable income $2,400.00, out of pocket expenses $102.70, bank initiated expenses $1,235.00, actual total revenue $1,062.30, true net revenue $882.30.</p>
+          <div class="app-preview is-collapsed" id="app-preview" inert aria-hidden="true">
+            <div class="dashboard-header">
+              <div>
+                <h1>Financial Dashboard</h1>
+                <p class="ver">Live Data Connected (Firebase) v1.2.0</p>
+                <span class="hard-reset">Hard Reset (Wipe Session Data)</span>
+              </div>
+              <div class="account-bar">
+                <span class="account-email">you@example.com</span>
+                <span class="menu-toggle"><span class="menu-bars"><span></span><span></span><span></span></span></span>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+              <div>
+                <div class="card">
+                  <div class="card-header header-blue table-title-with-sigma"><span>Out of Pocket Expenses</span><span class="table-sigma">Σ</span></div>
+                  <table><thead><tr><th>Amount</th><th>Name</th><th>Status</th></tr></thead><tbody>
+                    <tr><td class="amount-cell amount-red">$38.50</td><td>Gas station</td><td class="action-cell"><div class="sb"><span class="badge badge-paid">PAID</span><span class="delete-btn">×</span></div></td></tr><tr><td class="amount-cell amount-red">$64.20</td><td>Target</td><td class="action-cell"><div class="sb"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr class="add-row-btn"><td colspan="3">+ Add New</td></tr>
+                    <tr class="total-row"><td colspan="3">Total: $102.70</td></tr></tbody></table>
+                </div>
+                <div class="card">
+                  <div class="card-header header-red table-title-with-sigma"><span>Bank Initiated Expenses</span><span class="table-sigma">Σ</span></div>
+                  <table><thead><tr><th>Amount</th><th>Name</th><th>Status</th></tr></thead><tbody>
+                    <tr><td class="amount-cell amount-red">$1150.00</td><td>Rent</td><td class="action-cell"><div class="sb"><span class="badge badge-paid">PAID</span><span class="delete-btn">×</span></div></td></tr><tr><td class="amount-cell amount-red">$85.00</td><td>Phone bill</td><td class="action-cell"><div class="sb"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr class="add-row-btn"><td colspan="3">+ Add New</td></tr>
+                    <tr class="total-row"><td colspan="3">Total: $1235.00</td></tr></tbody></table>
+                </div>
+                <div class="card">
+                  <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
+                  <div class="scratch">Target - $45 (Waiting to clear)<br>Gas - $30 (Pending)</div>
+                </div>
+              </div>
+              <div>
+                <div class="card"><div class="summary-card">
+                  <div class="amount-title-row"><span class="summary-title">Total Spendable Income</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                  <div class="big"><span class="cur">$</span>2400</div>
+                </div></div>
+                <div class="card rel"><div class="summary-card">
+                  <span class="summary-title">Actual Total Revenue</span>
+                  <span class="summary-value">$1062.30</span>
+                  <div class="est"><span>Gas: $<u>60</u></span><span>Groc: $<u>120</u></span></div>
+                  <div class="tiny">$882.30</div>
+                </div></div>
+                <div class="card"><div class="summary-card tight">
+                  <span class="summary-title small">Safe to Spend Split (50/30/20)</span>
+                  <div class="split3">
+                    <div><div class="lbl">Savings</div><div class="v green">$1200.00</div></div>
+                    <div><div class="lbl">Fun</div><div class="v accent">$720.00</div></div>
+                    <div><div class="lbl">Invest</div><div class="v">$480.00</div></div>
+                  </div>
+                </div></div>
+                <div class="card"><div class="summary-card">
+                  <span class="summary-title">EMERGENCY FUND</span>
+                  <div class="goal-row"><div><span class="cur sm">$</span><span class="g1">1250</span></div><div class="g2">of $5000</div></div>
+                  <div class="goal-track"><div class="goal-fill" style="width:25%"></div></div>
+                </div></div>
+                <div class="card">
+                  <div class="card-header header-blue">Revenue vs. Expenses</div>
+                  <div class="chart">
+                    <svg viewBox="0 0 200 200" class="donut"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="70" fill="none" stroke="#10b981" stroke-width="20" stroke-dasharray="192.68 439.82" stroke-dashoffset="0.00"/><circle cx="100" cy="100" r="70" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="16.82 439.82" stroke-dashoffset="-194.68"/><circle cx="100" cy="100" r="70" fill="none" stroke="#ef4444" stroke-width="20" stroke-dasharray="224.33 439.82" stroke-dashoffset="-213.50"/></g></svg>
+                    <ul class="chart-legend">
+                      <li><i style="background:#10b981"></i>Remaining Revenue</li>
+                      <li><i style="background:#3b82f6"></i>Out of Pocket</li>
+                      <li><i style="background:#ef4444"></i>Bank Initiated</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="card">
+                  <div class="card-header header-green">Summary</div>
+                  <ul class="summary-lines">
+                    <li><span>Total Spendable Income</span><strong class="amount-cell">$2400.00</strong></li><li><span>Net Out of Pocket</span><strong class="amount-cell amount-red">$102.70</strong></li><li><span>Net Bank Initiated</span><strong class="amount-cell amount-red">$1235.00</strong></li><li><span>Net Gas</span><strong class="amount-cell amount-red">$60.00</strong></li><li><span>Net Groceries</span><strong class="amount-cell amount-red">$120.00</strong></li><li class="summary-total"><span>True Net Revenue</span><strong class="amount-cell amount-green">$882.30</strong></li><li><span>Unpaid Still Owed</span><strong class="amount-cell amount-red">$149.20</strong></li><li><span>Safe Daily Spend (7 days left)</span><strong class="amount-cell">$126.04</strong></li>
+                  </ul>
+                  <div class="summary-run-wrap"><span class="summary-run">Run again</span></div>
+                </div>
+                <div class="card">
+                  <div class="card-header header-green">Fill Ups</div>
+                  <table><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody>
+                    <tr><td>Fill Up 1</td><td class="action-cell"><div class="fe"><span class="badge badge-paid">PAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr><td>Fill Up 2</td><td class="action-cell"><div class="fe"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
+                </div>
+                <div class="card">
+                  <div class="card-header header-blue">Bank Reconciliation</div>
+                  <table><tbody>
+                    <tr class="highlight-row"><td class="b"><span class="cur sm">$</span>2500</td><td class="r muted">Starting Balance</td></tr>
+                    <tr><td>Rent</td><td class="action-cell amount-cell amount-red" style="text-align:right;"><div class="fe">-$1150.00 <span class="delete-btn">×</span></div></td></tr><tr><td>Car insurance</td><td class="action-cell amount-cell amount-red" style="text-align:right;"><div class="fe">-$142.00 <span class="delete-btn">×</span></div></td></tr>
+                    <tr class="total-row"><td class="amount-cell">$1208.00</td><td class="r status-no">NOT RECONCILED</td></tr>
+                    <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
+                </div>
+                <div class="card">
+                  <div class="card-header header-purple">Grocery Budget</div>
+                  <table><tbody>
+                    <tr class="highlight-row"><td class="b"><span class="cur sm">$</span>500</td><td class="r muted">Starting Balance</td></tr>
+                    <tr><td>Aldi</td><td class="action-cell amount-cell amount-red" style="text-align:right;"><div class="fe">-$86.40 <span class="delete-btn">×</span></div></td></tr><tr><td>Cub Foods</td><td class="action-cell amount-cell amount-red" style="text-align:right;"><div class="fe">-$52.15 <span class="delete-btn">×</span></div></td></tr>
+                    <tr class="total-row"><td class="amount-cell">$361.45</td><td class="r status-no">NOT RECONCILED</td></tr>
+                    <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
+                </div>
+                <div class="card"><div class="summary-card">
+                  <div class="sb"><span class="summary-title">Ledger Session</span><span class="badge burn-badge">Burn: $95.55/day</span></div>
+                  <div class="dates"><span class="inline-input">01/02/2027</span><b>to</b><span class="inline-input">01/16/2027</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-more">
+            <button type="button" class="btn btn-secondary" id="preview-toggle" aria-controls="app-preview" aria-expanded="false">Show the full preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="badge">Features</span>
+          <h2 class="h2" id="features-title">Every number is one you entered.</h2>
+          <p class="lede">No bank feed. You type it in, and the math is done for you.</p>
+        </div>
+        <div class="grid3">
+          <article class="card"><h3>Two kinds of expenses.</h3><p>Log out-of-pocket and bank-initiated expenses separately, each marked paid or unpaid, with running totals.</p></article>
+          <article class="card"><h3>Safe to spend.</h3><p>A 50/30/20 split of your spendable income into savings, fun, and invest. The summary shows what's still owed and a safe daily spend for the days left in the session.</p></article>
+          <article class="card"><h3>Reconcile to zero.</h3><p>Bank reconciliation and grocery budget start from a balance you set and show reconciled or not reconciled as you deduct.</p></article>
+          <article class="card"><h3>Ledger sessions.</h3><p>Set a start and end date and see your burn per day. Send a session to Aggregate to keep a saved copy.</p></article>
+          <article class="card"><h3>Privacy on screen.</h3><p>Hide your income and every figure worked out from it, or cover the whole screen with privacy mode.</p></article>
+          <article class="card"><h3>Make it yours.</h3><p>Five backgrounds, auto, light, or dark, and five accent colors. Reorder, hide, or shrink widgets with edit layout.</p></article>
+        </div>
+        <div class="cta-row">
+          <a href="https://www.jstafki.com/fintech/features/" class="btn btn-secondary">See all features</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="badge">Privacy</span>
+          <h2 class="h2" id="privacy-title">How your data is handled.</h2>
+          <p class="lede">The specifics, not a slogan.</p>
+        </div>
+        <ul class="facts">
+          <li class="card"><h3>Google sign-in.</h3><p>You sign in with your Google account. There's no separate FINTECH password.</p></li>
+          <li class="card"><h3>Stored under your account.</h3><p>Entries and settings are saved in Firestore under your own user ID and sync live across your devices.</p></li>
+          <li class="card"><h3>No bank credentials.</h3><p>FINTECH never connects to a bank and never asks for bank logins.</p></li>
+          <li class="card"><h3>Take it with you.</h3><p>Export a session report as CSV, the full session as JSON, or save a PDF.</p></li>
+          <li class="card"><h3>Clear it out.</h3><p>Delete any entry, or hard reset to wipe the session's entries and figures. Your sinking fund goal is kept.</p></li>
+        </ul>
+        <div class="cta-row">
+          <a href="https://www.jstafki.com/fintech/privacy" class="btn btn-secondary">Read the privacy page</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="badge">Pricing</span>
+          <h2 class="h2" id="pricing-title">Pick how long you want it.</h2>
+          <p class="lede">Full details are on the pricing page.</p>
+        </div>
+        <div class="grid3">
+          <article class="card tier"><h3>Monthly</h3><div class="price">$9<span class="per"> / month</span></div>
+            <a href="https://www.jstafki.com/fintech/pricing/" class="btn btn-secondary">Choose monthly</a></article>
+          <article class="card tier highlight"><h3>3 months</h3><div class="price">$25<span class="per"> / 3 months</span></div>
+            <a href="https://www.jstafki.com/fintech/pricing/" class="btn btn-primary">Choose 3 months</a></article>
+          <article class="card tier"><h3>Lifetime</h3><div class="price">$100<span class="per"> once</span></div>
+            <a href="https://www.jstafki.com/fintech/pricing/" class="btn btn-secondary">Choose lifetime</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section" id="demo" aria-labelledby="video-title">
+      <div class="wrap">
+        <span class="badge">Product walkthrough</span>
+        <h2 class="h2" id="video-title">See FINTECH in action.</h2>
+        <p class="lede">A walkthrough of the FINTECH dashboard.</p>
+        <div class="video-card">
+          <button type="button" class="video-poster" data-video-id="02_P2kc2xQM" aria-label="Play the FINTECH product walkthrough video">
+            <span class="poster-fallback" aria-hidden="true"><span>FINTE<span class="g">CH</span></span></span>
+            <!-- Self-hosted still of real FINTECH UI. Create this file; it is not fetched from YouTube. -->
+            <img src="https://www.jstafki.com/assets/fintech/demo-poster.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#ffffff"/></svg>
+            </span>
+            <!-- Fill with the real runtime, e.g. 2:14. Hidden while empty. -->
+            <span class="duration" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="https://www.jstafki.com/fintech/" class="logo" aria-label="FINTECH home">FINTE<span class="g">CH</span></a>
+          <p>A private, manual-entry personal finance dashboard. No bank linking.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-product">
+          <h2 id="f-product">Product</h2>
+          <ul>
+            <li><a href="https://www.jstafki.com/fintech/tech/">Open the dashboard</a></li>
+            <li><a href="https://www.jstafki.com/fintech/features/">Features</a></li>
+            <li><a href="https://www.jstafki.com/fintech/pricing/">Pricing</a></li>
+            <li><a href="https://www.jstafki.com/fintech/demo/">Demo</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-about">
+          <h2 id="f-about">About</h2>
+          <ul>
+            <li><a href="https://www.jstafki.com/fintech/version/">Version</a></li>
+            <li><a href="https://www.jstafki.com/fintech/privacy">Privacy</a></li>
+            <li><a href="https://www.jstafki.com/fintech/contact/" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>FINTECH. Personal. Finance. Reimagined.</span>
+        <span>Design by <a href="https://www.jstafki.com/">jstafki.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://www.jstafki.com/fintech/tech/" class="next-btn" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 12h14.5M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.menu-btn');
+      var panel = document.getElementById('mobile-panel');
+      if (btn && panel) {
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? 'Close' : 'Menu';
+          panel.setAttribute('data-open', String(open));
+        });
+      }
+      var pt = document.getElementById('preview-toggle'), pv = document.getElementById('app-preview');
+      if (pt && pv) {
+        pt.addEventListener('click', function () {
+          var open = pv.classList.toggle('is-collapsed') === false;
+          pt.setAttribute('aria-expanded', String(open));
+          pt.textContent = open ? 'Show less' : 'Show the full preview';
+        });
+      }
+      var poster = document.querySelector('.video-poster');
+      if (poster) {
+        poster.addEventListener('click', function () {
+          var id = poster.getAttribute('data-video-id');
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          f.title = 'FINTECH product walkthrough';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          poster.parentNode.replaceChild(f, poster);
+          f.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
