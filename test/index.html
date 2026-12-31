@@ -595,9 +595,10 @@
     .app-preview .amount-red { color: var(--danger-red); } .app-preview .amount-green { color: var(--success-green); }
     .app-preview .add-row-btn td { color: var(--accent-text); font-weight: 600; text-align: center; }
     .app-preview .delete-btn { color: #d1d5db; font-size: 1.2rem; padding-left: .75rem; font-weight: 700; line-height: 1; }
+    .app-preview .action-cell { width: 1%; white-space: nowrap; }
     .app-preview .sb { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
     .app-preview .fe { display: flex; align-items: center; justify-content: flex-end; }
-    .app-preview .scratch { padding: 1.5rem; height: 148px; font-size: .95rem; line-height: 1.5; color: var(--text-main); }
+    .app-preview .scratch { padding: 1.5rem; min-height: 92px; font-size: .95rem; line-height: 1.5; color: var(--text-main); }
     .app-preview .summary-card { padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
     .app-preview .summary-card.tight { padding: 1rem 1.5rem; }
     .app-preview .summary-title { font-size: .85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
@@ -817,6 +818,13 @@
                     <tr class="total-row"><td colspan="3">Total: $1235.00</td></tr></tbody></table>
                 </div>
                 <div class="card">
+                  <div class="card-header header-green">Fill Ups</div>
+                  <table><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody>
+                    <tr><td>Fill Up 1</td><td class="action-cell"><div class="fe"><span class="badge badge-paid">PAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr><td>Fill Up 2</td><td class="action-cell"><div class="fe"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
+                    <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
+                </div>
+                <div class="card">
                   <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
                   <div class="scratch">Target - $45 (Waiting to clear)<br>Gas - $30 (Pending)</div>
                 </div>
@@ -847,6 +855,15 @@
                   <div class="goal-track"><div class="goal-fill" style="width:25%"></div></div>
                 </div></div>
                 <div class="card">
+                  <div class="card-header header-green">Summary</div>
+                  <ul class="summary-lines">
+                    <li><span>Total Spendable Income</span><strong class="amount-cell">$2400.00</strong></li><li><span>Net Out of Pocket</span><strong class="amount-cell amount-red">$102.70</strong></li><li><span>Net Bank Initiated</span><strong class="amount-cell amount-red">$1235.00</strong></li><li><span>Net Gas</span><strong class="amount-cell amount-red">$60.00</strong></li><li><span>Net Groceries</span><strong class="amount-cell amount-red">$120.00</strong></li><li class="summary-total"><span>True Net Revenue</span><strong class="amount-cell amount-green">$882.30</strong></li><li><span>Unpaid Still Owed</span><strong class="amount-cell amount-red">$149.20</strong></li><li><span>Safe Daily Spend (7 days left)</span><strong class="amount-cell">$126.04</strong></li>
+                  </ul>
+                  <div class="summary-run-wrap"><span class="summary-run">Run again</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="card">
                   <div class="card-header header-blue">Revenue vs. Expenses</div>
                   <div class="chart">
                     <svg viewBox="0 0 200 200" class="donut"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="70" fill="none" stroke="#10b981" stroke-width="20" stroke-dasharray="192.68 439.82" stroke-dashoffset="0.00"/><circle cx="100" cy="100" r="70" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="16.82 439.82" stroke-dashoffset="-194.68"/><circle cx="100" cy="100" r="70" fill="none" stroke="#ef4444" stroke-width="20" stroke-dasharray="224.33 439.82" stroke-dashoffset="-213.50"/></g></svg>
@@ -856,22 +873,6 @@
                       <li><i style="background:#ef4444"></i>Bank Initiated</li>
                     </ul>
                   </div>
-                </div>
-              </div>
-              <div>
-                <div class="card">
-                  <div class="card-header header-green">Summary</div>
-                  <ul class="summary-lines">
-                    <li><span>Total Spendable Income</span><strong class="amount-cell">$2400.00</strong></li><li><span>Net Out of Pocket</span><strong class="amount-cell amount-red">$102.70</strong></li><li><span>Net Bank Initiated</span><strong class="amount-cell amount-red">$1235.00</strong></li><li><span>Net Gas</span><strong class="amount-cell amount-red">$60.00</strong></li><li><span>Net Groceries</span><strong class="amount-cell amount-red">$120.00</strong></li><li class="summary-total"><span>True Net Revenue</span><strong class="amount-cell amount-green">$882.30</strong></li><li><span>Unpaid Still Owed</span><strong class="amount-cell amount-red">$149.20</strong></li><li><span>Safe Daily Spend (7 days left)</span><strong class="amount-cell">$126.04</strong></li>
-                  </ul>
-                  <div class="summary-run-wrap"><span class="summary-run">Run again</span></div>
-                </div>
-                <div class="card">
-                  <div class="card-header header-green">Fill Ups</div>
-                  <table><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody>
-                    <tr><td>Fill Up 1</td><td class="action-cell"><div class="fe"><span class="badge badge-paid">PAID</span><span class="delete-btn">×</span></div></td></tr>
-                    <tr><td>Fill Up 2</td><td class="action-cell"><div class="fe"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
-                    <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
                 </div>
                 <div class="card">
                   <div class="card-header header-blue">Bank Reconciliation</div>
