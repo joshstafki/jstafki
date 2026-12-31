@@ -571,6 +571,7 @@
     .app-preview .menu-bars { position: relative; display: block; width: 18px; height: 12px; }
     .app-preview .menu-bars span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
     .app-preview .menu-bars span:nth-child(2) { top: 5px; } .app-preview .menu-bars span:nth-child(3) { top: 10px; }
+    /* Preview columns are hand-balanced so the three bottoms land level on desktop. */
     .app-preview .dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
     .app-preview .dashboard-grid > div { min-width: 0; }
     .app-preview .card { padding: 0; background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -1px rgba(0,0,0,.03); overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 1.5rem; }
