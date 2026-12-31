@@ -582,10 +582,10 @@
     .app-preview .header-green { background: var(--header-green); color: var(--hg); }
     .app-preview .header-purple { background: var(--header-purple); color: var(--hp); }
     .app-preview table { width: 100%; border-collapse: collapse; text-align: left; }
-    .app-preview th, .app-preview td { padding: .75rem 1.25rem; border-bottom: 1px solid var(--border-color); font-size: 16px; }
+    .app-preview th, .app-preview td { padding: .75rem .85rem; border-bottom: 1px solid var(--border-color); font-size: 16px; }
     .app-preview th { font-size: .85rem; text-transform: uppercase; color: var(--text-muted); background: var(--row-alt); font-weight: 500; }
     .app-preview tr:last-child td { border-bottom: none; }
-    .app-preview .badge { padding: .25rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 600; display: inline-block; }
+    .app-preview .badge { padding: .25rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 600; display: inline-block; }
     .app-preview .badge-paid { background: #d1fae5; color: #065f46; }
     .app-preview .badge-unpaid { background: #fee2e2; color: #991b1b; }
     .app-preview .highlight-row, .app-preview .total-row { background: var(--row-alt); }
@@ -594,7 +594,7 @@
     .app-preview .amount-cell, .app-preview .amount-cell * { font-family: "Courier New", Courier, monospace; font-weight: 600; white-space: nowrap; }
     .app-preview .amount-red { color: var(--danger-red); } .app-preview .amount-green { color: var(--success-green); }
     .app-preview .add-row-btn td { color: var(--accent-text); font-weight: 600; text-align: center; }
-    .app-preview .delete-btn { color: #d1d5db; font-size: 1.2rem; padding-left: .75rem; font-weight: 700; line-height: 1; }
+    .app-preview .delete-btn { color: #d1d5db; font-size: 1.2rem; padding-left: .45rem; font-weight: 700; line-height: 1; }
     .app-preview .action-cell { width: 1%; white-space: nowrap; }
     .app-preview .sb { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
     .app-preview .fe { display: flex; align-items: center; justify-content: flex-end; }
@@ -621,7 +621,7 @@
     .app-preview .g2 { color: var(--text-muted); font-size: 1rem; }
     .app-preview .goal-track { height: 8px; background: var(--border-color); border-radius: 4px; margin-top: .5rem; overflow: hidden; }
     .app-preview .goal-fill { height: 100%; background: var(--goal-gradient); }
-    .app-preview .chart { padding: 1.5rem; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .app-preview .chart { padding: 1.5rem; height: 272px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
     .app-preview .donut { width: 200px; max-width: 100%; height: auto; }
     .app-preview .chart-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; color: var(--text-muted); font-size: 12px; }
     .app-preview .chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
@@ -825,7 +825,10 @@
                     <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
                 </div>
                 <div class="card">
-                  <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
+                  <div class="card"><div class="summary-card">
+                  <div class="sb"><span class="summary-title">Ledger Session</span><span class="badge burn-badge">Burn: $95.55/day</span></div>
+                  <div class="dates"><span class="inline-input">01/02/2027</span><b>to</b><span class="inline-input">01/16/2027</span></div>
+                </div></div>
                   <div class="scratch">Target - $45 (Waiting to clear)<br>Gas - $30 (Pending)</div>
                 </div>
               </div>
@@ -890,10 +893,7 @@
                     <tr class="total-row"><td class="amount-cell">$361.45</td><td class="r status-no">NOT RECONCILED</td></tr>
                     <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
                 </div>
-                <div class="card"><div class="summary-card">
-                  <div class="sb"><span class="summary-title">Ledger Session</span><span class="badge burn-badge">Burn: $95.55/day</span></div>
-                  <div class="dates"><span class="inline-input">01/02/2027</span><b>to</b><span class="inline-input">01/16/2027</span></div>
-                </div></div>
+                <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
               </div>
             </div>
           </div>
