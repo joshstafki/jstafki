@@ -592,11 +592,11 @@
     .app-preview .highlight-row, .app-preview .total-row { background: var(--row-alt); }
     .app-preview .total-row { font-weight: 700; font-size: 1.1rem; }
     .app-preview .total-row td { font-size: 1.1rem; }
-    .app-preview .amount-cell, .app-preview .amount-cell * { font-family: "Courier New", Courier, monospace; font-weight: 600; white-space: nowrap; }
+    .app-preview .amount-cell, .app-preview .amount-cell * { font-family: "Courier New", Courier, monospace; font-weight: 600; white-space: nowrap; font-size: 15px; }
     .app-preview .amount-red { color: var(--danger-red); } .app-preview .amount-green { color: var(--success-green); }
     .app-preview .add-row-btn td { color: var(--accent-text); font-weight: 600; text-align: center; }
     .app-preview .delete-btn { color: #d1d5db; font-size: 1.2rem; padding-left: .45rem; font-weight: 700; line-height: 1; }
-    .app-preview .action-cell { width: 1%; white-space: nowrap; }
+    .app-preview td.action-cell { width: 1%; white-space: nowrap; padding-right: .6rem; padding-left: .4rem; }
     .app-preview .sb { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
     .app-preview .fe { display: flex; align-items: center; justify-content: flex-end; }
     .app-preview .scratch { padding: 1.5rem; min-height: 92px; font-size: .95rem; line-height: 1.5; color: var(--text-main); }
@@ -825,13 +825,10 @@
                     <tr><td>Fill Up 2</td><td class="action-cell"><div class="fe"><span class="badge badge-unpaid">UNPAID</span><span class="delete-btn">×</span></div></td></tr>
                     <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
                 </div>
-                <div class="card">
-                  <div class="card"><div class="summary-card">
+                <div class="card"><div class="summary-card">
                   <div class="sb"><span class="summary-title">Ledger Session</span><span class="badge burn-badge">Burn: $95.55/day</span></div>
                   <div class="dates"><span class="inline-input">01/02/2027</span><b>to</b><span class="inline-input">01/16/2027</span></div>
                 </div></div>
-                  <div class="scratch">Target - $45 (Waiting to clear)<br>Gas - $30 (Pending)</div>
-                </div>
               </div>
               <div>
                 <div class="card"><div class="summary-card">
@@ -894,7 +891,10 @@
                     <tr class="total-row"><td class="amount-cell">$361.45</td><td class="r status-no">NOT RECONCILED</td></tr>
                     <tr class="add-row-btn"><td colspan="2">+ Add New</td></tr></tbody></table>
                 </div>
-                <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
+                <div class="card">
+                  <div class="card-header header-purple">Pending / Uncleared Scratchpad</div>
+                  <div class="scratch">Target - $45 (Waiting to clear)<br>Gas - $30 (Pending)</div>
+                </div>
               </div>
             </div>
           </div>
